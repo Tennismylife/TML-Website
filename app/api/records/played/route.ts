@@ -100,8 +100,8 @@ export async function GET(request: NextRequest) {
       totalCount = await prisma.mVTopPlayed.count();
       players = topPlayed.map(p => ({
         id: p.player_id,
-        name: p.player_name,
-        ioc: p.player_ioc,
+        name: p.player_name ?? "",
+        ioc: p.player_ioc ?? "",
         totalPlayed: p.total_played,
       }));
     }
