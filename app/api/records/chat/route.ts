@@ -1635,7 +1635,7 @@ Rules:
   }
 }
 
-async function runTextToSqlFallback(question: string, tour: Tour): Promise<ChatResponse | null> {
+async function runTextToSqlFallback(question: string, tour: Tour): Promise<ChatResponsePayload | null> {
   const db = prismaForTour(tour) as any;
   let lastError: string | undefined;
 
