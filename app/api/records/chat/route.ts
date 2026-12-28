@@ -699,7 +699,7 @@ async function executeRecordQuery(
       );
       const total = Number(playerRow?.total ?? 0);
       const rnk = playerRow?.rnk ? Number(playerRow.rnk) : null;
-      const name = player.atpname || player.player;
+      const name = player.atpname || player.player || player.id;
 
       // Also include top 3 benchmark leaders for context
       const leaderParams = [...params, 3];
@@ -1033,9 +1033,9 @@ async function executeRecordQuery(
       db.match.count({ where: { ...baseWhere, winner_id: p1.id, loser_id: p2.id } }),
       db.match.count({ where: { ...baseWhere, winner_id: p2.id, loser_id: p1.id } }),
     ]);
-    const n1 = p1.atpname || p1.player;
-    const n2 = p2.atpname || p2.player;
-    const [sA, sB] = [p1.slug, p2.slug].sort();
+    const n1 = p1.atpname || p1.player || p1.id;
+    const n2 = p2.atpname || p2.player || p2.id;
+    const [sA, sB] = [p1.slug || p1.id, p2.slug || p2.id].sort();
     const h2hUrl = tour === "WTA" ? `/wta/h2h/${sA}-vs-${sB}` : `/h2h/${sA}-vs-${sB}`;
     return {
       answer: `${n1} vs ${n2} H2H${filterSuffix}: ${n1} leads ${p1Wins}–${p2Wins} over ${p1Wins + p2Wins} matches.`,
@@ -1063,7 +1063,7 @@ async function executeRecordQuery(
         mode,
       };
     }
-    const name = player.atpname || player.player;
+    const name = player.atpname || player.player || player.id;
     const [wins, losses, titles, finals, slamTitles] = await Promise.all([
       db.match.count({ where: { ...baseWhere, winner_id: player.id } }),
       db.match.count({ where: { ...baseWhere, loser_id: player.id } }),
