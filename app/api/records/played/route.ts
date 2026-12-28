@@ -54,6 +54,7 @@ export async function GET(request: NextRequest) {
       // Somma vincitori e perdenti (accumulando anche varianti di nome/IOC null)
       const playerMap = new Map<string, { id: string; name: string; ioc: string; totalPlayed: number }>();
       for (const w of filtered) {
+        if (!w.winner_id) continue;
         const key = String(w.winner_id);
         const existing = playerMap.get(key);
         if (existing) {
@@ -62,14 +63,15 @@ export async function GET(request: NextRequest) {
           if (!existing.name && w.winner_name) existing.name = w.winner_name;
         } else {
           playerMap.set(key, {
-            id: w.winner_id,
-            name: w.winner_name,
-            ioc: w.winner_ioc,
+            id: key,
+            name: w.winner_name ?? "",
+            ioc: w.winner_ioc ?? "",
             totalPlayed: w._count.winner_id,
           });
         }
       }
       for (const l of filteredLosers) {
+        if (!l.loser_id) continue;
         const key = String(l.loser_id);
         const existing = playerMap.get(key);
         if (existing) {
@@ -78,9 +80,9 @@ export async function GET(request: NextRequest) {
           if (!existing.name && l.loser_name) existing.name = l.loser_name;
         } else {
           playerMap.set(key, {
-            id: l.loser_id,
-            name: l.loser_name,
-            ioc: l.loser_ioc,
+            id: key,
+            name: l.loser_name ?? "",
+            ioc: l.loser_ioc ?? "",
             totalPlayed: l._count.loser_id,
           });
         }
