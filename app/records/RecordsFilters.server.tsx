@@ -236,7 +236,7 @@ export default async function RecordsFilters({ activeTab, activeSubTab, currentP
     Grass: '#22c55e',
     Carpet: '#a855f7',
   };
-  const isWta = currentPath.startsWith('/wta/') || tour === 'WTA';
+  const isWta = (currentPath ?? '').startsWith('/wta/') || tour === 'WTA';
   const activeBg = isWta ? '#db2777' : '#0284c7';
   const activeShadow = isWta
     ? '0 0 14px rgba(219, 39, 119, 0.35)'
