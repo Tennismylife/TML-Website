@@ -73,12 +73,12 @@ export default function Header({ tour }: { tour: "ATP" | "WTA" }) {
             <Link
               href="/dossier"
               style={{
-                background: "linear-gradient(90deg, #db2777 0%, #be185d 100%)",
+                background: "linear-gradient(90deg, #9d516f 0%, #7e3f58 100%)",
                 color: "#FFFFFF",
                 WebkitTextFillColor: "#FFFFFF",
-                boxShadow: "0 0 14px rgba(219, 39, 119, 0.4)",
+                boxShadow: "0 2px 8px rgba(157, 81, 111, 0.2)",
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-pink-300/40 px-3.5 py-0.5 text-xs sm:text-sm font-extrabold tracking-wide transition-transform duration-150 hover:scale-105"
+              className="inline-flex items-center gap-1.5 rounded-full border border-pink-200/25 px-3.5 py-0.5 text-xs sm:text-sm font-bold tracking-wide transition-opacity duration-150 hover:opacity-90"
             >
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />

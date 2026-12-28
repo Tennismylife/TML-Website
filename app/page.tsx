@@ -263,11 +263,11 @@ export default async function HomePage() {
             style={
               tour === "WTA"
                 ? {
-                    background: "linear-gradient(135deg, #f472b6 0%, #db2777 100%)",
+                    background: "linear-gradient(135deg, #c07894 0%, #9d516f 100%)",
                     color: "#FFFFFF",
                     WebkitTextFillColor: "#FFFFFF",
-                    border: "1px solid rgba(251, 207, 232, 0.45)",
-                    boxShadow: "0 8px 28px rgba(236, 72, 153, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+                    border: "1px solid rgba(232, 180, 200, 0.35)",
+                    boxShadow: "0 4px 14px rgba(157, 81, 111, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
                   }
                 : undefined
             }

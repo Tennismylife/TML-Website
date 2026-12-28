@@ -19,19 +19,19 @@
 }
 
 :root[data-tour="wta"] {
-  --color-gray-600: 107 66 92;
-  --color-gray-700: 82 48 72;
-  --color-gray-800: 61 35 54;
-  --color-gray-900: 42 24 38;
-  --color-gray-950: 24 13 22;
-  --color-slate-600: 104 68 98;
-  --color-slate-700: 80 50 78;
-  --color-slate-800: 58 36 58;
-  --color-slate-900: 38 24 40;
-  --color-slate-950: 22 13 24;
-  --card-color: 74 44 64;
-  --alt-section-color: 66 40 60;
-  --tour-accent: #f7a8c4;
+  --color-gray-600: 88 68 80;
+  --color-gray-700: 64 49 58;
+  --color-gray-800: 42 33 40;
+  --color-gray-900: 27 21 26;
+  --color-gray-950: 16 12 16;
+  --color-slate-600: 86 70 82;
+  --color-slate-700: 62 50 60;
+  --color-slate-800: 42 34 42;
+  --color-slate-900: 28 22 28;
+  --color-slate-950: 15 12 17;
+  --card-color: 52 40 49;
+  --alt-section-color: 46 36 44;
+  --tour-accent: #e8b4c8;
 }
 
 /* Critical CSS - Loaded synchronously for better LCP */
@@ -240,7 +240,7 @@ thead tr {
 }
 
 :root[data-tour="wta"] thead tr {
-  background: linear-gradient(to right, #8a4a68, #633f63);
+  background: linear-gradient(to right, #6b4958, #4d3d4a);
 }
 
 :root[data-tour="wta"] th {

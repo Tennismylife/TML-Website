@@ -467,7 +467,7 @@ Extract any specific year (e.g. "nel 2026" / "in 2025") into year=<number>, or r
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(12000),
     });
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
@@ -561,7 +561,7 @@ Keep your answer to 1-3 crisp sentences, mentioning the leader and optionally a 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(12000),
     });
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
@@ -1589,7 +1589,9 @@ async function generateSqlWithGemini(
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
+  const todayIso = new Date().toISOString().slice(0, 10);
   const systemPrompt = `You are a PostgreSQL expert generating ONE read-only SELECT (or WITH ... SELECT) query for TennisMyLife (${tour}).
+Today's date is ${todayIso}. NEVER guess a player's current age — ALWAYS compute it in SQL with (CURRENT_DATE - p.birthdate::date) / 365.25!
 Use ONLY the schema "${schema}" with double-quoted identifiers:
 
 Tables:
@@ -1674,7 +1676,7 @@ Rules:
         contents: [{ role: "user", parts: [{ text: userText }] }],
         generationConfig: { temperature: 0, maxOutputTokens: 1200 },
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(12000),
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -1828,7 +1830,7 @@ export async function POST(req: NextRequest) {
       /\b(roland garros|french open|wimbledon|australian open|us open|indian wells|miami|rome|roma|madrid|monte[- ]?carlo|cincinnati|paris|parigi|shanghai|canada|toronto|montreal|stuttgart|halle|queen|doha|dubai|beijing|pechino|wuhan|finals)\b/i.test(question);
 
     const hasComplexSqlCondition =
-      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat|higher[- ]ranked|futur[io]|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat|never (?:entered|reached)|generazion|generations?|tie[- ]?break|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont|comeback|medesimo torneo|stesso torneo|same tournament)\b/i.test(question);
+      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat|higher[- ]ranked|futur[io]|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat|never (?:entered|reached)|generazion|generations?|tie[- ]?break|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont|comeback|medesimo torneo|stesso torneo|same tournament|et[àa] attuale|current age)\b/i.test(question);
 
     if ((parsed.metric === "unsupported" || isPlayerSpecificOnLeaderboard || mentionsSpecificTourney || hasComplexSqlCondition) && process.env.GEMINI_API_KEY) {
       const sqlPayload = await runTextToSqlFallback(question, tour);
