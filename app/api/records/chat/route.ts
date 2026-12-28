@@ -1828,7 +1828,7 @@ export async function POST(req: NextRequest) {
       /\b(roland garros|french open|wimbledon|australian open|us open|indian wells|miami|rome|roma|madrid|monte[- ]?carlo|cincinnati|paris|parigi|shanghai|canada|toronto|montreal|stuttgart|halle|queen|doha|dubai|beijing|pechino|wuhan|finals)\b/i.test(question);
 
     const hasComplexSqlCondition =
-      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat|higher[- ]ranked|futur[io]|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat|never (?:entered|reached)|generazion|generations?|tie[- ]?break|set persi|sets lost|game persi|games lost|rimont|comeback|medesimo torneo|stesso torneo|same tournament)\b/i.test(question);
+      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat|higher[- ]ranked|futur[io]|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat|never (?:entered|reached)|generazion|generations?|tie[- ]?break|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont|comeback|medesimo torneo|stesso torneo|same tournament)\b/i.test(question);
 
     if ((parsed.metric === "unsupported" || isPlayerSpecificOnLeaderboard || mentionsSpecificTourney || hasComplexSqlCondition) && process.env.GEMINI_API_KEY) {
       const sqlPayload = await runTextToSqlFallback(question, tour);
