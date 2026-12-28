@@ -1,24 +1,52 @@
+import fs from 'fs';
+import path from 'path';
 import { NextResponse } from 'next/server';
-import { generateSitemapXml } from '@/lib/sitemap';
 
 export const dynamic = 'force-dynamic';
 
+function extractLocs(xmlPath: string): string[] {
+  if (!fs.existsSync(xmlPath)) return [];
+  const raw = fs.readFileSync(xmlPath, 'utf8');
+  const matches = raw.match(/<loc>\s*([^<\s]+)\s*<\/loc>/gi) || [];
+  return matches
+    .map((m) => m.replace(/<\/?loc>/gi, '').trim())
+    .filter(Boolean);
+}
+
 export async function GET() {
   try {
-    // Short-circuit during build when SKIP_SITEMAP_BUILD=1 to avoid long DB operations
-    if (process.env.SKIP_SITEMAP_BUILD === '1') {
-      const base = process.env.SITE_URL || 'https://stats.tennismylife.org';
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${base}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.00</priority>\n  </url>\n</urlset>`;
-      return new NextResponse(xml, { status: 200, headers: { 'Content-Type': 'application/xml' } });
+    const sitemapsDir = path.join(process.cwd(), 'public', 'sitemaps');
+    const seen = new Set<string>();
+    const locs: string[] = [];
+
+    for (const file of ['sitemap_index.xml', 'sitemap-wta-index.xml']) {
+      for (const loc of extractLocs(path.join(sitemapsDir, file))) {
+        if (seen.has(loc)) continue;
+        seen.add(loc);
+        locs.push(loc);
+      }
     }
 
-    const xml = await generateSitemapXml();
-    return new NextResponse(xml, {
+    const body = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...locs.map((loc) => `  <sitemap>\n    <loc>${loc}</loc>\n  </sitemap>`),
+      '</sitemapindex>',
+    ].join('\n');
+
+    return new NextResponse(body, {
       status: 200,
-      headers: { 'Content-Type': 'application/xml', 'Cache-Control': 'public, max-age=0, s-maxage=3600' },
+      headers: {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=0, s-maxage=3600',
+      },
     });
-  } catch (e: any) {
-    console.error('Failed to generate sitemap:', e);
-    return new NextResponse(JSON.stringify({ error: e?.message || 'Server error' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : 'Server error';
+    console.error('Failed to serve sitemap index:', e);
+    return new NextResponse(JSON.stringify({ error: message }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 }
