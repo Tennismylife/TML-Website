@@ -19,7 +19,7 @@ type PlayerAggResponse = {
   output: number; // avg minutes per match
 };
 
-function parseWhere(url: URL) {
+async function parseWhere(url: URL) {
   const surface = url.searchParams.get("surface") || "all";
   const yearParam = url.searchParams.get("year") || "all";
   const tourneyLevel = url.searchParams.get("tourneyLevel") || "all";
