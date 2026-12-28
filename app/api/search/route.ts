@@ -211,7 +211,8 @@ export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const rawQ = (searchParams.get("q") || "").trim();
-    const tour = await getTour();
+    const tourParam = (searchParams.get("tour") || "").toUpperCase();
+    const tour: Tour = tourParam === "WTA" || tourParam === "ATP" ? tourParam : await getTour();
 
     if (rawQ.length < 2) {
       return NextResponse.json({

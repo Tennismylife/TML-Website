@@ -5,7 +5,7 @@ import React from 'react';
 import Link from '@/components/TourLink';
 import dynamic from 'next/dynamic';
 import { prisma } from '../../../lib/prisma';
-import { redirect, permanentRedirect } from 'next/navigation';
+import { redirect, permanentRedirect, notFound } from 'next/navigation';
 import { getPlayerHref, IOC_TO_ISO } from '@/lib/utils';
 import countries from 'i18n-iso-countries';
 import enLocale from 'i18n-iso-countries/langs/en.json';
@@ -222,7 +222,7 @@ export default async function PlayerPage({ params, searchParams }: any) {
     }
   }
 
-  if (!player) return <div>Player not found: {slugParam}</div>;
+  if (!player) notFound();
 
   // noindex player landing pages: don't redirect any user — rely on robots meta tag only.
 

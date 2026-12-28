@@ -1817,6 +1817,35 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(payload);
     }
 
+    const hasComplexSqlCondition =
+      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat[ioae]?|higher[- ]ranked|futur[ioae]?|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat[ioae]?|never (?:entered|reached)|generazion[ei]?\w*|generations?|tie[- ]?break\w*|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont\w*|comeback\w*|medesimo torneo|stesso torneo|same tournament|et[àa] attuale|current age|left[- ]?hand\w*|mancin[io]|right[- ]?hand\w*|destrors[io]|before (?:turning|age)\s+\d+|after (?:turning|age)\s+\d+|prima dei\s+\d+|dopo i\s+\d+)\b/i.test(question);
+
+    const mentionsSpecificTourneyName =
+      /\b(roland garros|french open|wimbledon|australian open|us open|indian wells|miami|rome|roma|madrid|monte[- ]?carlo|cincinnati|paris|parigi|shanghai|canada|toronto|montreal|stuttgart|halle|queen(?:'s)?|doha|dubai|beijing|pechino|wuhan|acapulco|barcelona|barcellona|hamburg|amburgo|basel|basilea|vienna|rotterdam|tokyo|sydney|melbourne|charleston|st\.?\s*petersburg)\b/i.test(question);
+
+    const isComplexFallbackBlocked = (reason: string): NextResponse =>
+      NextResponse.json({
+        tour,
+        mode: "local",
+        metric: "unsupported",
+        answer: reason,
+        rows: [],
+        ctaLabel: `Browse all ${tour} records`,
+        ctaPath: tour === "WTA" ? "/wta/records" : "/records",
+      });
+
+    // Fast path: skip the Gemini router call when the question already requires Text-to-SQL
+    if (hasComplexSqlCondition && process.env.GEMINI_API_KEY) {
+      const sqlPayload = await runTextToSqlFallback(question, tour);
+      if (sqlPayload) {
+        if (sqlPayload.rows.length > 0) cacheMap.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, payload: sqlPayload });
+        return NextResponse.json(sqlPayload);
+      }
+      return isComplexFallbackBlocked(
+        `I couldn't compute this specific ${tour} record right now (AI query temporarily unavailable or timed out). Please try again in a moment.`
+      );
+    }
+
     const geminiParsed = await parseQuestionWithGemini(question, tour);
     const mode: "gemini" | "local" = geminiParsed ? "gemini" : "local";
     const parsed = geminiParsed ?? parseQuestionLocally(question);
@@ -1826,18 +1855,27 @@ export async function POST(req: NextRequest) {
       !["player", "h2h_pair", "at_age", "unsupported"].includes(parsed.metric);
 
     const mentionsSpecificTourney =
-      parsed.metric === "longest_match" &&
-      /\b(roland garros|french open|wimbledon|australian open|us open|indian wells|miami|rome|roma|madrid|monte[- ]?carlo|cincinnati|paris|parigi|shanghai|canada|toronto|montreal|stuttgart|halle|queen|doha|dubai|beijing|pechino|wuhan|finals)\b/i.test(question);
+      ["longest_match", "same_tournament_titles", "same_tournament_wins", "titles", "wins", "finals", "played", "round_reached", "percentage", "entries", "most_titles_season", "most_wins_season"].includes(parsed.metric) &&
+      mentionsSpecificTourneyName;
 
-    const hasComplexSqlCondition =
-      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat|higher[- ]ranked|futur[io]|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat|never (?:entered|reached)|generazion|generations?|tie[- ]?break|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont|comeback|medesimo torneo|stesso torneo|same tournament|et[àa] attuale|current age)\b/i.test(question);
-
-    if ((parsed.metric === "unsupported" || isPlayerSpecificOnLeaderboard || mentionsSpecificTourney || hasComplexSqlCondition) && process.env.GEMINI_API_KEY) {
+    if ((parsed.metric === "unsupported" || isPlayerSpecificOnLeaderboard || mentionsSpecificTourney) && process.env.GEMINI_API_KEY) {
       const sqlPayload = await runTextToSqlFallback(question, tour);
       if (sqlPayload) {
         if (sqlPayload.rows.length > 0) cacheMap.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, payload: sqlPayload });
         return NextResponse.json(sqlPayload);
       }
+      if (isPlayerSpecificOnLeaderboard || mentionsSpecificTourney) {
+        return isComplexFallbackBlocked(
+          `I couldn't compute this specific ${tour} record right now (AI query temporarily unavailable or timed out). Please try again in a moment.`
+        );
+      }
+    }
+
+    // Never return a misleading unrelated leaderboard when Gemini failed on a complex condition
+    if (hasComplexSqlCondition) {
+      return isComplexFallbackBlocked(
+        `This specific ${tour} metric isn't directly supported in local mode. Please try again when AI search is available.`
+      );
     }
 
     const payload = await executeRecordQuery(parsed, tour, mode);
