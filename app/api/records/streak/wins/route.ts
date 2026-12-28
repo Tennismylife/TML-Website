@@ -134,10 +134,10 @@ export async function GET(request: NextRequest) {
         }
       }
 
-      if (selectedRounds.length && mvData.rounds) {
+      if (selectedRounds.length && (mvData as any).rounds) {
         for (const r of selectedRounds) {
-          if ((mvData.rounds as any)[r]?.length) {
-            const enriched = await enrichStreaks((mvData.rounds as any)[r]);
+          if ((mvData as any).rounds[r]?.length) {
+            const enriched = await enrichStreaks((mvData as any).rounds[r]);
             result[r] = enriched.slice(0, limit);
             usedMV = true;
           }
