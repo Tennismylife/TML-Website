@@ -154,5 +154,11 @@
     "tags": ["oldest", "vecchio", "vecchia", "age", "eta", "beat", "battuto", "3", "top", "10", "same", "stesso", "single", "singolo", "tournament", "torneo"],
     "question": "Oldest player to beat at least 3 Top 10 opponents in the same tournament",
     "sql": "SELECT MAX(winner_name) AS label, ROUND(MAX(winner_age)::numeric, 2)::text AS value, MAX(tourney_name) || ' ' || year::text || ' (' || COUNT(*)::text || ' wins)' AS extra\nFROM \"{SCHEMA}\".\"Match\"\nWHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT'))\n  AND winner_age IS NOT NULL AND loser_rank IS NOT NULL AND loser_rank <= 10\nGROUP BY event_id, year, winner_id\nHAVING COUNT(*) >= 3\nORDER BY MAX(winner_age) DESC LIMIT 10"
+  },
+  {
+    "id": "oldest_player_in_top_n_ranking",
+    "tags": ["oldest", "vecchio", "vecchia", "anziano", "age", "eta", "top", "100", "50", "20", "10", "1", "ranking", "classifica", "rank"],
+    "question": "Oldest player in the Top 100 rankings",
+    "sql": "WITH latest AS (\n  SELECT r.\"playerId\" AS pid, MAX(rd.date) AS last_date\n  FROM \"{SCHEMA}\".\"Ranking\" r\n  JOIN \"{SCHEMA}\".\"RankingDate\" rd ON rd.id = r.\"rankingDateId\"\n  WHERE r.rank <= 100\n  GROUP BY r.\"playerId\"\n)\nSELECT pl.atpname AS label,\n       ((l.last_date::date - pl.birthdate::date) / 365)::text || 'y ' || ((l.last_date::date - pl.birthdate::date) % 365)::text || 'd' AS value,\n       l.last_date::date::text AS extra\nFROM latest l\nJOIN \"{SCHEMA}\".\"Player\" pl ON pl.id = l.pid\nWHERE pl.birthdate IS NOT NULL\nORDER BY (l.last_date::date - pl.birthdate::date) DESC LIMIT 10"
   }
 ]
