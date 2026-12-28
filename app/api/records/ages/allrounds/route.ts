@@ -2,9 +2,28 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getTour } from "@/lib/tour";
+
+function buildLevelWhere(levels: string[], isWta: boolean) {
+  if (levels.length === 0) return {};
+  if (!isWta || !levels.includes("F")) {
+    return { tourney_level: { in: levels } };
+  }
+  const otherLevels = levels.filter((l) => l !== "F");
+  if (otherLevels.length === 0) {
+    return { tourney_level: "F", tourney_id: "808" };
+  }
+  return {
+    OR: [
+      { tourney_level: { in: otherLevels } },
+      { tourney_level: "F", tourney_id: "808" },
+    ],
+  };
+}
 
 export async function GET(request: NextRequest) {
   try {
+    const isWta = (await getTour()) === "WTA";
     const { searchParams } = new URL(request.url);
     const surfacesParam = searchParams.getAll("surface");
     const levelsParam = searchParams.getAll("level");
@@ -12,6 +31,7 @@ export async function GET(request: NextRequest) {
 
     const selectedSurfaces = surfacesParam;
     const selectedLevels = levelsParam;
+    const levelWhere = buildLevelWhere(selectedLevels, isWta);
 
     // Ordine logico dei round
     const roundOrder = ["R128", "R64", "R32", "R16", "QF", "SF", "F", "W"];
@@ -21,7 +41,7 @@ export async function GET(request: NextRequest) {
       const winnerQuery = prisma.match.findMany({
         where: {
           ...(selectedSurfaces.length > 0 && { surface: { in: selectedSurfaces } }),
-          ...(selectedLevels.length > 0 && { tourney_level: { in: selectedLevels } }),
+          ...levelWhere,
           team_event: false,
           round,
         },
@@ -41,7 +61,7 @@ export async function GET(request: NextRequest) {
       const loserQuery = prisma.match.findMany({
         where: {
           ...(selectedSurfaces.length > 0 && { surface: { in: selectedSurfaces } }),
-          ...(selectedLevels.length > 0 && { tourney_level: { in: selectedLevels } }),
+          ...levelWhere,
           team_event: false,
           round,
         },

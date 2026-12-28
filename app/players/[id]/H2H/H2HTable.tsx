@@ -1,8 +1,9 @@
 "use client";
+import { useTourRouter as useRouter } from "@/lib/tour-navigation";
 
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link, { useLinkTour } from "@/components/TourLink";
+
 import { motion } from "framer-motion";
 import Flag from '@/components/Flag';
 import { createH2HUrl, getPlayerHref } from "@/lib/utils";
@@ -38,15 +39,17 @@ function H2HIcon({ className = "w-5 h-5" }: { className?: string }) {
 
 function H2HSkeleton() {
   return (
-    <div className="space-y-4 py-6">
-      {[...Array(10)].map((_, i) => (
-        <div key={i} className="h-16 bg-gray-800/60 rounded-lg animate-pulse" />
+    <div className="rounded-2xl border border-white/10 bg-gray-900/70 p-4 space-y-2.5">
+      {[...Array(8)].map((_, i) => (
+        <div key={i} className="h-12 bg-gray-800/70 rounded-xl animate-pulse" />
       ))}
     </div>
   );
 }
 
 export default function H2HTable({ playerId, playerName, allMatches, loading, error, filters }: H2HProps) {
+  const tour = useLinkTour();
+  const isWta = tour === "WTA";
   const { rows, lastByOpponent, sortKey, sortDir, handleSort } = useH2HData(allMatches, playerId, filters);
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
@@ -108,17 +111,24 @@ export default function H2HTable({ playerId, playerName, allMatches, loading, er
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black/95 backdrop-blur-sm"
+      className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-gray-900/90 backdrop-blur-sm"
     >
+      <style>{`.h2h-table-th { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }`}</style>
       <div className="overflow-x-auto">
-        <table className="w-full text-base">
+        <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="bg-black">
+            <tr
+              style={{
+                background: isWta
+                  ? "linear-gradient(90deg, #db2777 0%, #be185d 50%, #db2777 100%)"
+                  : "linear-gradient(90deg, #0284c7 0%, #0369a1 50%, #0284c7 100%)",
+              }}
+            >
               {[
                 ["oppName", "Opponent"],
-                ["lastMatch", "Last match"],
+                ["lastMatch", "Last Match"],
                 ["matches", "Matches"],
                 ["wins", "W"],
                 ["losses", "L"],
@@ -127,48 +137,48 @@ export default function H2HTable({ playerId, playerName, allMatches, loading, er
                 <th
                   key={key}
                   onClick={() => handleSort(key)}
-                  className={`border border-white/30 px-5 py-4 text-lg font-medium text-gray-200 cursor-pointer select-none transition-all hover:bg-white/5 ${
-                    key === "oppName" ? "text-left" : "text-center"
-                  }`}
+                  style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
+                  className="h2h-table-th border-b border-white/20 px-4 py-3 text-center text-xs font-extrabold uppercase tracking-wider cursor-pointer select-none transition-colors hover:bg-white/10 whitespace-nowrap"
                   aria-sort={sortKey === key ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
                 >
-                  <div className={`flex items-center gap-2 ${key !== "oppName" ? "justify-center" : ""}`}>
-                    {label}
-                    {sortKey === key && (
-                      <motion.span
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ type: "spring", stiffness: 500 }}
-                      >
-                        {sortDir === "asc" ? "Up" : "Down"}
-                      </motion.span>
+                  <div className="inline-flex items-center justify-center gap-1.5">
+                    <span>{label}</span>
+                    {sortKey === key ? (
+                      <span className="text-[10px] leading-none">{sortDir === "asc" ? "▲" : "▼"}</span>
+                    ) : (
+                      <span className="text-[10px] leading-none opacity-40">↕</span>
                     )}
                   </div>
                 </th>
               ))}
-              <th className="border border-white/30 px-5 py-4 text-center text-lg text-gray-200">H2H</th>
+              <th
+                style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
+                className="h2h-table-th border-b border-white/20 px-4 py-3 text-center text-xs font-extrabold uppercase tracking-wider whitespace-nowrap"
+              >
+                H2H
+              </th>
             </tr>
           </thead>
 
-          <tbody className="text-gray-100">
+          <tbody className="text-gray-100 divide-y divide-white/10">
             {paginatedRows.map((r, idx) => {
               const last = lastByOpponent.get(r.oppId);
 
               return (
                 <motion.tr
                   key={(r as any).oppSlug ?? r.oppId}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.03 }}
-                  className="border-b border-white/10 hover:bg-gray-900/60 transition-all duration-300"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: Math.min(idx * 0.02, 0.25) }}
+                  className="hover:bg-white/5 transition-colors"
                 >
                   {/* Opponent */}
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-2">
-                      <Flag ioc={r.ioc} className="w-8 h-5 inline-block" />
+                  <td className="px-4 py-3 text-center whitespace-nowrap">
+                    <div className="flex items-center justify-center gap-2.5">
+                      <Flag ioc={r.ioc} className="w-5 h-3.5 shrink-0 inline-block rounded-[2px]" />
                       <Link
                         href={getPlayerHref((r as any).oppSlug ?? String(r.oppId))}
-                        className="font-semibold text-white hover:text-purple-400 hover:underline transition"
+                        className="font-semibold text-white hover:underline transition-colors"
                       >
                         {r.oppName}
                       </Link>
@@ -176,69 +186,78 @@ export default function H2HTable({ playerId, playerName, allMatches, loading, er
                   </td>
 
                   {/* Last Match */}
-                  <td className="px-5 py-4 truncate max-w-xs">
+                  <td className="px-4 py-3 text-center max-w-sm">
                     {last ? (
-                      <div className="flex items-center flex-wrap gap-2">
-                        <span className={`px-2 py-0.5 rounded-full font-bold text-white text-xs ${
-                          last.won ? "bg-emerald-600" : "bg-red-600"
-                        }`}>
-                          {last.won ? "Won" : "Lost"}
-                        </span>
-                        <span className="text-gray-400 text-sm">
-                          {last.year ?? "-"} • {last.tourney_name ?? "-"} • {last.surface ?? "-"} • {last.round ?? "-"} • {last.score ?? "-"}
-                        </span>
+                      <div className="flex flex-col items-center gap-0.5">
+                        <div className="flex items-center justify-center gap-2">
+                          <span
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white ${
+                              last.won ? "bg-emerald-600/90" : "bg-rose-600/90"
+                            }`}
+                          >
+                            {last.won ? "Won" : "Lost"}
+                          </span>
+                          <span className="font-medium text-gray-200 truncate">
+                            {last.tourney_name ?? "-"}{last.year ? ` ${last.year}` : ""}
+                          </span>
+                        </div>
+                        <div className="text-xs text-gray-400 truncate">
+                          {[last.surface, last.round, last.score].filter(Boolean).join(" · ")}
+                        </div>
                       </div>
                     ) : (
-                      <span className="text-gray-400">-</span>
+                      <span className="text-gray-500">—</span>
                     )}
                   </td>
 
-                  <td className="px-5 py-4 text-center font-medium text-xl text-gray-300">{r.matches}</td>
+                  {/* Matches */}
+                  <td className="px-4 py-3 text-center font-semibold text-gray-200 tabular-nums">
+                    {r.matches}
+                  </td>
 
                   {/* WINS */}
-                  <td className="px-5 py-4 text-center">
-                    <motion.span
-                      key={r.wins}
-                      initial={{ scale: 0.8 }}
-                      animate={{ scale: 1 + r.wins / 50 }}
-                      transition={{ type: "spring", stiffness: 400 }}
-                      className="inline-block font-black text-4xl drop-shadow-lg text-emerald-500"
-                      style={{ transformOrigin: "center center" }}
+                  <td className="px-4 py-3 text-center tabular-nums">
+                    <span
+                      style={{
+                        fontSize: `${Math.min(15 + r.wins * 3.5, 40)}px`,
+                        lineHeight: 1.05,
+                        opacity: r.wins === 0 ? 0.35 : 1,
+                      }}
+                      className="inline-block font-black text-emerald-400 drop-shadow-sm"
                     >
                       {r.wins}
-                    </motion.span>
+                    </span>
                   </td>
 
                   {/* LOSSES */}
-                  <td className="px-5 py-4 text-center">
-                    <motion.span
-                      key={r.losses}
-                      initial={{ scale: 0.8 }}
-                      animate={{ scale: 1 + r.losses / 50 }}
-                      transition={{ type: "spring", stiffness: 400 }}
-                      className="inline-block font-black text-4xl drop-shadow-lg text-red-600"
-                      style={{ transformOrigin: "center center" }}
+                  <td className="px-4 py-3 text-center tabular-nums">
+                    <span
+                      style={{
+                        fontSize: `${Math.min(15 + r.losses * 3.5, 40)}px`,
+                        lineHeight: 1.05,
+                        opacity: r.losses === 0 ? 0.35 : 1,
+                      }}
+                      className="inline-block font-black text-rose-400 drop-shadow-sm"
                     >
                       {r.losses}
-                    </motion.span>
+                    </span>
                   </td>
 
                   {/* WIN% BAR */}
-                  <td className="px-5 py-4">
+                  <td className="px-4 py-3">
                     <div className="flex justify-center">
-                      <div className="relative w-36 h-11 bg-gray-800/90 rounded-full overflow-hidden border border-white/20 shadow-inner">
+                      <div className="relative w-28 h-7 bg-gray-800 rounded-full overflow-hidden border border-white/15">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${r.winPct}%` }}
-                          transition={{ duration: 1, delay: idx * 0.04, ease: "easeOut" }}
+                          transition={{ duration: 0.6, delay: Math.min(idx * 0.02, 0.2), ease: "easeOut" }}
                           className={`h-full ${
-                            r.winPct < 50 ? "bg-red-600" :
-                            r.winPct > 50 ? "bg-emerald-500" :
-                            "bg-amber-500"
+                            r.winPct < 50 ? "bg-rose-600/85" :
+                            r.winPct > 50 ? "bg-emerald-500/85" :
+                            "bg-amber-500/85"
                           }`}
                         />
-                        <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white/25 to-transparent pointer-events-none" />
-                        <span className="absolute inset-0 flex items-center justify-center font-bold text-white text-base drop-shadow-md">
+                        <span className="absolute inset-0 flex items-center justify-center font-bold text-white text-xs tabular-nums drop-shadow">
                           {r.winPct.toFixed(1)}%
                         </span>
                       </div>
@@ -246,15 +265,18 @@ export default function H2HTable({ playerId, playerName, allMatches, loading, er
                   </td>
 
                   {/* H2H Button */}
-                  <td className="px-5 py-4 text-center">
+                  <td className="px-4 py-3 text-center">
                     <button
                       onClick={() => goToMatchesVs((r as any).oppSlug ?? r.oppId, r.oppName)}
-                      className="group relative inline-flex items-center gap-2 px-5 py-2.5 bg-purple-600 rounded-lg font-bold text-white overflow-hidden transition-all duration-300 hover:bg-purple-500 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/40"
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                        isWta
+                          ? "border-pink-400/40 bg-pink-500/15 text-pink-200 hover:bg-pink-500/30"
+                          : "border-sky-400/40 bg-sky-500/15 text-sky-200 hover:bg-sky-500/30"
+                      }`}
                       aria-label={`View matches vs ${r.oppName}`}
                     >
-                      <H2HIcon className="w-5 h-5 group-hover:animate-pulse" />
+                      <H2HIcon className="w-3.5 h-3.5" />
                       <span>H2H</span>
-                      <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                     </button>
                   </td>
                 </motion.tr>
@@ -264,13 +286,13 @@ export default function H2HTable({ playerId, playerName, allMatches, loading, er
         </table>
 
         {paginatedRows.length === 0 && (
-          <div className="py-20 text-center text-gray-400 text-lg">
+          <div className="py-16 text-center text-gray-400 text-sm">
             No opponents found with the selected filters.
           </div>
         )}
       </div>
 
-      <div className="border-t border-white/20 bg-black/80 px-6 py-4">
+      <div className="border-t border-white/10 bg-gray-950/60 px-4 py-3">
         <Pagination page={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
       </div>
     </motion.div>

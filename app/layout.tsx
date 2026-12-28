@@ -6,6 +6,8 @@ import GAListener from './analytics/GAListener' // importa il listener
 import TrackPageClient from './TrackPageClient' // client-side visit tracking (fires on route changes)
 import MatomoClient from '../components/MatomoClient' // client-side Matomo tracker (migrated from pages/_app.tsx) 
 import { Montserrat } from 'next/font/google'
+import { getTour } from '@/lib/tour'
+import { TourProvider } from '@/components/TourLink'
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -35,10 +37,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const tour = await getTour()
 
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html lang="en" className={montserrat.variable} data-tour={tour.toLowerCase()}>
       <head>
         {/* Favicon: provide canonical root favicon.ico and handy fallbacks for other platforms */}
         <link rel="icon" href="/favicon.ico" />
@@ -48,7 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="alternate" type="application/rss+xml" title="Tennis My Life Blog" href="/feed.xml" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content={tour === 'WTA' ? '#211722' : '#0f172a'} />
 
         {/* Preconnects for third-party origins (do this early but sparingly) */}
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
@@ -117,7 +120,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <TrackPageClient />
         {/* Matomo tracker (migrated from pages/_app.tsx) */}
         <MatomoClient />
-        <Header />
+        <TourProvider value={tour}>
+        <Header tour={tour} />
         <main className="w-full px-0 py-6">
           {(() => {
             try {
@@ -131,6 +135,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             }
           })()}
         </main>
+        </TourProvider>
 
         <footer className="text-sm text-gray-400 py-6 text-center space-y-2">
           <div>

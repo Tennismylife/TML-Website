@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import type { Metadata } from 'next';
 import React from 'react';
 import TournamentServer from './TournamentServer';
@@ -6,6 +7,8 @@ import { prisma } from '../../../lib/prisma';
 import { redirect, permanentRedirect } from 'next/navigation';
 import { resolveCanonicalTourneyId, resolveTourneyIds } from '@/lib/tournament';
 import { extractUniqueSurfaces, extractNames } from '@/lib/utils';
+import { getTour } from '@/lib/tour';
+import { tourPath, tourUrl } from '@/lib/tour-path';
 
 interface TournamentPageProps {
   params: Promise<{ id: string }>;
@@ -48,7 +51,10 @@ async function getTournament(param: string) {
 // Metadata dinamica per il torneo
 export async function generateMetadata({ params }: any): Promise<Metadata> {
   const { id: param } = await params;
-  if (!param) return { title: 'Tournament | Tournament Stats, History, Match Results & Winners' };
+  const tour = await getTour();
+  const isWta = tour === 'WTA';
+  const singlesLabel = isWta ? "Women's Singles" : "Men's Singles";
+  if (!param) return tourMetadata({ title: `${tour} Tournament | Stats, History, Match Results & Winners` });
   const tournament = await getTournament(param);
 
   // Prefer the canonical display name when `tournament.name` is an array (use the last item)
@@ -64,15 +70,15 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
 
   const humanized = humanizeName(name);
   const site = 'https://stats.tennismylife.org';
-  const ogUrl = `${site}/tournaments/${tournament?.slug || param}`;
+  const ogUrl = tourUrl(`${site}/tournaments/${tournament?.slug || param}`, tour);
 
   // Use our dynamic OG generator API as primary social image (server-side falls back to a default)
   const ogImage = `${site}/api/og/tournament/${tournament?.slug || param}`;
 
-  const metaTitle = `${humanized} | Tournament Stats, History, Match Results & Winners`;
-  const metaDescription = `Comprehensive results, champions, schedules and match statistics for ${humanized} — browse past winners, draws, player records and historical data.`;
+  const metaTitle = `${humanized} (${tour}) | ${singlesLabel} Stats, History, Results & Winners`;
+  const metaDescription = `Comprehensive ${tour} ${singlesLabel.toLowerCase()} results, champions, draws and match statistics for ${humanized} — browse past winners, player records and historical data.`;
 
-  return {
+  return tourMetadata({
     title: metaTitle,
     description: metaDescription,
     openGraph: {
@@ -97,18 +103,21 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
       images: [{ url: ogImage, alt: metaTitle }],
     },
     alternates: { canonical: ogUrl },
-  };
+  });
 }
 
 export default async function TournamentPage({ params }: TournamentPageProps) {
   const { id: param } = await params;
+  const tour = await getTour();
+  const isWta = tour === 'WTA';
+  const singlesLabel = isWta ? "Women's Singles" : "Men's Singles";
 
   const tournament = await getTournament(param);
   if (!tournament) return <div>Tournament not found</div>;
 
   // Redirect se l’ID numerico ha uno slug canonico
   if (/^\d+$/.test(param) && tournament.slug) {
-    permanentRedirect(`/tournaments/${tournament.slug}`);
+    permanentRedirect(tourPath(`/tournaments/${tournament.slug}`, tour));
   }
 
   // Estrazione valori dai campi JSON - usa l'ultimo nome (più recente) per H1
@@ -139,9 +148,11 @@ export default async function TournamentPage({ params }: TournamentPageProps) {
 
   const indoor = extractFirst(tournament.indoor) || "TBD";
 
-  const url = `https://stats.tennismylife.org/tournaments/${tournament.slug}`;
+  const url = tourUrl(`https://stats.tennismylife.org/tournaments/${tournament.slug}`, tour);
+  const tournamentsListUrl = tourUrl('https://stats.tennismylife.org/tournaments', tour);
+  const homeUrl = tourUrl('https://stats.tennismylife.org/', tour);
 
-  const description = `Tournament page for ${humanizedName} – results, past champions and records.`;
+  const description = `${tour} ${singlesLabel.toLowerCase()} tournament page for ${humanizedName} – results, past champions and records.`;
   const ogImage = `https://stats.tennismylife.org/api/og/tournament/${tournament?.slug || param}`;
 
   // Server-side: resolve tourney ids and find first/last edition dates + most recent edition info
@@ -230,11 +241,11 @@ export default async function TournamentPage({ params }: TournamentPageProps) {
     faqItems.push({ question, answer: text });
   };
 
-  pushFaq(`When does ${humanizedName} start?`, startDateReadable);
-  pushFaq(`Where does ${humanizedName} take place?`, `${locationName}, ${country}`);
-  pushFaq(`Who won the most recent edition of ${humanizedName}?`, winner);
-  pushFaq(`Who was the top seed in the most recent edition?`, topSeed);
-  pushFaq(`How many matches were played in the most recent edition?`, matchCount);
+  pushFaq(`When does ${tour} ${humanizedName} start?`, startDateReadable);
+  pushFaq(`Where does ${tour} ${humanizedName} take place?`, `${locationName}, ${country}`);
+  pushFaq(`Who won the most recent ${tour} edition of ${humanizedName}?`, winner);
+  pushFaq(`Who was the top seed in the most recent ${tour} edition?`, topSeed);
+  pushFaq(`How many matches were played in the most recent ${tour} edition?`, matchCount);
 
   const faqJson = faqItems.length
     ? {
@@ -268,7 +279,7 @@ export default async function TournamentPage({ params }: TournamentPageProps) {
             "@context": "https://schema.org",
             "@type": "SportsEvent",
             "@id": url,
-            name: humanizedName,
+            name: `${humanizedName} (${tour} ${singlesLabel})`,
             sport: "Tennis",
             url,
             mainEntityOfPage: url,
@@ -287,7 +298,7 @@ export default async function TournamentPage({ params }: TournamentPageProps) {
             },
             organizer: {
               "@type": "SportsOrganization",
-              name: "ATP Tour",
+              name: isWta ? "WTA Tour" : "ATP Tour",
             },
             // Optional: categorie e superfici
             tournamentCategory: category,
@@ -305,16 +316,16 @@ export default async function TournamentPage({ params }: TournamentPageProps) {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://stats.tennismylife.org/" },
-              { "@type": "ListItem", position: 2, name: "Tournaments", item: "https://stats.tennismylife.org/tournaments" },
-              { "@type": "ListItem", position: 3, name: humanizedName, item: url }
+              { "@type": "ListItem", position: 1, name: isWta ? "WTA Home" : "Home", item: homeUrl },
+              { "@type": "ListItem", position: 2, name: `${tour} Tournaments`, item: tournamentsListUrl },
+              { "@type": "ListItem", position: 3, name: `${humanizedName} (${tour})`, item: url }
             ]
           }),
         }}
       />
 
       {/* Componenti UI */}
-      <h1 className="sr-only">{humanizedName}</h1>
+      <h1 className="sr-only">{`${tour} ${humanizedName} – ${singlesLabel}`}</h1>
       <TournamentHeaderServer id={tournament.id} />
       <TournamentServer id={tournament.id} />
     </>

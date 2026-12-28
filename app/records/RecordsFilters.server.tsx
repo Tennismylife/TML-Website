@@ -1,6 +1,9 @@
+import { RecordAnchor } from "@/app/records/RecordLink";
 import React from 'react';
 import { keyFromParamLabel } from '@/lib/levels';
 import { buildRecordFilters, resolveRecordHref } from './record-links';
+import { getTour } from '@/lib/tour';
+import { recordTourLabel } from './tour-labels';
 
 interface Props {
   activeTab: string | null | undefined;
@@ -31,7 +34,8 @@ function getLinkRel(href: string) {
   return href.includes('?') ? 'nofollow' : undefined;
 }
 
-export default function RecordsFilters({ activeTab, activeSubTab, currentPath, searchParams = {} }: Props) {
+export default async function RecordsFilters({ activeTab, activeSubTab, currentPath, searchParams = {} }: Props) {
+  const tour = await getTour();
   // Temporary debug to see what values are being passed
   console.log('[RecordsFilters] activeTab:', activeTab, 'activeSubTab:', activeSubTab, 'searchParams:', searchParams);
   const toArray = (v?: string | string[]) => (v === undefined ? [] : (Array.isArray(v) ? v : [v]));
@@ -92,11 +96,11 @@ export default function RecordsFilters({ activeTab, activeSubTab, currentPath, s
   const levelList = ['G','M','F','250','500','D'];
   const levelNames: Record<string, string> = {
     G: 'Grand Slam',
-    M: 'Masters 1000',
-    F: 'ATP Finals',
+    M: recordTourLabel('Masters 1000', tour),
+    F: recordTourLabel('ATP Finals', tour),
     500: '500',
     250: '250',
-    D: 'Davis Cup',
+    D: recordTourLabel('Davis Cup', tour),
   };
 
   const isSeasonsOrSame = activeTab === 'same' || activeTab === 'seasons';
@@ -218,6 +222,7 @@ export default function RecordsFilters({ activeTab, activeSubTab, currentPath, s
     if (['count','entries','titles','timespan','roundsonentries','round','same'].includes(activeTab || '') && l === 'D') return false;
     if (activeTab === 'ages' && l === 'D') return false;
     if (activeTab === 'seasons' && ['entries','titles','round'].includes(effectiveSub || '') && l === 'D') return false;
+    if (activeTab === 'seasons' && effectiveSub === 'titles' && l === 'F') return false;
     if (isAtAgeLike && ['entries','titles','round'].includes(effectiveSub || '') && l === 'D') return false;
     if (activeTab === 'neededto' && effectiveSub === 'titles' && l === 'D') return false;
     if (activeTab === 'counterseasons' && ['round','titles'].includes(effectiveSub || '') && l === 'D') return false;
@@ -225,129 +230,163 @@ export default function RecordsFilters({ activeTab, activeSubTab, currentPath, s
     return true;
   });
 
+  const surfaceColors: Record<string, string> = {
+    Hard: '#38bdf8',
+    Clay: '#f97316',
+    Grass: '#22c55e',
+    Carpet: '#a855f7',
+  };
+  const isWta = currentPath.startsWith('/wta/') || tour === 'WTA';
+  const activeBg = isWta ? '#db2777' : '#0284c7';
+  const activeShadow = isWta
+    ? '0 0 14px rgba(219, 39, 119, 0.35)'
+    : '0 0 14px rgba(2, 132, 199, 0.35)';
+  const pillClass = (active: boolean) =>
+    `inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-150 ${
+      active
+        ? 'border-transparent'
+        : 'bg-gray-800/75 border-white/10 text-gray-300 hover:bg-white/10 hover:text-white hover:border-white/25'
+    }`;
+  const pillStyle = (active: boolean) =>
+    active
+      ? { backgroundColor: activeBg, color: '#FFFFFF', WebkitTextFillColor: '#FFFFFF', boxShadow: activeShadow }
+      : undefined;
+  const hasAnyActive =
+    selectedSurfaces.size > 0 ||
+    selectedLevels.size > 0 ||
+    selectedRounds !== '' ||
+    selectedBestOf !== null;
+  const resetHref = buildRecordHref(activeTab, effectiveSub, [], [], undefined, null, currentPath);
+
   return (
-    <div className="mb-4 text-gray-100">
+    <div className="mb-5 rounded-2xl border border-white/10 bg-gray-900/80 p-4 shadow-xl backdrop-blur-sm text-gray-100 space-y-3">
       {/* Surfaces */}
       {showSurfaces && (
-        <fieldset className="mb-4 p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Surface</legend>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={buildRecordHref(activeTab, effectiveSub, [], Array.from(selectedLevels), selectedRounds, selectedBestOf, currentPath)}
-              rel={getLinkRel(buildRecordHref(activeTab, effectiveSub, [], Array.from(selectedLevels), selectedRounds, selectedBestOf, currentPath))}
-              className={`px-5 py-2 rounded-full font-medium ${selectedSurfaces.size === 0 ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-              All
-            </a>
-            {SURFACE_LIST.map(surface => (
-              (() => {
-                const href = buildRecordHref(activeTab, effectiveSub, [surface], Array.from(selectedLevels), selectedRounds, selectedBestOf, currentPath);
-                return (
-              <a
-                key={surface}
-                href={href}
-                rel={getLinkRel(href)}
-                className={`px-5 py-2 rounded-full font-medium ${selectedSurfaces.has(surface) ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-                {surfaceEmojis[surface]} {surface}
-              </a>
-                );
-              })()
-            ))}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Surface
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {(() => {
+              const href = buildRecordHref(activeTab, effectiveSub, [], Array.from(selectedLevels), selectedRounds, selectedBestOf, currentPath);
+              const active = selectedSurfaces.size === 0;
+              return (
+                <RecordAnchor href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  All
+                </RecordAnchor>
+              );
+            })()}
+            {SURFACE_LIST.map(surface => {
+              const active = selectedSurfaces.has(surface);
+              const href = buildRecordHref(activeTab, effectiveSub, active ? [] : [surface], Array.from(selectedLevels), selectedRounds, selectedBestOf, currentPath);
+              return (
+                <RecordAnchor key={surface} href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: surfaceColors[surface] }} />
+                  <span>{surface}</span>
+                </RecordAnchor>
+              );
+            })}
           </div>
-        </fieldset>
+        </div>
       )}
 
       {/* Levels */}
       {showLevels && (
-        <fieldset className="mb-4 p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Level</legend>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), [], selectedRounds, selectedBestOf, currentPath)}
-              rel={getLinkRel(buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), [], selectedRounds, selectedBestOf, currentPath))}
-              className={`px-5 py-2 rounded-full font-medium ${selectedLevels.size === 0 ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-              All
-            </a>
-            {filteredLevelList.map(level => (
-              (() => {
-                const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), [level], selectedRounds, selectedBestOf, currentPath);
-                return (
-              <a
-                key={level}
-                href={href}
-                rel={getLinkRel(href)}
-                className={`px-5 py-2 rounded-full font-medium ${selectedLevels.has(level) ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-                {levelNames[level] || level}
-              </a>
-                );
-              })()
-            ))}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pt-2 border-t border-white/5 first:pt-0 first:border-t-0">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Level
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {(() => {
+              const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), [], selectedRounds, selectedBestOf, currentPath);
+              const active = selectedLevels.size === 0;
+              return (
+                <RecordAnchor href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  All
+                </RecordAnchor>
+              );
+            })()}
+            {filteredLevelList.map(level => {
+              const active = selectedLevels.has(level);
+              const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), active ? [] : [level], selectedRounds, selectedBestOf, currentPath);
+              return (
+                <RecordAnchor key={level} href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  {levelNames[level] || level}
+                </RecordAnchor>
+              );
+            })}
           </div>
-        </fieldset>
+        </div>
       )}
 
       {/* Rounds */}
       {showRounds && (
-        <fieldset className="mb-4 p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Rounds</legend>
-          <div className="flex flex-wrap gap-3">
-            {showAllRounds && (
-              (() => {
-                const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), undefined, selectedBestOf, currentPath);
-                return (
-              <a
-                href={href}
-                rel={getLinkRel(href)}
-                className={`px-5 py-2 rounded-full font-medium ${selectedRounds === '' ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-                All
-              </a>
-                );
-              })()
-            )}
-            {ROUND_LIST.map(r => (
-              (() => {
-                const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), r, selectedBestOf, currentPath);
-                return (
-              <a
-                key={r}
-                href={href}
-                rel={getLinkRel(href)}
-                className={`px-5 py-2 rounded-full font-medium ${effectiveRoundForDisplay === r ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-                {r}
-              </a>
-                );
-              })()
-            ))}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pt-2 border-t border-white/5 first:pt-0 first:border-t-0">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Rounds
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {showAllRounds && (() => {
+              const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), undefined, selectedBestOf, currentPath);
+              const active = selectedRounds === '';
+              return (
+                <RecordAnchor href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  All
+                </RecordAnchor>
+              );
+            })()}
+            {ROUND_LIST.map(r => {
+              const active = effectiveRoundForDisplay === r;
+              const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), active ? undefined : r, selectedBestOf, currentPath);
+              return (
+                <RecordAnchor key={r} href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  {r}
+                </RecordAnchor>
+              );
+            })}
           </div>
-        </fieldset>
+        </div>
       )}
 
       {/* Best of */}
       {showBestOf && (
-        <fieldset className="p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Best Of</legend>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), selectedRounds, null, currentPath)}
-              rel={getLinkRel(buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), selectedRounds, null, currentPath))}
-              className={`px-5 py-2 rounded-full font-medium ${selectedBestOf === null ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-              All
-            </a>
-            {BEST_OF_LIST.map(b => (
-              (() => {
-                const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), selectedRounds, b, currentPath);
-                return (
-              <a
-                key={b}
-                href={href}
-                rel={getLinkRel(href)}
-                className={`px-5 py-2 rounded-full font-medium ${selectedBestOf === b ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg' : 'bg-gray-700 text-gray-300'}`}>
-                {b}
-              </a>
-                );
-              })()
-            ))}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pt-2 border-t border-white/5 first:pt-0 first:border-t-0">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Best Of
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {(() => {
+              const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), selectedRounds, null, currentPath);
+              const active = selectedBestOf === null;
+              return (
+                <RecordAnchor href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  All
+                </RecordAnchor>
+              );
+            })()}
+            {BEST_OF_LIST.map(b => {
+              const active = selectedBestOf === b;
+              const href = buildRecordHref(activeTab, effectiveSub, Array.from(selectedSurfaces), Array.from(selectedLevels), selectedRounds, active ? null : b, currentPath);
+              return (
+                <RecordAnchor key={b} href={href} rel={getLinkRel(href)} style={pillStyle(active)} className={pillClass(active)}>
+                  {b}
+                </RecordAnchor>
+              );
+            })}
           </div>
-        </fieldset>
+        </div>
+      )}
+
+      {hasAnyActive && (
+        <div className="flex justify-end pt-2 border-t border-white/10">
+          <RecordAnchor
+            href={resetHref}
+            rel={getLinkRel(resetHref)}
+            className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-gray-200 hover:bg-white/10 transition-colors"
+          >
+            Reset filters
+          </RecordAnchor>
+        </div>
       )}
     </div>
   );

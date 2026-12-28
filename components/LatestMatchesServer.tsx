@@ -1,16 +1,26 @@
 import Link from 'next/link';
-import { prisma } from '@/lib/prisma';
-import { mapIdsToSlugs } from '@/lib/player-slugs';
+import { prismaForTour } from '@/lib/prisma';
+import { getTour } from '@/lib/tour';
+import { tourPath, type Tour } from '@/lib/tour-path';
 import { getTourneyHref, getPlayerHref, formatDateISO, createH2HUrl } from '@/lib/utils';
 import Flag from '@/components/Flag';
 
-export default async function LatestMatchesServer() {
+export default async function LatestMatchesServer({
+  tour,
+  title,
+}: {
+  tour?: Tour;
+  title?: string;
+} = {}) {
+  const effectiveTour: Tour = tour ?? (await getTour());
+  const db = prismaForTour(effectiveTour);
+  const heading = title ?? (effectiveTour === 'WTA' ? 'Latest WTA Matches' : 'Latest ATP Matches');
   let matches: any[] = [];
 
   try {
-    const raw = await prisma.match.findMany({
+    const raw = await db.match.findMany({
       orderBy: [{ tourney_date: 'desc' }, { match_num: 'desc' }, { id: 'desc' }],
-      where: { score: { not: 'To play' } },
+      where: { score: { not: 'To play' }, tourney_date: { not: null } },
       take: 10,
       select: {
         id: true,
@@ -36,22 +46,30 @@ export default async function LatestMatchesServer() {
           .map(String)
       )
     );
-    const slugMap = await mapIdsToSlugs(ids).catch(() => ({} as Record<string, string | null>));
+    let slugMap: Record<string, string | null> = {};
+    try {
+      if (ids.length > 0) {
+        const players = await db.player.findMany({
+          where: { id: { in: ids } },
+          select: { id: true, slug: true },
+        });
+        slugMap = Object.fromEntries(players.map((p: any) => [String(p.id), p.slug ?? null]));
+      }
+    } catch {}
 
     // tourney slugs
     const tourneyIdParts = Array.from(
       new Set(
         raw.map((m) => {
           const s = String(m.tourney_id || '');
-          const parts = s.split('-').filter(Boolean);
-          return parts.length === 2 ? parts[1] : s;
+          return s.replace(/^\d{4}-/, '');
         }).filter(Boolean)
       )
     );
     let tourneyMap: Record<string, string | null> = {};
     try {
       if (tourneyIdParts.length > 0) {
-        const tours = await prisma.tournament.findMany({
+        const tours = await db.tournament.findMany({
           where: { id: { in: tourneyIdParts.map((v) => Number(v)) } },
           select: { id: true, slug: true },
         });
@@ -63,8 +81,7 @@ export default async function LatestMatchesServer() {
       const wSlug = m.winner_id ? (slugMap[String(m.winner_id)] ?? null) : null;
       const lSlug = m.loser_id ? (slugMap[String(m.loser_id)] ?? null) : null;
       const s = String(m.tourney_id || '');
-      const parts = s.split('-').filter(Boolean);
-      const idPart = parts.length === 2 ? parts[1] : s;
+      const idPart = s.replace(/^\d{4}-/, '');
       return {
         ...m,
         winner_slug: wSlug,
@@ -80,8 +97,18 @@ export default async function LatestMatchesServer() {
     <div className="w-full mb-8">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-amber-400">📅</span>
-          <h2 className="text-base font-semibold text-gray-100">Latest Matches</h2>
+          <span style={{ color: effectiveTour === 'WTA' ? '#F4A7B9' : '#89CFF0' }}>📅</span>
+          <h2 className="text-base font-semibold text-gray-100">{heading}</h2>
+          <span
+            style={
+              effectiveTour === 'WTA'
+                ? { backgroundColor: 'rgba(244, 167, 185, 0.2)', borderColor: 'rgba(244, 167, 185, 0.5)', color: '#F4A7B9' }
+                : { backgroundColor: 'rgba(137, 207, 240, 0.2)', borderColor: 'rgba(137, 207, 240, 0.5)', color: '#89CFF0' }
+            }
+            className="rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+          >
+            {effectiveTour}
+          </span>
         </div>
         <span className="text-xs text-gray-400">Showing last 10 matches</span>
       </div>
@@ -89,9 +116,24 @@ export default async function LatestMatchesServer() {
       <div className="overflow-x-auto rounded border border-white/30 bg-gray-900 shadow">
         <table className="min-w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-black">
+            <tr
+              style={{
+                background:
+                  effectiveTour === 'WTA'
+                    ? 'linear-gradient(90deg, #db2777 0%, #be185d 50%, #db2777 100%)'
+                    : 'linear-gradient(90deg, #0284c7 0%, #0369a1 50%, #0284c7 100%)',
+              }}
+            >
               {['Date', 'Tournament', 'Round', 'H2H', 'Winner', 'Loser', 'Score'].map((h) => (
-                <th key={h} className="border border-white/30 px-3 py-1.5 text-center text-gray-200">
+                <th
+                  key={h}
+                  style={{
+                    color: '#FFFFFF',
+                    WebkitTextFillColor: '#FFFFFF',
+                    borderColor: 'rgba(255, 255, 255, 0.2)',
+                  }}
+                  className="latest-matches-th border px-3 py-1.5 text-center font-semibold"
+                >
                   {h}
                 </th>
               ))}
@@ -137,9 +179,12 @@ export default async function LatestMatchesServer() {
                       {m.tourney_name ? (
                         tourneyId ? (
                           <Link
-                            href={m.tourney_slug
-                              ? getTourneyHref({ slug: m.tourney_slug, year: m.year })
-                              : getTourneyHref({ id: tourneyId, year: m.year })}
+                            href={tourPath(
+                              m.tourney_slug
+                                ? getTourneyHref({ slug: m.tourney_slug, year: m.year })
+                                : getTourneyHref({ id: tourneyId, year: m.year }),
+                              effectiveTour
+                            )}
                             className="text-indigo-300 hover:underline"
                           >
                             {m.tourney_name}
@@ -157,8 +202,21 @@ export default async function LatestMatchesServer() {
                     <td className="border border-white/10 px-3 py-1.5 text-center">
                       {h2hHref ? (
                         <Link
-                          href={h2hHref}
-                          className="inline-block rounded px-1.5 py-0.5 text-[11px] font-bold bg-yellow-500/15 border border-yellow-500/40 text-yellow-400 hover:bg-yellow-500/30 transition-colors whitespace-nowrap"
+                          href={tourPath(h2hHref, effectiveTour)}
+                          style={
+                            effectiveTour === 'WTA'
+                              ? {
+                                  backgroundColor: 'rgba(244, 167, 185, 0.2)',
+                                  borderColor: 'rgba(244, 167, 185, 0.5)',
+                                  color: '#F4A7B9',
+                                }
+                              : {
+                                  backgroundColor: 'rgba(137, 207, 240, 0.2)',
+                                  borderColor: 'rgba(137, 207, 240, 0.5)',
+                                  color: '#89CFF0',
+                                }
+                          }
+                          className="inline-block rounded px-1.5 py-0.5 text-[11px] font-bold border transition-opacity hover:opacity-80 whitespace-nowrap"
                         >
                           H2H
                         </Link>

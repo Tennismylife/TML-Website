@@ -1,9 +1,12 @@
 "use client";
+import { useTourRouter as useRouter, currentTourPath } from "@/lib/tour-navigation";
 
 import React from 'react';
 import { Dispatch, SetStateAction, useEffect, useRef } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { keyFromParamLabel } from '@/lib/levels';
+import { recordTourPath } from '@/lib/record-tour-path';
+import { useRecordsTour } from './AtpRecordCommentary';
 
 const SURFACE_LIST = ["Hard", "Clay", "Grass", "Carpet"];
 const ROUND_LIST = ["R128", "R64", "R32", "R16", "QF", "SF", "F"];
@@ -25,19 +28,32 @@ interface FiltersComponentProps {
 function FilterButton({
   isActive,
   onClick,
+  tour,
   children,
 }: {
   isActive: boolean;
   onClick: () => void;
+  tour?: string;
   children: React.ReactNode;
 }) {
+  const isWta = tour === "WTA";
+  const activeBg = isWta ? "#db2777" : "#0284c7";
+  const activeShadow = isWta ? "0 0 14px rgba(219, 39, 119, 0.35)" : "0 0 14px rgba(2, 132, 199, 0.35)";
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={isActive}
-      className={`px-5 py-2 rounded-full font-medium transition-all duration-200 transform hover:scale-105 flex items-center gap-2
-        ${isActive ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg" : "bg-gray-700 text-gray-300 hover:bg-gray-600 cursor-pointer"}`}
+      style={
+        isActive
+          ? { backgroundColor: activeBg, color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", boxShadow: activeShadow }
+          : undefined
+      }
+      className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-150 flex items-center gap-2 cursor-pointer ${
+        isActive
+          ? "border-transparent"
+          : "bg-gray-800/75 border-white/10 text-gray-300 hover:bg-white/10 hover:text-white hover:border-white/25"
+      }`}
     >
       {children}
     </button>
@@ -56,6 +72,7 @@ export default function FiltersComponent({
   activeTab,
   activeSubTab,
 }: FiltersComponentProps) {
+  const tour = useRecordsTour();
   const router = useRouter();
   const searchParams = useSearchParams();
   const lastAppliedQS = useRef<string | null>(null);
@@ -196,6 +213,7 @@ export default function FiltersComponent({
     if (["count","entries","titles","timespan","roundsonentries","round","same"].includes(activeTab) && l === "D") return false;
     if (activeTab === 'ages' && l === 'D') return false;
     if (activeTab === "seasons" && ["entries","titles","round"].includes(activeSubTab || "") && l === "D") return false;
+    if (activeTab === "seasons" && activeSubTab === "titles" && l === "F") return false;
     if (isAtAgeLike && ["entries","titles","round"].includes(activeSubTab || "") && l === "D") return false;
     if (activeTab === "neededto" && activeSubTab === "titles" && l === "D") return false;
     if (activeTab === "counterseasons" && ["round","titles"].includes(activeSubTab || "") && l === "D") return false;
@@ -375,22 +393,47 @@ export default function FiltersComponent({
     lastAppliedQS.current = newCanon;
     if (debugMode) console.log("[filters-debug] performing replace ->", newPath + desiredSearch);
     try {
-      if (typeof window !== 'undefined') window.history.replaceState(null, '', newPath + desiredSearch);
+      if (typeof window !== 'undefined') window.history.replaceState(null, '', currentTourPath(newPath + desiredSearch));
     } catch (e) {
       try { router.replace(newPath + desiredSearch); } catch {}
     }
-  }, [selectedSurfaces, selectedLevels, selectedRounds, selectedBestOf, activeTab, activeSubTab, searchParams, router]);
+  }, [selectedSurfaces, selectedLevels, selectedRounds, selectedBestOf, activeTab, activeSubTab, searchParams, router, tour]);
 
-  const selectSurface = (surface: string) => setSelectedSurfaces(new Set([surface]));
-  const selectLevel = (level: string) => setSelectedLevels(new Set([level]));
+  const surfaceColors: Record<string, string> = {
+    Hard: "#38bdf8",
+    Clay: "#f97316",
+    Grass: "#22c55e",
+    Carpet: "#a855f7",
+  };
+
+  const selectSurface = (surface: string) =>
+    setSelectedSurfaces(prev => (prev.size === 1 && prev.has(surface) ? new Set() : new Set([surface])));
+  const selectLevel = (level: string) =>
+    setSelectedLevels(prev => (prev.size === 1 && prev.has(level) ? new Set() : new Set([level])));
+
+  const hasAnyActive =
+    selectedSurfaces.size > 0 ||
+    selectedLevels.size > 0 ||
+    selectedRounds !== "" ||
+    selectedBestOf !== null;
+
+  const resetAllFilters = () => {
+    setSelectedSurfaces(new Set());
+    setSelectedLevels(new Set());
+    setSelectedRounds("");
+    setSelectedBestOf(null);
+  };
 
   return (
-    <div className="mb-4 text-gray-100">
+    <div className="mb-5 rounded-2xl border border-white/10 bg-gray-900/80 p-4 shadow-xl backdrop-blur-sm text-gray-100 space-y-3">
       {showSurfaces && (
-        <fieldset className="mb-4 p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Surface</legend>
-          <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Surface
+          </span>
+          <div className="flex flex-wrap gap-2">
             <FilterButton
+              tour={tour}
               isActive={selectedSurfaces.size === 0}
               onClick={() => setSelectedSurfaces(new Set())}
             >
@@ -399,21 +442,29 @@ export default function FiltersComponent({
             {SURFACE_LIST.map(surface => (
               <FilterButton
                 key={surface}
+                tour={tour}
                 isActive={selectedSurfaces.has(surface)}
                 onClick={() => selectSurface(surface)}
               >
-                {surfaceEmojis[surface]} {surface}
+                <span
+                  className="h-2.5 w-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: surfaceColors[surface] }}
+                />
+                <span>{surface}</span>
               </FilterButton>
             ))}
           </div>
-        </fieldset>
+        </div>
       )}
 
       {showLevels && (
-        <fieldset className="mb-4 p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Level</legend>
-          <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pt-2 border-t border-white/5 first:pt-0 first:border-t-0">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Level
+          </span>
+          <div className="flex flex-wrap gap-2">
             <FilterButton
+              tour={tour}
               isActive={selectedLevels.size === 0}
               onClick={() => setSelectedLevels(new Set())}
             >
@@ -422,6 +473,7 @@ export default function FiltersComponent({
             {filteredLevelList.map(level => (
               <FilterButton
                 key={level}
+                tour={tour}
                 isActive={selectedLevels.has(level)}
                 onClick={() => selectLevel(level)}
               >
@@ -429,15 +481,18 @@ export default function FiltersComponent({
               </FilterButton>
             ))}
           </div>
-        </fieldset>
+        </div>
       )}
 
       {showRounds && (
-        <fieldset className="mb-4 p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Rounds</legend>
-          <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pt-2 border-t border-white/5 first:pt-0 first:border-t-0">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Rounds
+          </span>
+          <div className="flex flex-wrap gap-2">
             {showAllRounds && !(activeTab === 'counterseasons' && activeSubTab === 'round') && (
               <FilterButton
+                tour={tour}
                 isActive={selectedRounds === ""}
                 onClick={() => setSelectedRounds("")}
               >
@@ -447,21 +502,25 @@ export default function FiltersComponent({
             {ROUND_LIST.map(round => (
               <FilterButton
                 key={round}
+                tour={tour}
                 isActive={selectedRounds === round}
-                onClick={() => setSelectedRounds(round)}
+                onClick={() => setSelectedRounds(prev => (prev === round ? "" : round))}
               >
                 {round}
               </FilterButton>
             ))}
           </div>
-        </fieldset>
+        </div>
       )}
 
       {showBestOf && (
-        <fieldset className="p-4 rounded-xl border border-gray-600 bg-gray-900">
-          <legend className="text-lg font-semibold mb-3 text-white px-2">Best Of</legend>
-          <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pt-2 border-t border-white/5 first:pt-0 first:border-t-0">
+          <span className="w-20 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
+            Best Of
+          </span>
+          <div className="flex flex-wrap gap-2">
             <FilterButton
+              tour={tour}
               isActive={selectedBestOf === null}
               onClick={() => setSelectedBestOf(null)}
             >
@@ -470,14 +529,27 @@ export default function FiltersComponent({
             {BEST_OF_LIST.map(bestOf => (
               <FilterButton
                 key={bestOf}
+                tour={tour}
                 isActive={selectedBestOf === bestOf}
-                onClick={() => setSelectedBestOf(bestOf)}
+                onClick={() => setSelectedBestOf(prev => (prev === bestOf ? null : bestOf))}
               >
                 {bestOf}
               </FilterButton>
             ))}
           </div>
-        </fieldset>
+        </div>
+      )}
+
+      {hasAnyActive && (
+        <div className="flex justify-end pt-2 border-t border-white/10">
+          <button
+            type="button"
+            onClick={resetAllFilters}
+            className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-gray-200 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            Reset filters
+          </button>
+        </div>
       )}
     </div>
   );

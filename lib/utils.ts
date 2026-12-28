@@ -64,6 +64,7 @@ export const IOC_TO_ISO: Record<string, string> = {
   FIJ: "FJ", // 🇫🇯 Fiji
   FIN: "FI", // 🇫🇮 Finland
   FRA: "FR", // 🇫🇷 France
+  FRG: "DE", // 🇩🇪 West Germany
   FSM: "FM", // 🇫🇲 Micronesia
   GBR: "GB", // 🇬🇧 United Kingdom
   GEO: "GE", // 🇬🇪 Georgia
@@ -133,6 +134,7 @@ export const IOC_TO_ISO: Record<string, string> = {
   RSA: "ZA", // 🇿🇦 South Africa
   RUS: "RU", // 🇷🇺 Russia
   SAM: "WS", // 🇼🇸 Samoa
+  SLO: "SI", // 🇸🇮 Slovenia
   SRB: "RS", // 🇷🇸 Serbia
   SUI: "CH", // 🇨🇭 Switzerland
   SVK: "SK", // 🇸🇰 Slovakia
@@ -484,11 +486,11 @@ export function getTourneyHref({ id, name, slug, year }: { id?: string | number 
   // Fallback to ID links if slug not available
   if (id != null) {
     const sid = String(id);
-    const parts = sid.split('-');
-    if (parts.length === 2) {
+    const parts = /^(\d{4})-(.+)$/.exec(sid);
+    if (parts) {
       // legacy composite id like "2023-123" -> /tournaments/123/2023
-      const yearPart = parts[0];
-      const idPart = parts[1];
+      const yearPart = parts[1];
+      const idPart = parts[2];
       return `/tournaments/${idPart}/${yearPart}`;
     }
     return `/tournaments/${sid}${y}`;

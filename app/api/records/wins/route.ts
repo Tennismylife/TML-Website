@@ -1,10 +1,9 @@
-﻿import { NextRequest, NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { getTour } from "@/lib/tour";
+import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = 'force-dynamic';
 
-const prisma = globalThis.prisma || new PrismaClient();
-if (process.env.NODE_ENV !== "production") globalThis.prisma = prisma;
 
 export async function GET(request: NextRequest) {
   try {
@@ -89,6 +88,9 @@ export async function GET(request: NextRequest) {
       if (selectedLevels.length) {
         params.push(selectedLevels);
         conditions.push(`m.tourney_level = ANY($${params.length})`);
+        if (selectedLevels.includes("D") && (await getTour()) === "WTA") {
+          conditions.push(`(m.tourney_name IS NULL OR LOWER(m.tourney_name) NOT LIKE '%wightman%')`);
+        }
       }
       if (selectedRounds.length) {
         params.push(selectedRounds);
@@ -107,10 +109,13 @@ export async function GET(request: NextRequest) {
 
       const whereClause = conditions.join(' AND ');
       const sql = `
-        SELECT m.winner_id, m.winner_name, m.winner_ioc, COUNT(*) AS wins
+        SELECT m.winner_id,
+               MAX(m.winner_name) AS winner_name,
+               MAX(m.winner_ioc) AS winner_ioc,
+               COUNT(*) AS wins
         FROM "Match" m
         WHERE ${whereClause}
-        GROUP BY m.winner_id, m.winner_name, m.winner_ioc
+        GROUP BY m.winner_id
         ORDER BY wins DESC
         LIMIT 100
       `;

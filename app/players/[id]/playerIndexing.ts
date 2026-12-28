@@ -1,9 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 import { prisma } from '@/lib/prisma';
+import { getTour } from '@/lib/tour';
 
 const WHITELIST_FILE_PATH = path.join(process.cwd(), 'public', 'players-surface-whitelist.json');
+const WTA_WHITELIST_FILE_PATH = path.join(process.cwd(), 'public', 'wta-players-surface-whitelist.json');
 let cachedSurfaceAllowlist: Set<string> | null = null;
+let cachedWtaSurfaceAllowlist: Set<string> | null = null;
 
 const SEASON_INDEX_MANUAL_ALLOWLIST = new Set(['alex-molcan']);
 const SEASON_ALWAYS_INDEX_YEARS = new Set([2024, 2025, 2026]);
@@ -25,27 +28,33 @@ async function resolvePlayerForIndexing(idOrSlug: string) {
   });
 }
 
-function loadSurfaceAllowlist(): Set<string> {
-  if (cachedSurfaceAllowlist) return cachedSurfaceAllowlist;
+function loadSurfaceAllowlist(tour: 'ATP' | 'WTA' = 'ATP'): Set<string> {
+  if (tour === 'WTA' && cachedWtaSurfaceAllowlist) return cachedWtaSurfaceAllowlist;
+  if (tour === 'ATP' && cachedSurfaceAllowlist) return cachedSurfaceAllowlist;
 
+  const filePath = tour === 'WTA' ? WTA_WHITELIST_FILE_PATH : WHITELIST_FILE_PATH;
+  let allowlist: Set<string>;
   try {
-    const raw = fs.readFileSync(WHITELIST_FILE_PATH, 'utf-8');
+    const raw = fs.readFileSync(filePath, 'utf-8');
     const json = JSON.parse(raw);
     const slugs = Array.isArray(json.slugs) ? json.slugs : [];
-    cachedSurfaceAllowlist = new Set(slugs.map((slug: string) => String(slug).toLowerCase()));
+    allowlist = new Set(slugs.map((slug: string) => String(slug).toLowerCase()));
   } catch {
-    cachedSurfaceAllowlist = new Set();
+    allowlist = new Set();
   }
 
-  return cachedSurfaceAllowlist;
+  if (tour === 'WTA') cachedWtaSurfaceAllowlist = allowlist;
+  else cachedSurfaceAllowlist = allowlist;
+  return allowlist;
 }
 
 export async function isPlayerInTop100IndexAllowlist(idOrSlug: string): Promise<boolean> {
   try {
     const player = await resolvePlayerForIndexing(idOrSlug);
     if (!player?.slug) return false;
-    const allowlist = loadSurfaceAllowlist();
-    return allowlist.has(player.slug);
+    const tour = await getTour();
+    const allowlist = loadSurfaceAllowlist(tour);
+    return allowlist.has(player.slug.toLowerCase());
   } catch {
     return false;
   }

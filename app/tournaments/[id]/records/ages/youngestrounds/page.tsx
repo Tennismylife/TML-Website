@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import RecordsPageClient from '@/app/tournaments/[id]/records/RecordsClient';
 import { getTournamentName, getTournamentSlug } from '@/lib/getTournamentName';
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const title = `Youngest Round Appearances at ${tournamentName} | Tennis Records`;
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
   const ogImage = `${site}/og/site-preview.png`;
-  const description = `The youngest players ever to reach each round at ${tournamentName}. Age records per round from Open Era men's singles.`;
+  const description = `The youngest players ever to reach each round at ${tournamentName}. Age records per round from Open Era Singles.`;
 
   let canonicalSlug = String(p.id);
   let indexPage = true;
@@ -30,14 +31,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     indexPage = shouldIndexRecords(t?.category, t?.years ?? null);
   }
   const ogUrl = `${site}/tournaments/${canonicalSlug}/records/ages/youngestrounds`;
-  return {
+  return tourMetadata({
     title,
     description,
     openGraph: { title, description, url: ogUrl, siteName: 'Tennis My Life', images: [{ url: ogImage, alt: `${tournamentName} - Youngest Round Appearances`, width: 1200, height: 630, type: 'image/png' }] },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
     alternates: { canonical: ogUrl },
     robots: { index: indexPage, follow: true },
-  };
+  });
 }
 
 export default async function Page({ params }: any) {
@@ -47,7 +48,7 @@ export default async function Page({ params }: any) {
   const slugId = await getTournamentSlug(id).catch(() => id);
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
   const pageTitle = `Youngest Round Appearances at ${tournamentName} | Tennis Records`;
-  const pageDescription = `The youngest players ever to reach each round at ${tournamentName}. Age records per round from Open Era men's singles.`;
+  const pageDescription = `The youngest players ever to reach each round at ${tournamentName}. Age records per round from Open Era Singles.`;
   const canonical = `${site}/tournaments/${slugId}/records/ages/youngestrounds`;
 
   // SSR data fetch for ages/youngestrounds table

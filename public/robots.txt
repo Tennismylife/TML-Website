@@ -8,11 +8,16 @@ Disallow: /players/*/matches?*
 
 Disallow: /api/
 Disallow: /tournaments/*/*/records
+Disallow: /wta/tournaments/*/*/records
 
 # Crawl only canonical /records slug URLs, never filter query combinations.
 Disallow: /records?*
 Disallow: /records/*?*
+Disallow: /wta/records?*
+Disallow: /wta/records/*?*
 
 # Sitemap
 Sitemap: https://stats.tennismylife.org/sitemaps/sitemap_index.xml
+Sitemap: https://stats.tennismylife.org/sitemaps/sitemap-wta-index.xml
+Sitemap: https://stats.tennismylife.org/sitemap-wta-records.xml
 Sitemap: https://stats.tennismylife.org/sitemaps/sitemap-h2h-shanghai-2026.xml

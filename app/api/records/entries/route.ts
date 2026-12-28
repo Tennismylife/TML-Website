@@ -1,10 +1,9 @@
+import { prisma } from "@/lib/prisma";
+import { getTour } from "@/lib/tour";
 import { NextRequest, NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
 
 export const dynamic = 'force-dynamic';
 
-const prisma = global.prisma || new PrismaClient();
-if (process.env.NODE_ENV !== "production") global.prisma = prisma;
 
 type PlayerEntry = {
   id: string;
@@ -15,6 +14,8 @@ type PlayerEntry = {
 
 export async function GET(request: NextRequest) {
   try {
+    const tour = await getTour();
+    const schema = tour === "WTA" ? "wta" : "public";
     const url = new URL(request.url);
     const selectedSurfaces = url.searchParams.getAll("surface");
     const selectedLevels = url.searchParams.getAll("level");
@@ -27,30 +28,37 @@ export async function GET(request: NextRequest) {
     let entriesData: { player_id: string; entries: number }[] = [];
 
     if (hasFilters) {
-      const filters: any = {
-        ...(selectedSurfaces.length ? { surface: { in: selectedSurfaces } } : {}),
-        ...(selectedLevels.length ? { tourney_level: { in: selectedLevels } } : {}),
-      };
+      const conditions: string[] = [
+        `pt.tourney_level <> 'D'`,
+        `NOT EXISTS (SELECT 1 FROM "${schema}"."Match" m WHERE m.event_id = pt.event_id AND m.team_event = true)`,
+      ];
+      const params: any[] = [];
 
-      // Trova tutte le coppie uniche player_id-event_id
-      const participations = await prisma.playerTournament.findMany({
-        where: filters,
-        distinct: ["player_id", "event_id"],
-        select: { player_id: true },
-      });
+      if (selectedSurfaces.length) {
+        params.push(selectedSurfaces);
+        conditions.push(`pt.surface = ANY($${params.length})`);
+      }
+      if (selectedLevels.length) {
+        params.push(selectedLevels);
+        conditions.push(`pt.tourney_level = ANY($${params.length})`);
+      }
 
-      // Raggruppa e conta le entries per player_id
-      const entriesMap = new Map<string, number>();
-      participations.forEach(p => {
-        entriesMap.set(p.player_id, (entriesMap.get(p.player_id) || 0) + 1);
-      });
+      const rows = await prisma.$queryRawUnsafe<{ player_id: string; entries: number }[]>(
+        `SELECT pt.player_id, COUNT(DISTINCT pt.event_id)::int AS entries
+         FROM "${schema}"."PlayerTournament" pt
+         WHERE ${conditions.join(" AND ")}
+         GROUP BY pt.player_id
+         ORDER BY entries DESC
+         LIMIT 100`,
+        ...params
+      );
 
-      entriesData = Array.from(entriesMap.entries())
-        .map(([player_id, entries]) => ({ player_id, entries }))
-        .sort((a, b) => b.entries - a.entries)
-        .slice(0, 100);
+      entriesData = rows.map(r => ({
+        player_id: r.player_id,
+        entries: Number(r.entries),
+      }));
     } else {
-      // Nessun filtro → usa la view mVEntries
+      // Nessun filtro → usa la view mVEntries (già filtrata con team_event = false)
       const topPlayed = await prisma.mVEntries.findMany({
         orderBy: { tournaments_played: "desc" },
         take: 100,

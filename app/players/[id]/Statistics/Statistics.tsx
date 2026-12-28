@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import type { Match } from "@/types";
@@ -202,7 +202,7 @@ export default function Statistics({ playerId }: StatisticsProps) {
     ["1st Srv. Return Won %", "2nd Srv. Return Won %", "Break Points Won %", "Return Games Won %"].includes(s.label)
   );
 
-  const serveAcesDFColors = ["#3b82f6", "#ef4444"];
+  const serveAcesDFColors = ["#64748b", "#ef4444"];
   const retAcesDFColors = ["#ef4444", "#f59e0b"];
 
   return (
@@ -241,15 +241,28 @@ export default function Statistics({ playerId }: StatisticsProps) {
                   </BarChart>
                 </ResponsiveContainer>
                 <div className="mt-3 flex gap-4">
-                  {serveAcesDF.map((s, i) => (
-                    <div key={s.label} className="flex-1 rounded-lg px-3 py-2 text-center"
-                      style={{ background: `${serveAcesDFColors[i % 2]}18`, border: `1px solid ${serveAcesDFColors[i % 2]}30` }}>
-                      <div className="text-3xl font-black" style={{ color: serveAcesDFColors[i % 2] }}>
-                        {typeof s.value === "number" ? Math.round(s.value) : s.value}
+                  {serveAcesDF.map((s, i) => {
+                    const isAces = s.label === "Aces";
+                    return (
+                      <div
+                        key={s.label}
+                        className="flex-1 rounded-lg px-3 py-2 text-center"
+                        style={
+                          isAces
+                            ? { background: "transparent", border: "1px solid rgba(255,255,255,0.08)" }
+                            : { background: `${serveAcesDFColors[i % 2]}18`, border: `1px solid ${serveAcesDFColors[i % 2]}30` }
+                        }
+                      >
+                        <div
+                          className="text-3xl font-black"
+                          style={{ color: isAces ? "#e5e7eb" : serveAcesDFColors[i % 2] }}
+                        >
+                          {typeof s.value === "number" ? Math.round(s.value) : s.value}
+                        </div>
+                        <div className="text-base font-bold text-gray-300 mt-0.5">{s.label}</div>
                       </div>
-                      <div className="text-base font-bold text-gray-300 mt-0.5">{s.label}</div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </ChartCard>
 

@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import { getTournamentName, getTournamentSlug, shouldIndexRecords } from '@/lib/getTournamentName';
 import { prisma } from '@/lib/prisma';
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const tournamentName = await getTournamentName(p.id);
   const site = process.env.SITE_URL?.replace(/\/+$|\/$/, '') || 'https://stats.tennismylife.org';
   const title = `Best Winning Percentage at ${tournamentName}`;
-  const description = `Players with the best winning percentage in men's singles at ${tournamentName}. Minimum match threshold applied. Open Era records.`;
+  const description = `Players with the best winning percentage in Singles at ${tournamentName}. Minimum match threshold applied. Open Era records.`;
 
   let canonicalSlug = String(p.id);
   let indexPage = true;
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   const ogUrl = `${site}/tournaments/${canonicalSlug}/records/percentage/overall`;
 
-  return {
+  return tourMetadata({
     title,
     description,
     openGraph: {
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     twitter: { card: 'summary_large_image', title, description, images: [`${site}/og/site-preview.png`] },
     alternates: { canonical: ogUrl },
     robots: { index: indexPage, follow: true },
-  };
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -52,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const slugId = await getTournamentSlug(id).catch(() => id);
   const site = process.env.SITE_URL?.replace(/\/+$|\/$/, '') || 'https://stats.tennismylife.org';
   const pageTitle = `Best Winning Percentage at ${tournamentName}`;
-  const pageDescription = `Players with the best winning percentage in men's singles at ${tournamentName}. Minimum match threshold applied. Open Era records.`;
+  const pageDescription = `Players with the best winning percentage in Singles at ${tournamentName}. Minimum match threshold applied. Open Era records.`;
   const canonical = `${site}/tournaments/${slugId}/records/percentage/overall`;
 
   // SSR data fetch for percentage/overall table

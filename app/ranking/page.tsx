@@ -1,7 +1,9 @@
 "use client";
+import { useTourRouter as useRouter } from "@/lib/tour-navigation";
+import { TourAnchor, useLinkTour } from "@/components/TourLink";
 
 import React, { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import RankingTable, { Ranking } from "./RankingTable";
 
 interface DateItem {
@@ -12,6 +14,7 @@ interface DateItem {
 export default function RankingPage() {
   const router = useRouter();
   const pathname = usePathname();
+  const isWta = useLinkTour() === "WTA";
 
   const [rankings, setRankings] = useState<Ranking[]>([]);
   const [datesByYear, setDatesByYear] = useState<DateItem[]>([]);
@@ -144,10 +147,24 @@ export default function RankingPage() {
       <main className="w-full min-h-screen bg-gray-900 text-white flex flex-col p-4">
         {/* TITLE */}
         <h1 className="text-3xl font-bold text-center mb-6 text-yellow-400">
-          All ATP Rankings Reconstructed<br />
+          {isWta ? "All WTA Rankings" : "All ATP Rankings Reconstructed"}<br />
           Week by Week
         </h1>
 
+        {isWta ? (
+<>
+        {/* DISCLAIMER */}
+        <div className="w-full mb-6 p-4 bg-gray-800 rounded-lg border border-gray-700">
+          <p className="text-gray-300 text-sm leading-relaxed">
+            The <span className="!text-cyan-400 font-semibold">WTA ranking</span> is the official weekly ranking of women&apos;s professional tennis. This archive contains the official WTA singles rankings starting from <span className="!text-cyan-400">4 November 1975</span>, the first list available in the archive.
+          </p>
+          <p className="text-gray-300 text-sm leading-relaxed mt-2">
+            Ranks and points are shown exactly as published by the WTA for each week.
+          </p>
+        </div>
+        </>
+        ) : (
+<>
         {/* DISCLAIMER */}
         <div className="w-full mb-6 p-4 bg-gray-800 rounded-lg border border-gray-700">
           <p className="text-gray-300 text-sm leading-relaxed">
@@ -180,6 +197,8 @@ export default function RankingPage() {
           </p>
         </div>
 
+        </>
+        )}
         <div className="flex items-center justify-center min-h-screen text-gray-300">Loading dates...</div>
       </main>
     );
@@ -188,10 +207,24 @@ export default function RankingPage() {
       <main className="w-full min-h-screen bg-gray-900 text-white flex flex-col p-4">
         {/* TITLE */}
         <h1 className="text-3xl font-bold text-center mb-6 text-yellow-400">
-          All ATP Rankings Reconstructed<br />
+          {isWta ? "All WTA Rankings" : "All ATP Rankings Reconstructed"}<br />
           Week by Week
         </h1>
 
+        {isWta ? (
+<>
+        {/* DISCLAIMER */}
+        <div className="w-full mb-6 p-4 bg-gray-800 rounded-lg border border-gray-700">
+          <p className="text-gray-300 text-sm leading-relaxed">
+            The <span className="!text-cyan-400 font-semibold">WTA ranking</span> is the official weekly ranking of women&apos;s professional tennis. This archive contains the official WTA singles rankings starting from <span className="!text-cyan-400">4 November 1975</span>, the first list available in the archive.
+          </p>
+          <p className="text-gray-300 text-sm leading-relaxed mt-2">
+            Ranks and points are shown exactly as published by the WTA for each week.
+          </p>
+        </div>
+        </>
+        ) : (
+<>
         {/* DISCLAIMER */}
         <div className="w-full mb-6 p-4 bg-gray-800 rounded-lg border border-gray-700">
           <p className="text-gray-300 text-sm leading-relaxed">
@@ -224,6 +257,8 @@ export default function RankingPage() {
           </p>
         </div>
 
+        </>
+        )}
         <div className="flex items-center justify-center min-h-screen text-gray-300">Loading rankings...</div>
       </main>
     );
@@ -234,16 +269,30 @@ export default function RankingPage() {
     <main className="w-full min-h-screen bg-gray-900 text-white flex flex-col p-4">
       {/* TITLE */}
       <h1 className="text-3xl font-bold text-center mb-6 text-yellow-400">
-        All ATP Rankings Reconstructed<br />
+        {isWta ? "All WTA Rankings" : "All ATP Rankings Reconstructed"}<br />
         Week-by-Week
       </h1>
       <p className="text-center text-sm text-gray-400 -mt-4 mb-6">
         Looking for all-time records by ranking?{' '}
-        <a href="/recordsranking" className="text-yellow-400 hover:text-yellow-200 underline">Ranking Records →</a>
+        <TourAnchor href="/recordsranking" className="text-yellow-400 hover:text-yellow-200 underline">Ranking Records →</TourAnchor>
         {' '}·{' '}
-        <a href="/records" className="text-yellow-400 hover:text-yellow-200 underline">All Match Records →</a>
+        <TourAnchor href="/records" className="text-yellow-400 hover:text-yellow-200 underline">All Match Records →</TourAnchor>
       </p>
 
+      {isWta ? (
+<>
+      {/* DISCLAIMER */}
+      <div className="w-full mb-6 p-4 bg-gray-800 rounded-lg border border-gray-700">
+        <p className="text-gray-300 text-sm leading-relaxed">
+          The <span className="!text-cyan-400 font-semibold">WTA ranking</span> is the official weekly ranking of women&apos;s professional tennis. This archive contains the official WTA singles rankings starting from <span className="!text-cyan-400">4 November 1975</span>, the first list available in the archive.
+        </p>
+        <p className="text-gray-300 text-sm leading-relaxed mt-2">
+          Ranks and points are shown exactly as published by the WTA for each week.
+        </p>
+      </div>
+      </>
+      ) : (
+<>
       {/* DISCLAIMER */}
       <div className="w-full mb-6 p-4 bg-gray-800 rounded-lg border border-gray-700">
         <p className="text-gray-300 text-sm leading-relaxed">
@@ -276,6 +325,8 @@ export default function RankingPage() {
         </p>
       </div>
 
+      </>
+      )}
       {/* FILTER CONTAINER */}
       <div className="w-full flex flex-col sm:flex-row gap-4 mb-6 items-start">
         {/* Year selector */}

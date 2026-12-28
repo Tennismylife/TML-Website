@@ -1,3 +1,6 @@
+import { fetchForTour, getTour } from "@/lib/tour";
+import { tourPath, tourUrl } from "@/lib/tour-path";
+import { playerLevelName } from "@/lib/player-levels";
 import React from 'react';
 import fs from 'fs';
 import path from 'path';
@@ -13,9 +16,10 @@ import { getPlayerHref, createSlug } from '@/lib/utils';
 import type { Metadata } from 'next';
 import { isPlayerInTop100IndexAllowlist } from '../playerIndexing';
 
-function getRankingAllowlist(): Set<string> {
+function getRankingAllowlist(tour: 'ATP' | 'WTA' = 'ATP'): Set<string> {
   try {
-    const filePath = path.join(process.cwd(), 'public', 'ranking to index.txt');
+    const fileName = tour === 'WTA' ? 'wta-ranking-to-index.txt' : 'ranking to index.txt';
+    const filePath = path.join(process.cwd(), 'public', fileName);
     const content = fs.readFileSync(filePath, 'utf-8');
     return new Set(
       content.split('\n').map(l => l.trim()).filter(Boolean)
@@ -76,23 +80,23 @@ export const revalidate = false; // cache infinita — rivalidare via /api/reval
  * Server-side helper to get a player by slug or id.
  * TODO: Replace with the project-wide `getPlayerBySlug` server helper when available.
  */
-async function getPlayerBySlug(id: string): Promise<{ name: string; slug: string } | null> {
+async function getPlayerBySlug(id: string): Promise<{ id: string; name: string; slug: string } | null> {
   const isSlug = !/^\d+$/.test(String(id));
   try {
     let p = isSlug
-      ? await prisma.player.findUnique({ where: { slug: String(id).toLowerCase() }, select: { player: true, atpname: true, slug: true } })
-      : await prisma.player.findUnique({ where: { id: String(id) }, select: { player: true, atpname: true, slug: true } });
+      ? await prisma.player.findUnique({ where: { slug: String(id).toLowerCase() }, select: { id: true, player: true, atpname: true, slug: true } })
+      : await prisma.player.findUnique({ where: { id: String(id) }, select: { id: true, player: true, atpname: true, slug: true } });
 
     // If slug not found and id looks like a legacy code, query /api/slug-map to resolve a canonical slug and fetch it
     if (isSlug && !p) {
       try {
         const apiUrl = 'https://stats.tennismylife.org/api/slug-map';
-        const apiResp = await fetch(apiUrl, { method: 'GET', cache: 'force-cache' });
+        const apiResp = await fetchForTour(apiUrl, { method: 'GET', cache: 'force-cache' });
         if (apiResp.ok) {
           const maps = await apiResp.json();
           const mapped = maps?.players?.[String(id).toUpperCase()];
           if (mapped) {
-            p = await prisma.player.findUnique({ where: { slug: mapped }, select: { player: true, atpname: true, slug: true } });
+            p = await prisma.player.findUnique({ where: { slug: mapped }, select: { id: true, player: true, atpname: true, slug: true } });
           }
         }
       } catch (e) {}
@@ -100,7 +104,7 @@ async function getPlayerBySlug(id: string): Promise<{ name: string; slug: string
 
     if (!p) return null;
     const name = (p.atpname || p.player) as string;
-    return { name, slug: p.slug || String(id) };
+    return { id: String(p.id), name, slug: p.slug || String(id) };
   } catch (e) {
     return null;
   }
@@ -109,6 +113,7 @@ async function getPlayerBySlug(id: string): Promise<{ name: string; slug: string
 export async function generateMetadata(
   props: { params: Promise<{ id: string; tab?: string }>; searchParams?: Promise<Record<string, any>> }
 ): Promise<Metadata> {
+  const tour = await getTour();
   const { params, searchParams } = props;
   const { id, tab } = (await params) as { id: string; tab?: string };
   if (!id) return { title: 'Player | Tennis Statistics, Match Results & Rankings' } as Metadata; 
@@ -173,7 +178,7 @@ export async function generateMetadata(
     if (sp.year && sp.year !== 'All') headingParts.push(`Year: ${sp.year}`);
     if (sp.level && sp.level !== 'All') {
       const map: Record<string, string> = { G: 'Grand Slams', M: 'Masters 1000', A: 'Other', F: 'Finals', D: 'Davis Cup', O: 'Olympics' };
-      headingParts.push(`Level: ${map[sp.level] ?? sp.level}`);
+      headingParts.push(`Level: ${playerLevelName(sp.level, tour, map[sp.level] ?? sp.level)}`);
     }
     if (sp.surface && sp.surface !== 'All') headingParts.push(`Surface: ${sp.surface}`);
     if (sp.round && sp.round !== 'All') headingParts.push(`Round: ${sp.round}`);
@@ -217,7 +222,7 @@ export async function generateMetadata(
 
   // If on ranking tab, use a dedicated title
   if (tab === 'ranking') {
-    title = `${name} ATP Ranking History & Stats | TennisMyLife`;
+    title = `${name} ${tour} Ranking History & Stats | TennisMyLife`;
   }
 
   // If on season tab, prefer a season-specific title (use year if available)
@@ -233,7 +238,7 @@ export async function generateMetadata(
       // Format required: "Carlos Alcaraz 2025 Season Stats | Wins, Titles & Match Results | TennisMyLife"
       const y = String(sp.year);
       title = `${name} ${y} Season Stats | Wins, Titles & Match Results | TennisMyLife`;
-      metaDescription = `Complete ${name} ${y} season stats: match results, win-loss record, titles won, surface performance (hard, clay, grass) and detailed ATP breakdown on TennisMyLife.`; 
+      metaDescription = `Complete ${name} ${y} season stats: match results, win-loss record, titles won, surface performance (hard, clay, grass) and detailed ${tour} breakdown on TennisMyLife.`;
     } else {
       title = `${name} — Seasons | TennisMyLife`;
       metaDescription = `Season-by-season statistics for ${name}: wins, titles, results, and seasonal performance.`;
@@ -243,9 +248,9 @@ export async function generateMetadata(
   // Tab-specific or generic description
   const currentYear = new Date().getFullYear();
   if (tab === 'ranking') {
-    metaDescription = `${name} ATP ranking history: week-by-week ranking chart, career peak ranking, weeks at top, and full career ranking progression. Updated as of ${currentYear} on TennisMyLife.`;
+    metaDescription = `${name} ${tour} ranking history: week-by-week ranking chart, career peak ranking, weeks at top, and full career ranking progression. Updated as of ${currentYear} on TennisMyLife.`;
   } else {
-    metaDescription = `Complete statistics for ${name}: ATP results, ${tab === 'matches' ? `${currentYear} matches, ` : ''}career record, rankings, titles, head-to-head records, and surface performance. Updated as of ${currentYear}.`;
+    metaDescription = `Complete statistics for ${name}: ${tour} results, ${tab === 'matches' ? `${currentYear} matches, ` : ''}career record, rankings, titles, head-to-head records, and surface performance. Updated as of ${currentYear}.`;
   }
   const imageUrl = `${base}/og/${encodeURIComponent(slug)}.png`;
 
@@ -263,7 +268,7 @@ export async function generateMetadata(
     description: metaDescription,
     openGraph: {
       type: 'profile',
-      url: canonical,
+      url: tourUrl(canonical, tour),
       siteName: 'TennisMyLife',
       title,
       description: metaDescription,
@@ -299,17 +304,18 @@ export async function generateMetadata(
         return { index: false, follow: true };
       }
       if (tab === 'ranking') {
-        const allowlist = getRankingAllowlist();
+        const allowlist = getRankingAllowlist(tour);
         const inList = allowlist.has(name);
         return { index: inList, follow: true };
       }
       return { index: true, follow: true };
     })(),
-    alternates: { canonical },
+    alternates: { canonical: tourUrl(canonical, tour) },
   } as Metadata;
 }
 
 export default async function PlayerTabPage({ params, searchParams, _surfacePreviewNode, _surfaceTab }: any) {
+  const tour = await getTour();
   // Removed development debug logs
   const { id: slugParam, tab: tabParam } = await params;
   // Removed development debug logs
@@ -335,7 +341,7 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
     if (!player) {
       try {
         const apiUrl = 'https://stats.tennismylife.org/api/slug-map';
-        const apiResp = await fetch(apiUrl, { method: 'GET', cache: 'force-cache' });
+        const apiResp = await fetchForTour(apiUrl, { method: 'GET', cache: 'force-cache' });
         if (apiResp.ok) {
           const maps = await apiResp.json();
           const mapped = maps?.players?.[String(slugParam).toUpperCase()];
@@ -354,7 +360,7 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
   // Redirect to canonical slug URL: handles numeric IDs, legacy codes (e.g. P0FU) and case mismatches.
   if (player.slug && String(slugParam) !== player.slug) {
     const qs = new URLSearchParams(resolvedParamsObj).toString();
-    permanentRedirect(`/players/${player.slug}/${tabParam ?? 'overview'}${qs ? `?${qs}` : ''}`);
+    permanentRedirect(tourPath(`/players/${player.slug}/${tabParam ?? 'overview'}${qs ? `?${qs}` : ''}`, tour));
   }
 
   // Determine tab for SEO (use 'overview' when missing) and fetch matches server-side for JSON-LD
@@ -370,7 +376,7 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
 
     if (!isAll(sp.level)) {
       const map: Record<string, string> = { G: 'Grand Slam', M: 'Masters 1000', A: 'Other', F: 'Finals', D: 'Davis Cup', O: 'Olympics' };
-      matchesHeadingParts.push(map[sp.level] ?? `Level: ${sp.level}`);
+      matchesHeadingParts.push(playerLevelName(sp.level, tour, map[sp.level] ?? `Level: ${sp.level}`));
     }
 
     const rankLabel = (v?: string) => {
@@ -517,7 +523,7 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
   if (!serverFacets) {
     try {
       const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://stats.tennismylife.org';
-      const resFacets = await fetch(`${base}/api/players/match-facets?id=${player.id}`, { cache: 'force-cache' });
+      const resFacets = await fetchForTour(`${base}/api/players/match-facets?id=${player.id}`, { cache: 'force-cache' });
       if (resFacets.ok) {
         serverFacets = await resFacets.json();
       }
@@ -567,7 +573,7 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
         // 1980s matches). Always fetch fresh data here – the API itself
         // is already cache-controlled so this does not hit the DB on every
         // request.
-        const res = await fetch(url, { cache: 'no-store' });
+        const res = await fetchForTour(url, { cache: 'no-store' });
         if (res.ok) {
           allMatchesForSSR = await res.json();
         } else {
@@ -735,42 +741,42 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
     mainEntity: [
       {
         '@type': 'Question',
-        name: `What is ${playerName}'s career peak ATP ranking?`,
+        name: `What is ${playerName}'s career peak ${tour} ranking?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `You can find ${playerName}'s career peak ATP ranking in the ranking history chart and stats on this page, which tracks every week-by-week position since the start of their professional career.`,
+          text: `You can find ${playerName}'s career peak ${tour} ranking in the ranking history chart and stats on this page, which tracks every week-by-week position since the start of their professional career.`,
         },
       },
       {
         '@type': 'Question',
-        name: `How many weeks has ${playerName} spent at No. 1 in the ATP rankings?`,
+        name: `How many weeks has ${playerName} spent at No. 1 in the ${tour} rankings?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `The total number of weeks ${playerName} has held the No. 1 ATP ranking is shown in the ranking statistics section on this page, along with a breakdown of consecutive and non-consecutive weeks.`,
+          text: `The total number of weeks ${playerName} has held the No. 1 ${tour} ranking is shown in the ranking statistics section on this page, along with a breakdown of consecutive and non-consecutive weeks.`,
         },
       },
       {
         '@type': 'Question',
-        name: `When did ${playerName} first enter the ATP Top 10?`,
+        name: `When did ${playerName} first enter the ${tour} Top 10?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `The date when ${playerName} first broke into the ATP Top 10 is visible on the ranking history chart available on this page, showing the full career trajectory from debut to peak.`,
+          text: `The date when ${playerName} first broke into the ${tour} Top 10 is visible on the ranking history chart available on this page, showing the full career trajectory from debut to peak.`,
         },
       },
       {
         '@type': 'Question',
-        name: `How many weeks has ${playerName} spent inside the ATP Top 10?`,
+        name: `How many weeks has ${playerName} spent inside the ${tour} Top 10?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `The total weeks ${playerName} has ranked inside the ATP Top 10 are summarised in the ranking stats on this page, which also breaks down time spent at every ranking tier.`,
+          text: `The total weeks ${playerName} has ranked inside the ${tour} Top 10 are summarised in the ranking stats on this page, which also breaks down time spent at every ranking tier.`,
         },
       },
       {
         '@type': 'Question',
-        name: `What is ${playerName}'s current ATP ranking?`,
+        name: `What is ${playerName}'s current ${tour} ranking?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `${playerName}'s current ATP ranking is displayed at the top of this page and updated weekly. The full week-by-week history is shown in the interactive chart below.`,
+          text: `${playerName}'s current ${tour} ranking is displayed at the top of this page and updated weekly. The full week-by-week history is shown in the interactive chart below.`,
         },
       },
     ],
@@ -853,7 +859,7 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
           <div className="flex flex-col w-full">
             <CurrentRankingBanner playerId={player.id} />
             <h1 className="text-3xl font-bold text-center w-full">
-              {player.atpname || player.player} ATP Ranking
+              {player.atpname || player.player} {tour} Ranking
             </h1>
           </div>
         }

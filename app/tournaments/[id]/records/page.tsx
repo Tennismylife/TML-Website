@@ -1,8 +1,10 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/TourLink';
 import type { Metadata } from 'next';
 import RecordsPageClient from './RecordsClient';
 import { getTournamentName, getTournamentSlug } from '@/lib/getTournamentName';
+import { getTour } from '@/lib/tour';
 import RecordsWebPageJsonLd from './RecordsWebPageJsonLd';
 import fs from 'fs';
 import path from 'path';
@@ -11,16 +13,19 @@ import { prisma } from '@/lib/prisma';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
+  const tour = await getTour();
+  const isWta = tour === 'WTA';
+  const singles = isWta ? "women's singles" : "men's singles";
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
   const [slugId, tournamentName] = await Promise.all([
     getTournamentSlug(id).catch(() => id),
     getTournamentName(id).catch(() => String(id).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())),
   ]);
   const canonical = `${site}/tournaments/${slugId}/records`;
-  const title = `${tournamentName} Records: wins, titles, matches, ages, streak, stats`;
-  const description = `Open Era men's singles all-time records for ${tournamentName}: most titles, match wins, age records, winning streaks, win percentages, and more.`;
+  const title = `${tournamentName} (${tour}) Records: wins, titles, matches, ages, streak, stats`;
+  const description = `Open Era ${tour} ${singles} all-time records for ${tournamentName}: most titles, match wins, age records, winning streaks, win percentages, and more.`;
   const ogImage = `${site}/og/site-preview.png`;
-  return {
+  return tourMetadata({
     title,
     description,
     alternates: { canonical },
@@ -39,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       images: [ogImage],
     },
     robots: { index: true, follow: true },
-  };
+  });
 }
 
 type AgeSubTab = 'main' | 'winners' | 'titles' | 'youngestrounds' | 'oldestrounds';
@@ -240,12 +245,15 @@ export default async function RecordsPage({ params }: RecordsPageProps) {
     { href: `/tournaments/${slugId}/records/roundsonentries/rounds/W`, label: 'Rounds on Entries' },
   ];
 
+  const tour = await getTour();
+  const isWta = tour === 'WTA';
+  const singles = isWta ? "women's singles" : "men's singles";
   const canonical = `${site}/tournaments/${slugId}/records`;
-  const pageTitle = `${tournamentName} Records: wins, titles, matches, ages, streak, stats`;
+  const pageTitle = `${tournamentName} (${tour}) Records: wins, titles, matches, ages, streak, stats`;
   const topTitleHolder = topTitles[0];
   const pageDescription = topTitleHolder
-    ? `Open Era men's singles records for ${tournamentName}. ${topTitleHolder.name} leads with ${topTitleHolder.count} title${topTitleHolder.count !== 1 ? 's' : ''}. Explore most wins, age records, winning streaks, win percentages and more.`
-    : `Open Era men's singles records for ${tournamentName}: most titles, match wins, age records, winning streaks, win percentages, and more historical statistics.`;
+    ? `Open Era ${tour} ${singles} records for ${tournamentName}. ${topTitleHolder.name} leads with ${topTitleHolder.count} title${topTitleHolder.count !== 1 ? 's' : ''}. Explore most wins, age records, winning streaks, win percentages and more.`
+    : `Open Era ${tour} ${singles} records for ${tournamentName}: most titles, match wins, age records, winning streaks, win percentages, and more historical statistics.`;
   const keywords = `${tournamentName}, tennis records, most titles, most wins, matches played, age records, winning streaks, open era stats`;
 
   // Read tournament-specific markdown content (server-side, SSR)
@@ -272,9 +280,9 @@ export default async function RecordsPage({ params }: RecordsPageProps) {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', 'name': `What kinds of records are tracked for ${tournamentName}?`, 'acceptedAnswer': { '@type': 'Answer', 'text': `We track comprehensive Open Era men's singles main draw records for ${tournamentName}, including the most titles, match wins, longest winning streaks, youngest and oldest champions, and win percentages.` } },
+      { '@type': 'Question', 'name': `What kinds of records are tracked for ${tournamentName}?`, 'acceptedAnswer': { '@type': 'Answer', 'text': `We track comprehensive Open Era ${tour} ${singles} main draw records for ${tournamentName}, including the most titles, match wins, longest winning streaks, youngest and oldest champions, and win percentages.` } },
       { '@type': 'Question', 'name': `Are these ${tournamentName} tennis records up to date?`, 'acceptedAnswer': { '@type': 'Answer', 'text': `Yes, the databases and statistics are regularly updated following each edition of ${tournamentName} to reflect the most current player achievements in the Open Era.` } },
-      { '@type': 'Question', 'name': `Does this page include qualifying matches for ${tournamentName}?`, 'acceptedAnswer': { '@type': 'Answer', 'text': `No, the historical and statistical trends aggregated on this page focus uniquely on the men's singles main draw.` } },
+      { '@type': 'Question', 'name': `Does this page include qualifying matches for ${tournamentName}?`, 'acceptedAnswer': { '@type': 'Answer', 'text': `No, the historical and statistical trends aggregated on this page focus uniquely on the ${tour} ${singles} main draw.` } },
       { '@type': 'Question', 'name': `Who has won the most titles at ${tournamentName}?`, 'acceptedAnswer': { '@type': 'Answer', 'text': topTitleHolder ? `${topTitleHolder.name} holds the Open Era record with ${topTitleHolder.count} title${topTitleHolder.count !== 1 ? 's' : ''} at ${tournamentName}. Explore the full leaderboard in our 'Most Titles' records section.` : `You can find the players with the most championship titles in the Open Era by checking our 'Most Titles' records section.` } },
       { '@type': 'Question', 'name': `Who has played the most matches at ${tournamentName}?`, 'acceptedAnswer': { '@type': 'Answer', 'text': `Our 'Most Matches Played' table provides a complete list of players with the highest number of main draw appearances and matches contested.` } },
       { '@type': 'Question', 'name': `Who is the youngest champion in ${tournamentName} history?`, 'acceptedAnswer': { '@type': 'Answer', 'text': `The 'Age Records' section features the youngest title winners, along with the youngest players to reach other specific rounds.` } },

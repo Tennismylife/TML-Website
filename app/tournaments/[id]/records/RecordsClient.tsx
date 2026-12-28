@@ -1,7 +1,8 @@
 'use client'
+import { useTourRouter as useRouter, useBasePathname as usePathname, currentTourPath } from "@/lib/tour-navigation";
 
 import React, { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
+
 
 import CountSection from "./CountSection";
 import AgesSection from "./AgesSection";
@@ -169,7 +170,7 @@ export default function RecordsPageClient({
           const newPath = pathname.replace(`/tournaments/${id}`, `/tournaments/${data.slug}`);
           if (newPath !== pathname) {
             if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
-              window.history.replaceState(null, '', newPath);
+              window.history.replaceState(null, '', currentTourPath(newPath));
             } else {
               router.replace(newPath);
             }
@@ -342,7 +343,7 @@ export default function RecordsPageClient({
               Welcome to the ultimate hub for <strong>{humanizedDisplayName} records</strong>. This extensive database aggregates Open Era statistics, match details, and historical achievements for one of tennis's most prestigious events. Navigate through our curated data to discover which players have left their mark on the tournament.
             </p>
             <p>
-              Our tables are continually updated to reflect the latest editions, providing deep insights into men's singles performances. You can explore everything from the players claiming the most championship <strong>titles and match wins</strong>, to specialized metrics like <strong>winning percentages</strong>, the <strong>youngest and oldest champions</strong>, and the longest consecutive <strong>winning streaks</strong>.
+              Our tables are continually updated to reflect the latest editions, providing deep insights into singles performances. You can explore everything from the players claiming the most championship <strong>titles and match wins</strong>, to specialized metrics like <strong>winning percentages</strong>, the <strong>youngest and oldest champions</strong>, and the longest consecutive <strong>winning streaks</strong>.
             </p>
           </div>
 

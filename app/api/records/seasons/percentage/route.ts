@@ -1,9 +1,6 @@
+import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
 
-let prisma: PrismaClient;
-if (!globalThis.prisma) globalThis.prisma = new PrismaClient();
-prisma = globalThis.prisma;
 
 function getMultiParam(url: URL, key: string): string[] {
   return url.searchParams
@@ -181,11 +178,13 @@ export async function GET(request: NextRequest) {
       finalData = finalData.map(p => ({ ...p, slug: slugMap[String((p as any).PlayerId ?? (p as any).id)] ?? null }));
     }
 
-    // --- ORDINA PER PERCENTUALE DECRESCENTE E ASSEGNA RANK ---
+    // --- ORDINA PER PERCENTUALE DECRESCENTE, A PARI MERITO PER VITTORIE DECRESCENTE ---
     finalData.sort(
       (a, b) =>
         parseFloat(b.Percentage.replace('%', '')) -
-          parseFloat(a.Percentage.replace('%', '')) || b.Year - a.Year
+          parseFloat(a.Percentage.replace('%', '')) ||
+        b.Wins - a.Wins ||
+        b.Year - a.Year
     );
     finalData = finalData.map((item, idx) => ({ ...item, Rank: idx + 1 }));
 

@@ -1,11 +1,13 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 
 // app/tournaments/[id]/records/count/titles/page.tsx
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/TourLink';
 import ViewRecordsCTA from '../../ViewRecordsCTA';
 import CountFull from '../_components/CountFull';
 import TournamentHeader from '../../../TournamentHeader';
 import { getTournamentName, getTournamentSlug, shouldIndexRecords } from '@/lib/getTournamentName';
+import { getTour } from '@/lib/tour';
 import { getCountSection } from '@/lib/records/count';
 import Script from 'next/script';
 import { prisma } from '@/lib/prisma';
@@ -20,10 +22,13 @@ type PageParams = { params: Promise<{ id: string }> };
 // ---------- METADATA ----------
 export async function generateMetadata({ params }: PageParams) {
   const { id } = await params;
+  const tour = await getTour();
+  const isWta = tour === 'WTA';
+  const singles = isWta ? "women's singles" : "men's singles";
   const tournamentName = await getTournamentName(id);
 
-  const title = `Most Titles at ${tournamentName} | Tennis Records`;
-  const description = `ATP men's singles record: most ${tournamentName} titles in the Open Era. Interactive table with counts and years won.`;
+  const title = `Most ${tour} Titles at ${tournamentName} | Tennis Records`;
+  const description = `${tour} ${singles} record: most ${tournamentName} titles in the Open Era. Interactive table with counts and years won.`;
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
 
   // Resolve canonical tournament slug (prefer slug for URLs) and fetch category for robots
@@ -53,16 +58,16 @@ export async function generateMetadata({ params }: PageParams) {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: "What does 'Most Titles' show?", acceptedAnswer: { '@type': 'Answer', text: `It lists ATP men's singles players with the highest number of ${tournamentName} titles in the Open Era, based on official results recorded in our database.` } },
+      { '@type': 'Question', name: "What does 'Most Titles' show?", acceptedAnswer: { '@type': 'Answer', text: `It lists ${tour} ${singles} players with the highest number of ${tournamentName} titles in the Open Era, based on official results recorded in our database.` } },
       { '@type': 'Question', name: 'How are ties handled in the ranking?', acceptedAnswer: { '@type': 'Answer', text: 'Players with the same number of titles are shown with equal rank. Secondary ordering is alphabetical unless you apply a different sort on the table.' } },
-      { '@type': 'Question', name: 'What data is included or excluded?', acceptedAnswer: { '@type': 'Answer', text: `Included: ${tournamentName} men's singles (Open Era). Excluded: women's events, doubles, mixed doubles, juniors, qualifying and exhibitions.` } },
+      { '@type': 'Question', name: 'What data is included or excluded?', acceptedAnswer: { '@type': 'Answer', text: `Included: ${tournamentName} ${singles} (Open Era). Excluded: ${isWta ? "men's" : "women's"} events, doubles, mixed doubles, juniors, qualifying and exhibitions.` } },
       { '@type': 'Question', name: 'What is the time coverage of the data?', acceptedAnswer: { '@type': 'Answer', text: 'The page covers the Open Era. Historical editions outside the Open Era may be presented separately.' } },
       { '@type': 'Question', name: 'How often is this data updated?', acceptedAnswer: { '@type': 'Answer', text: 'Data is updated automatically when new official results are imported into the dataset. During the tournament, updates may occur daily.' } },
       { '@type': 'Question', name: 'Can I link directly to this page?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. This page has a canonical URL and supports social previews for sharing.' } },
     ],
   };
 
-  return {
+  return tourMetadata({
     title,
     description,
     openGraph: {
@@ -85,7 +90,7 @@ export async function generateMetadata({ params }: PageParams) {
     other: {
       'script[data-schema="faq"][type="application/ld+json"]': JSON.stringify(faq),
     },
-  };
+  });
 }
 
 // ---------- PAGE ----------
@@ -97,7 +102,7 @@ export default async function TitlesPage({ params }: PageParams) {
   const list = await getCountSection(id, 'titles');
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
   const canonical = `${site}/tournaments/${slugId}/records/count/titles`;
-  const pageDescription = `ATP men's singles record: most ${tournamentName} titles in the Open Era. Interactive table with counts and years won.`;
+  const pageDescription = `ATP Singles record: most ${tournamentName} titles in the Open Era. Interactive table with counts and years won.`;
 
   // FAQ JSON-LD (iniezione corretta come <script type="application/ld+json">)
   const faq = {
@@ -109,7 +114,7 @@ export default async function TitlesPage({ params }: PageParams) {
         name: "What does 'Most Titles' show?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `It lists ATP men's singles players with the highest number of ${tournamentName} titles in the Open Era, based on official results recorded in our database.`,
+          text: `It lists ATP Singles players with the highest number of ${tournamentName} titles in the Open Era, based on official results recorded in our database.`,
         },
       },
       {
@@ -125,7 +130,7 @@ export default async function TitlesPage({ params }: PageParams) {
         name: 'What data is included or excluded?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Included: ${tournamentName} men's singles (Open Era). Excluded: women's events, doubles, mixed doubles, juniors, qualifying and exhibitions.`,
+          text: `Included: ${tournamentName} Singles (Open Era). Excluded: women's events, doubles, mixed doubles, juniors, qualifying and exhibitions.`,
         },
       },
       {
@@ -162,7 +167,7 @@ export default async function TitlesPage({ params }: PageParams) {
         pageTitle={`Most Titles at ${tournamentName} | Tennis Records`}
         pageDescription={pageDescription}
         canonical={canonical}
-        keywords={`${tournamentName}, most titles, tennis records, open era, men's singles`}
+        keywords={`${tournamentName}, most titles, tennis records, open era, Singles`}
       />
       {/* JSON-LD FAQ injection */}
       <Script

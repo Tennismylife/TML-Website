@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import TitlesClient from './TitlesClient';
 import { getTournamentName, getTournamentSlug } from '@/lib/getTournamentName';
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const title = `${tournamentName} Title Age Records | Tennis Records`;
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
   const ogImage = `${site}/og/site-preview.png`;
-  const description = `Youngest and oldest title winners at ${tournamentName}. Age records for men's singles champions from the Open Era.`;
+  const description = `Youngest and oldest title winners at ${tournamentName}. Age records for Singles champions from the Open Era.`;
 
   let canonicalSlug = String(p.id);
   let indexPage = true;
@@ -30,14 +31,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     indexPage = shouldIndexRecords(t?.category, t?.years ?? null);
   }
   const ogUrl = `${site}/tournaments/${canonicalSlug}/records/ages/titles`;
-  return {
+  return tourMetadata({
     title,
     description,
     openGraph: { title, description, url: ogUrl, siteName: 'Tennis My Life', images: [{ url: ogImage, alt: `${tournamentName} - Title Age Records`, width: 1200, height: 630, type: 'image/png' }] },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
     alternates: { canonical: ogUrl },
     robots: { index: indexPage, follow: true },
-  };
+  });
 }
 
 export default async function Page({ params }: any) {
@@ -48,7 +49,7 @@ export default async function Page({ params }: any) {
   const slugId = await getTournamentSlug(id).catch(() => id);
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
   const pageTitle = `${tournamentName} Title Age Records | Tennis Records`;
-  const pageDescription = `Youngest and oldest title winners at ${tournamentName}. Age records for men's singles champions from the Open Era.`;
+  const pageDescription = `Youngest and oldest title winners at ${tournamentName}. Age records for Singles champions from the Open Era.`;
   const canonical = `${site}/tournaments/${slugId}/records/ages/titles`;
 
   // SSR data fetch for ages/titles table

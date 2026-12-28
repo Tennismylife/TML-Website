@@ -1,10 +1,9 @@
+import { prisma } from "@/lib/prisma";
+import { getTour } from "@/lib/tour";
 import { NextRequest, NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
 
 export const dynamic = 'force-dynamic';
 
-const prisma = global.prisma || new PrismaClient();
-if (process.env.NODE_ENV !== "production") global.prisma = prisma;
 
 export async function GET(request: NextRequest) {
   try {
@@ -29,45 +28,54 @@ export async function GET(request: NextRequest) {
     let totalCount = 0;
 
     if (hasFilters) {
+      const excludeWightman = selectedLevels.includes("D") && (await getTour()) === "WTA";
+      const matchWhere = {
+        status: true,
+        ...(selectedSurfaces.length ? { surface: { in: selectedSurfaces } } : {}),
+        ...(selectedLevels.length ? { tourney_level: { in: selectedLevels } } : {}),
+        ...(excludeWightman ? { NOT: { tourney_name: { contains: "Wightman", mode: "insensitive" as const } } } : {}),
+        ...(selectedRounds.length ? { round: { in: selectedRounds } } : {}),
+        ...(selectedBestOf.length > 0 ? { best_of: { in: selectedBestOf } } : {}),
+      };
+
       // Query live filtrata
       const filtered = await prisma.match.groupBy({
         by: ["winner_id", "winner_name", "winner_ioc"],
-        where: {
-          status: true,
-          ...(selectedSurfaces.length ? { surface: { in: selectedSurfaces } } : {}),
-          ...(selectedLevels.length ? { tourney_level: { in: selectedLevels } } : {}),
-          ...(selectedRounds.length ? { round: { in: selectedRounds } } : {}),
-          ...(selectedBestOf.length > 0 ? { best_of: { in: selectedBestOf } } : {}),
-        },
+        where: matchWhere,
         _count: { winner_id: true },
       });
 
       const filteredLosers = await prisma.match.groupBy({
         by: ["loser_id", "loser_name", "loser_ioc"],
-        where: {
-          status: true,
-          ...(selectedSurfaces.length ? { surface: { in: selectedSurfaces } } : {}),
-          ...(selectedLevels.length ? { tourney_level: { in: selectedLevels } } : {}),
-          ...(selectedRounds.length ? { round: { in: selectedRounds } } : {}),
-          ...(selectedBestOf.length > 0 ? { best_of: { in: selectedBestOf } } : {}),
-        },
+        where: matchWhere,
         _count: { loser_id: true },
       });
 
-      // Somma vincitori e perdenti
+      // Somma vincitori e perdenti (accumulando anche varianti di nome/IOC null)
       const playerMap = new Map<string, { id: string; name: string; ioc: string; totalPlayed: number }>();
       for (const w of filtered) {
-        playerMap.set(String(w.winner_id), {
-          id: w.winner_id,
-          name: w.winner_name,
-          ioc: w.winner_ioc,
-          totalPlayed: w._count.winner_id,
-        });
+        const key = String(w.winner_id);
+        const existing = playerMap.get(key);
+        if (existing) {
+          existing.totalPlayed += w._count.winner_id;
+          if (!existing.ioc && w.winner_ioc) existing.ioc = w.winner_ioc;
+          if (!existing.name && w.winner_name) existing.name = w.winner_name;
+        } else {
+          playerMap.set(key, {
+            id: w.winner_id,
+            name: w.winner_name,
+            ioc: w.winner_ioc,
+            totalPlayed: w._count.winner_id,
+          });
+        }
       }
       for (const l of filteredLosers) {
         const key = String(l.loser_id);
-        if (playerMap.has(key)) {
-          playerMap.get(key)!.totalPlayed += l._count.loser_id;
+        const existing = playerMap.get(key);
+        if (existing) {
+          existing.totalPlayed += l._count.loser_id;
+          if (!existing.ioc && l.loser_ioc) existing.ioc = l.loser_ioc;
+          if (!existing.name && l.loser_name) existing.name = l.loser_name;
         } else {
           playerMap.set(key, {
             id: l.loser_id,

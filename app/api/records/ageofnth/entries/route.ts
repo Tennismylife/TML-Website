@@ -14,8 +14,9 @@ export async function GET(request: NextRequest) {
     const n = Number(url.searchParams.get('n'));
     if (!Number.isInteger(n) || n <= 0) return NextResponse.json({ error: 'Invalid n parameter' }, { status: 400 });
 
-    const limitRaw = Number(url.searchParams.get('limit'));
-    const limit = Number.isInteger(limitRaw) ? Math.min(Math.max(limitRaw, 1), 100) : 100;
+    const limitParam = url.searchParams.get('limit');
+    const limitRaw = limitParam !== null ? Number(limitParam) : NaN;
+    const limit = Number.isInteger(limitRaw) && limitRaw > 0 ? Math.min(limitRaw, 100) : 100;
     const surfaces = url.searchParams.getAll('surface').filter(Boolean);
     const levels = url.searchParams.getAll('level').filter(Boolean);
 

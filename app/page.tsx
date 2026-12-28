@@ -1,7 +1,10 @@
-﻿import Image from 'next/image'
+import { tourMetadata } from "@/lib/tour-metadata";
+import Image from 'next/image'
 import { Suspense } from 'react'
 import LatestMatchesServer from '@/components/LatestMatchesServer'
 import SearchPlayerLoader from '@/components/SearchPlayerLoader'
+import { getTour } from "@/lib/tour";
+import { recordTourPath } from "@/lib/record-tour-path";
 
 import type { ReactNode } from 'react';
 
@@ -33,7 +36,7 @@ import { getAllPosts } from '@/lib/blog';
 
 const METADATA_BASE = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? (process.env.NODE_ENV === 'production' ? 'https://stats.tennismylife.org' : 'http://localhost:3000');
 
-export const metadata = {
+const metadata = {
   title: 'Tennis My Life - Tennis Stats, Records & Matches Database',
   description: "Explore tournament calendars, match results, player head-to-head records, rankings and advanced tennis metrics on Tennis My Life.",
   openGraph: {
@@ -56,10 +59,15 @@ export const metadata = {
   alternates: { canonical: 'https://stats.tennismylife.org/' }
 } as const;
 
+export async function generateMetadata() {
+  return tourMetadata(metadata);
+}
+
 export default async function HomePage() {
+  const tour = await getTour();
 
   const navItems: NavItem[] = [
-    { href: "/tournaments", title: "Tournaments", subtitle: "Calendar & Results", description: "Browse upcoming and past tournaments with full draws, schedules, surfaces, and final results. Filter by level (Grand Slam, ATP 1000/500/250) and view match-by-match details.", colorClass: "text-rose-400 group-hover:text-rose-300", accentColor: "#fb7185", icon: (
+    { href: "/tournaments", title: "Tournaments", subtitle: "Calendar & Results", description: `Browse ${tour} tournaments by level and surface, and explore match results and draws.`, colorClass: "text-rose-400 group-hover:text-rose-300", accentColor: "#fb7185", icon: (
       <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2">
         <path strokeLinecap="round" strokeLinejoin="round" d="M8 21h8M12 17v4m7-14V5H5v2a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5Z" />
         <path strokeLinecap="round" strokeLinejoin="round" d="M5 7H4a3 3 0 0 0 3 3M19 7h1a3 3 0 0 1-3 3" />
@@ -134,6 +142,8 @@ export default async function HomePage() {
 
     .search-input{width:100%;background:#111827;color:#fff;border:1px solid #374151;border-radius:.375rem;padding:.5rem .75rem;outline:none}
     .card-cta{transition:transform .3s ease}
+    .tour-switch-active, .tour-switch-active span { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+    .latest-matches-th { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
   `;
 
   const heroLQIP = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%230f1720'/></svg>`;
@@ -197,47 +207,94 @@ export default async function HomePage() {
         }}
       />
 
+      {/* Prominent Centered ATP / WTA Tour Switch */}
+      <div className="w-full flex flex-col items-center gap-2 mb-8">
+        <div
+          aria-hidden="true"
+          className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300/90"
+        >
+          <span className="text-sky-400 text-sm leading-none">←</span>
+          <span>Switch tour</span>
+          <span className="text-pink-400 text-sm leading-none">→</span>
+        </div>
+        <form
+          action="/api/tour"
+          method="post"
+          aria-label="Select tennis tour"
+          className="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-gray-900/90 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-sm"
+        >
+          <input type="hidden" name="returnTo" value={tour === "WTA" ? "/wta" : "/"} />
+          <button
+            type="submit"
+            name="tour"
+            value="ATP"
+            aria-pressed={tour === "ATP"}
+            style={
+              tour === "ATP"
+                ? {
+                    background: "linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)",
+                    color: "#FFFFFF",
+                    WebkitTextFillColor: "#FFFFFF",
+                    border: "1px solid rgba(186, 230, 253, 0.45)",
+                    boxShadow: "0 8px 28px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+                  }
+                : undefined
+            }
+            className={`group flex flex-col items-center justify-center rounded-xl px-8 sm:px-10 py-3 transition-all duration-200 cursor-pointer ${
+              tour === "ATP"
+                ? "tour-switch-active"
+                : "text-slate-300 border border-transparent hover:bg-sky-500/15 hover:text-sky-300"
+            }`}
+          >
+            <span className="text-lg sm:text-xl font-extrabold tracking-wider leading-none">ATP</span>
+            <span
+              className={`mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                tour === "ATP" ? "opacity-90" : "text-slate-400 group-hover:text-sky-300/90"
+              }`}
+            >
+              Men&apos;s Tour
+            </span>
+          </button>
+          <button
+            type="submit"
+            name="tour"
+            value="WTA"
+            aria-pressed={tour === "WTA"}
+            style={
+              tour === "WTA"
+                ? {
+                    background: "linear-gradient(135deg, #f472b6 0%, #db2777 100%)",
+                    color: "#FFFFFF",
+                    WebkitTextFillColor: "#FFFFFF",
+                    border: "1px solid rgba(251, 207, 232, 0.45)",
+                    boxShadow: "0 8px 28px rgba(236, 72, 153, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
+                  }
+                : undefined
+            }
+            className={`group flex flex-col items-center justify-center rounded-xl px-8 sm:px-10 py-3 transition-all duration-200 cursor-pointer ${
+              tour === "WTA"
+                ? "tour-switch-active"
+                : "text-slate-300 border border-transparent hover:bg-pink-500/15 hover:text-pink-300"
+            }`}
+          >
+            <span className="text-lg sm:text-xl font-extrabold tracking-wider leading-none">WTA</span>
+            <span
+              className={`mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                tour === "WTA" ? "opacity-90" : "text-slate-400 group-hover:text-pink-300/90"
+              }`}
+            >
+              Women&apos;s Tour
+            </span>
+          </button>
+        </form>
+      </div>
+
       {/* Client Components */}
       <SearchPlayerLoader />
 
-      {/* Featured ATP Finals Records banner */}
-      <a
-        href="/tournaments/atp-finals/records"
-        className="group relative mb-8 flex w-full overflow-hidden rounded-2xl border border-yellow-500/30 shadow-2xl transition-all duration-300 hover:scale-[1.01] hover:shadow-yellow-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400 motion-reduce:transform-none motion-reduce:transition-none"
-        style={{ background: 'linear-gradient(135deg, #0f1720 0%, #1a2a10 40%, #2a1a05 100%)' }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-500 group-hover:opacity-30"
-          style={{ background: 'radial-gradient(ellipse at 70% 50%, #facc15 0%, transparent 70%)' }}
-        />
-        <div aria-hidden="true" className="w-1.5 shrink-0" style={{ background: 'linear-gradient(to bottom, #facc15, #f97316)' }} />
-
-        <div className="relative flex w-full flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:px-10">
-          <div aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-yellow-400/40 bg-yellow-400/10 text-4xl shadow-lg shadow-yellow-500/20">
-            🏆
-          </div>
-
-          <div className="flex-1 text-center sm:text-left">
-            <h2 className="mb-2 text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: '#facc15', WebkitTextFillColor: '#facc15' }}>
-              ATP Finals <span style={{ color: '#fb923c', WebkitTextFillColor: '#fb923c' }}>Records</span>
-            </h2>
-            <p className="text-sm text-gray-300 sm:text-base">
-              Turin 2026 · 15–22 November. Explore the all-time singles records, champions and milestones.
-            </p>
-          </div>
-
-          <div aria-hidden="true" className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-yellow-400/30 text-yellow-400 transition-colors duration-300 group-hover:border-yellow-400 group-hover:bg-yellow-400/10 sm:flex">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-        </div>
-      </a>
-
       {/* Featured Records Card */}
       <div className="w-full mb-8">
-        <Card href="/records" title="Records" subtitle="All-Time Achievements & Milestones" large colorClass="text-yellow-400 group-hover:text-yellow-300" accentColor="#facc15">
+        <Card href={recordTourPath("/records", tour)} title="Records" subtitle="All-Time Achievements & Milestones" large colorClass="text-yellow-400 group-hover:text-yellow-300" accentColor="#facc15">
           <svg viewBox="0 0 24 24" className="w-16 h-16" fill="none" stroke="currentColor" strokeWidth="2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8 3h8l-2 4H10L8 3z" />
             <circle cx="12" cy="15" r="4" />
@@ -278,12 +335,13 @@ export default async function HomePage() {
           </div>
         </div>
       }>
-        <LatestMatchesServer />
+        <LatestMatchesServer tour="ATP" title="Latest ATP Matches" />
+        <LatestMatchesServer tour="WTA" title="Latest WTA Matches" />
       </Suspense>
 
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
-        {navItems.map((item: NavItem) => (
+        {navItems.filter((item) => tour === "ATP" || !["/ranking", "/rankingtables", "/recordsranking", "/tennis-match-database"].includes(item.href)).map((item: NavItem) => (
           <Card
             key={item.href}
             href={item.href}

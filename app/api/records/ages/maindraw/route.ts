@@ -1,8 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getTour } from "@/lib/tour";
+
+function buildLevelWhere(levels: string[], isWta: boolean) {
+  if (levels.length === 0) return {};
+  if (!isWta || !levels.includes("F")) {
+    return { tourney_level: { in: levels } };
+  }
+  const otherLevels = levels.filter((l) => l !== "F");
+  if (otherLevels.length === 0) {
+    // Only true WTA Finals (exclude Tournament of Champions 1043 & Zhuhai Elite Trophy 1081)
+    return { tourney_level: "F", tourney_id: "808" };
+  }
+  return {
+    OR: [
+      { tourney_level: { in: otherLevels } },
+      { tourney_level: "F", tourney_id: "808" },
+    ],
+  };
+}
 
 export async function GET(request: NextRequest) {
   try {
+    const isWta = (await getTour()) === "WTA";
     const { searchParams } = new URL(request.url);
 
     const surfacesParam = searchParams.getAll("surface");
@@ -12,6 +32,7 @@ export async function GET(request: NextRequest) {
     const limitParam = Number(searchParams.get("limit"));
     const limit = Number.isFinite(limitParam) ? Math.max(1, Math.min(100, Math.floor(limitParam))) : 100;
     const isYoungest = typeParam === "youngest";
+    const levelWhere = buildLevelWhere(levelsParam, isWta);
 
     // Funzione per prendere top giocatori (winner + loser) direttamente dal DB
     const getTopPlayers = async (type: "winner" | "loser") => {
@@ -20,7 +41,7 @@ export async function GET(request: NextRequest) {
           team_event: false,
           [`${type}_age`]: { not: null },
           ...(surfacesParam.length > 0 && { surface: { in: surfacesParam } }),
-          ...(levelsParam.length > 0 && { tourney_level: { in: levelsParam } }),
+          ...levelWhere,
           ...(roundsParam.length > 0 && { round: { in: roundsParam } }),
         },
         select: {

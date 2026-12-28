@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import RecordsPageClient from '@/app/tournaments/[id]/records/RecordsClient';
 import { getTournamentName, getTournamentSlug, shouldIndexRecords } from '@/lib/getTournamentName';
@@ -30,11 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 
   const title = `${tournamentName} Age Records | Tennis My Life`;
-  const description = `Youngest and oldest players in the men's singles main draw at ${tournamentName}. Historical age records across all Open Era editions.`;
+  const description = `Youngest and oldest players in the Singles main draw at ${tournamentName}. Historical age records across all Open Era editions.`;
   const ogUrl = `${site}/tournaments/${canonicalSlug}/records/ages/main`;
   const ogImage = `${site}/og/site-preview.png`;
 
-  return {
+  return tourMetadata({
     title,
     description,
     openGraph: {
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       index: shouldIndexRecords(tournamentCategory, tournamentYears),
       follow: true,
     },
-  };
+  });
 }
 
 export default async function Page({ params }: any) {
@@ -61,7 +62,7 @@ export default async function Page({ params }: any) {
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || 'https://stats.tennismylife.org';
   const canonical = `${site}/tournaments/${slugId}/records/ages/main`;
   const pageTitle = `${tournamentName} Age Records | Tennis My Life`;
-  const pageDescription = `Youngest and oldest players in the men's singles main draw at ${tournamentName}. Historical age records across all Open Era editions.`;
+  const pageDescription = `Youngest and oldest players in the Singles main draw at ${tournamentName}. Historical age records across all Open Era editions.`;
 
   // SSR data fetch for ages/main table
   let agesData: any;

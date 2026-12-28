@@ -2,80 +2,84 @@
 
 import React from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Label } from "recharts";
-import { motion } from "framer-motion";
 
 interface PieStatChartProps {
   W: number;
   L: number;
   height?: number;
+  compact?: boolean;
 }
 
 /**
- * Grafico a torta animato con percentuale al centro
- * e numeri Wins/Losses esterni.
+ * Modern donut gauge with crisp center win% and W-L pills underneath
+ * (no clipped external SVG labels).
  */
-export default function PieStatChart({ W, L, height = 200 }: PieStatChartProps) {
+export default function PieStatChart({ W, L, height = 128, compact = false }: PieStatChartProps) {
   const total = W + L;
   const winPct = total ? (W / total) * 100 : 0;
 
-  const data = [
-    { name: "Wins", value: W },
-    { name: "Losses", value: L },
-  ];
+  const data =
+    total > 0
+      ? [
+          { name: "Wins", value: W },
+          { name: "Losses", value: L },
+        ]
+      : [{ name: "No matches", value: 1 }];
 
-  const COLORS = ["#22c55e", "#ef4444"]; // verde e rosso
+  const COLORS = total > 0 ? ["#10b981", "#f43f5e"] : ["#334155"];
 
   return (
-    <motion.div
-      className="relative flex items-center justify-center"
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.4 }}
-    >
-      <ResponsiveContainer width="100%" height={height}>
-        <PieChart>
-          <Pie
-            data={data}
-            dataKey="value"
-            cx="50%"
-            cy="50%"
-            innerRadius={45}
-            outerRadius={70}
-            paddingAngle={2}
-            stroke="none"
-            isAnimationActive
-            labelLine={true}
-            label={({ name, value }) => `${name}: ${value}`}
-          >
-            {data.map((entry, index) => (
-              <Cell
-                key={`cell-${index}`}
-                fill={COLORS[index]}
-                className="drop-shadow-md"
+    <div className="flex flex-col items-center">
+      <div className="relative w-full" style={{ height }}>
+        <ResponsiveContainer width="100%" height={height}>
+          <PieChart>
+            <Pie
+              data={data}
+              dataKey="value"
+              cx="50%"
+              cy="50%"
+              innerRadius={compact ? 34 : 38}
+              outerRadius={compact ? 48 : 54}
+              startAngle={90}
+              endAngle={-270}
+              paddingAngle={total > 0 && W > 0 && L > 0 ? 3 : 0}
+              stroke="none"
+              isAnimationActive
+            >
+              {data.map((_, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index]} />
+              ))}
+              <Label
+                value={total > 0 ? `${winPct.toFixed(1)}%` : "—"}
+                position="center"
+                fill="#FFFFFF"
+                style={{ fontSize: compact ? "14px" : "15px", fontWeight: 800 }}
               />
-            ))}
-            {/* Percentuale centrale */}
-            <Label
-              value={`${winPct.toFixed(2)}%`}
-              position="center"
-              className="text-xl font-bold text-gray-900 dark:text-gray-100"
-            />
-          </Pie>
+            </Pie>
 
-          <Tooltip
-            contentStyle={{
-              backgroundColor: "rgba(30,41,59,0.9)",
-              border: "none",
-              borderRadius: "8px",
-              color: "#f8fafc",
-              fontSize: "0.85rem",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-            }}
-            itemStyle={{ color: "#f8fafc" }}
-            formatter={(value, name) => [`${value}`, name]}
-          />
-        </PieChart>
-      </ResponsiveContainer>
-    </motion.div>
+            {total > 0 && (
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "rgba(15,23,42,0.95)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  borderRadius: "10px",
+                  color: "#f8fafc",
+                  fontSize: "0.75rem",
+                  padding: "6px 10px",
+                }}
+                itemStyle={{ color: "#f8fafc" }}
+                formatter={(value, name) => [`${value}`, String(name)]}
+              />
+            )}
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="mt-1 inline-flex items-center gap-2 text-xs font-bold tabular-nums">
+        <span className="text-emerald-400">{W}W</span>
+        <span className="text-gray-600">·</span>
+        <span className="text-rose-400">{L}L</span>
+      </div>
+    </div>
   );
 }

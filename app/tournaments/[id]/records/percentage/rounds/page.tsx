@@ -1,4 +1,5 @@
-﻿import React from 'react';
+import { tourMetadata } from "@/lib/tour-metadata";
+import React from 'react';
 import RecordsPageClient from '@/app/tournaments/[id]/records/RecordsClient';
 import { getTournamentName, getTournamentSlug } from '@/lib/getTournamentName';
 import { shouldIndexRecords } from '@/lib/getTournamentName';
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const title = `${tournamentName} Win Percentage Per Round | Tennis Records`;
   const site = process.env.SITE_URL || 'https://stats.tennismylife.org';
   const ogImage = `${site}/og/site-preview.png`;
-  const description = `Win percentage per round in men's singles at ${tournamentName}. Discover which players dominate each stage of the draw. Open Era records.`;
+  const description = `Win percentage per round in Singles at ${tournamentName}. Discover which players dominate each stage of the draw. Open Era records.`;
 
   let canonicalSlug = String(p.id);
   let indexPage = true;
@@ -30,14 +31,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     indexPage = shouldIndexRecords(t?.category, t?.years ?? null);
   }
   const ogUrl = `${site}/tournaments/${canonicalSlug}/records/percentage/rounds`;
-  return {
+  return tourMetadata({
     title,
     description,
     openGraph: { title, description, url: ogUrl, siteName: 'Tennis My Life', images: [{ url: ogImage, alt: `${tournamentName} - Win Percentage Per Round`, width: 1200, height: 630, type: 'image/png' }] },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
     alternates: { canonical: ogUrl },
     robots: { index: indexPage, follow: true },
-  };
+  });
 }
 
 export default async function Page({ params }: any) {
@@ -59,7 +60,7 @@ export default async function Page({ params }: any) {
     <>
       <RecordsWebPageJsonLd
         pageTitle={`${tournamentName} Win Percentage Per Round | Tennis Records`}
-        pageDescription={`Win percentage per round in men's singles at ${tournamentName}. Discover which players dominate each stage of the draw. Open Era records.`}
+        pageDescription={`Win percentage per round in Singles at ${tournamentName}. Discover which players dominate each stage of the draw. Open Era records.`}
         canonical={`${site}/tournaments/${slugId}/records/percentage/rounds`}
         keywords={`${tournamentName}, win percentage per round, tennis records, open era stats`}
       />
