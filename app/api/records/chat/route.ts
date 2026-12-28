@@ -3,6 +3,39 @@ import { prismaForTour } from "@/lib/prisma";
 import { getTour } from "@/lib/tour";
 import { recordTourPath } from "@/lib/record-tour-path";
 import type { Tour } from "@/lib/tour-path";
+import sqlExamples from "./examples.json";
+
+type SqlExample = { id: string; tags: string[]; question: string; sql: string };
+
+function retrieveGoldenExamples(question: string, schema: string, k = 3): string {
+  const qLower = question.toLowerCase();
+  const qTokens = new Set(qLower.split(/[^a-z0-9]+/).filter((t) => t.length >= 2));
+
+  const scored = (sqlExamples as SqlExample[])
+    .map((ex) => {
+      let score = 0;
+      for (const tag of ex.tags) {
+        const t = tag.toLowerCase();
+        if (qTokens.has(t)) score += 3;
+        else if (t.length >= 4 && qLower.includes(t)) score += 2;
+      }
+      return { ex, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, k);
+
+  if (!scored.length) return "";
+  return (
+    "\n\nVerified reference SQL examples (adapt filters/player names to the user's question):\n" +
+    scored
+      .map(
+        ({ ex }, i) =>
+          `Example ${i + 1}: "${ex.question}"\n${ex.sql.replaceAll("{SCHEMA}", schema)}`
+      )
+      .join("\n\n")
+  );
+}
 
 export const dynamic = "force-dynamic";
 
@@ -1569,19 +1602,28 @@ Tables:
   winner_id (text), winner_name (text), winner_hand ('R'|'L'), winner_ht (int), winner_ioc (text), winner_age (double precision, e.g. 17.42), winner_rank (int),
   loser_id (text), loser_name (text), loser_hand ('R'|'L'), loser_ht (int), loser_ioc (text), loser_age (double precision), loser_rank (int),
   score (text), best_of (int), round ('R128'|'R64'|'R32'|'R16'|'QF'|'SF'|'F'|'RR'), minutes (int),
-  w_ace, w_df, w_svpt, w_1stIn, w_1stWon, w_2ndWon, w_SvGms, w_bpSaved, w_bpFaced,
-  l_ace, l_df, l_svpt, l_1stIn, l_1stWon, l_2ndWon, l_SvGms, l_bpSaved, l_bpFaced
+  w_ace, w_df, w_svpt, "w_1stIn", "w_1stWon", "w_2ndWon", "w_SvGms", "w_bpSaved", "w_bpFaced",
+  l_ace, l_df, l_svpt, "l_1stIn", "l_1stWon", "l_2ndWon", "l_SvGms", "l_bpSaved", "l_bpFaced" (NOTE: mixed-case columns MUST be double-quoted!)
 - "${schema}"."Player":
   id (text), slug (text), atpname (text), player (text), ioc (text), hand (text), height (int), birthdate (date/timestamp)
 - "${schema}"."mv_top_played":
   player_id (text), total_played (int) -- use to break fuzzy name ties if needed
+- "${schema}"."Ranking":
+  id, "playerId" (text, joins Player.id), rank (int), points (int), "rankingDateId" (int, joins RankingDate.id)
+- "${schema}"."RankingDate":
+  id (int), date (timestamp/date)
 - "${schema}"."v_match_games":
   id, event_id, tourney_id, tourney_name, tourney_level, surface, year, round, tourney_date, status, team_event,
   winner_id, winner_name, winner_rank, winner_age, loser_id, loser_name, loser_rank, loser_age, score,
   w_games (int - total games won by winner, tie-break parens already stripped),
   l_games (int - total games won by loser = winner's games lost),
   total_games (int - w_games + l_games),
-  sets_played (int - number of valid sets played)
+  sets_played (int - number of valid sets played),
+  w_sets (int - exact sets won by winner),
+  l_sets (int - exact sets won by loser = winner's sets lost),
+  w_tb (int - tie-breaks won by winner, sets = '7-6'),
+  l_tb (int - tie-breaks won by loser, sets = '6-7'),
+  down_2_0_win (boolean - true if completed 5-set win after losing BOTH set 1 and set 2)
 
 Rules:
 - Return ONLY raw SQL, NO markdown, NO explanation, NO trailing semicolon.
@@ -1589,8 +1631,8 @@ Rules:
 - ALWAYS aggregate for "how many" / "quanti" / "total" / "percentage" questions (return 1 row with COUNT/SUM, NEVER unaggregated per-match rows truncated by LIMIT!).
 - DENOMINATOR RULE: for percentages/win rates under a filter (e.g. vs Top 10, on clay, in finals), BOTH numerator AND denominator MUST use the exact same filter! Example for vs Top 10: wins = (winner_id = p AND loser_rank <= 10), total matches = (winner_id = p AND loser_rank <= 10) OR (loser_id = p AND winner_rank <= 10).
 - SCORE PARSING: best_of = 5 only means best-of-5 format, NOT a 5-set match! To filter actual 5-set matches, count set tokens excluding RET/W/O/DEF: score !~* '(RET|W/O|DEF)' AND array_length(regexp_split_to_array(trim(score), '\s+'), 1) = 5.
-- GAMES WON/LOST / TOTAL GAMES / SETS PLAYED: ALWAYS query "${schema}"."v_match_games" instead of parsing score with regex!
-  For a player pid across a match g: games_won = CASE WHEN g.winner_id = pid THEN g.w_games ELSE g.l_games END, games_lost = CASE WHEN g.winner_id = pid THEN g.l_games ELSE g.w_games END.
+- GAMES/SETS WON/LOST / TOTAL GAMES / SETS PLAYED: ALWAYS query "${schema}"."v_match_games" instead of parsing score with regex!
+  For a player pid across a match g: games_won = CASE WHEN g.winner_id = pid THEN g.w_games ELSE g.l_games END, games_lost = CASE WHEN g.winner_id = pid THEN g.l_games ELSE g.w_games END, sets_won = CASE WHEN g.winner_id = pid THEN g.w_sets ELSE g.l_sets END, sets_lost = CASE WHEN g.winner_id = pid THEN g.l_sets ELSE g.w_sets END. NEVER compute sets_lost as sets_played - 2!
   For "cumulative ... to win <tournament>", first select champions (event_id, year, winner_id AS pid, winner_name AS name) from "${schema}"."v_match_games" where status=true AND team_event=false AND round='F' AND score NOT LIKE '%WEA%' AND score != 'To play' [AND tourney_level=...], then JOIN "${schema}"."v_match_games" g ON g.event_id = c.event_id AND g.status=true AND g.team_event=false AND (g.winner_id = c.pid OR g.loser_id = c.pid), and GROUP BY c.pid, c.name, c.year, c.event_id!
 - Prefer LIMIT 5 to 10 on leaderboard/record queries so ties are visible.
 - BAGELS (6-0 sets won): for a player, sum across matches where winner_id = p: (length(score) - length(replace(score, '6-0', ''))) / 3, plus where loser_id = p: (length(score) - length(replace(score, '0-6', ''))) / 3.
@@ -1603,13 +1645,21 @@ Rules:
   - "AS Top X" / "come Top X" / "da Top X" (player's OWN rank): winner_rank IS NOT NULL AND winner_rank <= X on the win branch; loser_rank IS NOT NULL AND loser_rank <= X on the loss branch.
   - "VS Top X" / "contro Top X" / "against Top X" (OPPONENT's rank): loser_rank IS NOT NULL AND loser_rank <= X on the win branch; winner_rank IS NOT NULL AND winner_rank <= X on the loss branch.
 - W-L RECORD RULE: for "bilancio" / "record" / "W-L" questions, ALWAYS return BOTH wins AND losses in ONE row (e.g. label = player name, value = wins::text || '-' || losses::text, extra = total matches)! NEVER return only wins.
-- Note: there is NO "indoor" column on "Match".
+- Note: there is NO "indoor" column on "Match", NO "Event" table, and NO tournament "country" column.
+- For "never entered Top X" / "mai entrato nella Top X": use NOT EXISTS (SELECT 1 FROM "${schema}"."Ranking" r WHERE r."playerId" = pid AND r.rank <= X) — remember double quotes around "playerId"!
+- For "future No. 1" / "futuri numeri 1": select DISTINCT "playerId" FROM "${schema}"."Ranking" WHERE rank = 1!
+- For tie-break win rates (career/Slam/etc.): use "${schema}"."v_match_games" columns w_tb and l_tb (winner gets w_tb won / l_tb lost; loser gets l_tb won / w_tb lost).
+- For comebacks from 0-2 sets down (5-setters): filter "${schema}"."v_match_games" WHERE down_2_0_win = true!
+- In score, the MATCH WINNER is ALWAYS on the left: "lost first set 6-0 and won" => score LIKE '0-6 %' (NEVER '%6-0%'!).
+- For "losses to the eventual tournament champion" / "sconfitte contro il futuro vincitore": first select champs (event_id, winner_id AS champ_id) from round='F' (excluding WEA/To play), then JOIN ALL matches m ON m.event_id = c.event_id AND m.winner_id = c.champ_id AND m.status=true AND m.team_event=false (DO NOT filter m.round='F' or m.tourney_level='F'!).
+- For cumulative minutes to win a tournament: select champs (event_id, year, tourney_name, winner_id AS pid, winner_name AS name) from round='F' (excluding WEA/To play), then JOIN ALL matches m ON m.event_id = c.event_id AND m.status=true AND m.team_event=false AND (m.winner_id = c.pid OR m.loser_id = c.pid) AND m.minutes IS NOT NULL, and SUM(m.minutes)!
+- For ranking difference between two finalists: ABS(winner_rank - loser_rank) with round='F' AND winner_rank IS NOT NULL AND loser_rank IS NOT NULL!
 - Titles / Tournament champion / Slam winner: ALWAYS filter team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' AND use winner_id/winner_name/winner_ht/winner_age! Exclude ALL team events (Davis Cup, Fed/BJK Cup, Wightman Cup, United Cup, Laver Cup, ATP Cup, Hopman Cup). NEVER forget round = 'F' when asked who WON a tournament or Slam.
 - ALWAYS include explicit ORDER BY (e.g. DESC for most/tallest/highest, ASC for fewest/youngest/shortest) before LIMIT!
 - Age filtering: "prima dei 17 anni" / "before turning 17" => age < 17. "dopo i 17 anni" / "after age 17" => age >= 18 (or explain if age >= 17). "a 17 anni" => age >= 17 AND age < 18.
 - Prefer clean aliases: label, value, and optionally slug (from Player.slug) and extra.
 - Always include LIMIT <= 15.
-- Strictly read-only SELECT/WITH only.`;
+- Strictly read-only SELECT/WITH only.${retrieveGoldenExamples(question, schema, 3)}`;
 
   const userText = previousError
     ? `Question: ${question}\nPrevious SQL failed with PostgreSQL error: ${previousError}\nFix the SQL query and return ONLY the corrected SQL.`
@@ -1651,9 +1701,9 @@ async function runTextToSqlFallback(question: string, tour: Tour): Promise<ChatR
     try {
       const rawRows: any[] = await db.$transaction(async (tx: any) => {
         await tx.$executeRawUnsafe(`SET TRANSACTION READ ONLY`);
-        await tx.$executeRawUnsafe(`SET LOCAL statement_timeout = '5000'`);
+        await tx.$executeRawUnsafe(`SET LOCAL statement_timeout = '12000'`);
         return tx.$queryRawUnsafe(sql);
-      });
+      }, { timeout: 15000 });
 
       if (!Array.isArray(rawRows) || rawRows.length === 0) {
         return {
@@ -1777,7 +1827,10 @@ export async function POST(req: NextRequest) {
       parsed.metric === "longest_match" &&
       /\b(roland garros|french open|wimbledon|australian open|us open|indian wells|miami|rome|roma|madrid|monte[- ]?carlo|cincinnati|paris|parigi|shanghai|canada|toronto|montreal|stuttgart|halle|queen|doha|dubai|beijing|pechino|wuhan|finals)\b/i.test(question);
 
-    if ((parsed.metric === "unsupported" || isPlayerSpecificOnLeaderboard || mentionsSpecificTourney) && process.env.GEMINI_API_KEY) {
+    const hasComplexSqlCondition =
+      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat|higher[- ]ranked|futur[io]|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat|never (?:entered|reached)|generazion|generations?|tie[- ]?break|set persi|sets lost|game persi|games lost|rimont|comeback|medesimo torneo|stesso torneo|same tournament)\b/i.test(question);
+
+    if ((parsed.metric === "unsupported" || isPlayerSpecificOnLeaderboard || mentionsSpecificTourney || hasComplexSqlCondition) && process.env.GEMINI_API_KEY) {
       const sqlPayload = await runTextToSqlFallback(question, tour);
       if (sqlPayload) {
         if (sqlPayload.rows.length > 0) cacheMap.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, payload: sqlPayload });

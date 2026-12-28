@@ -1,0 +1,158 @@
+[
+  {
+    "id": "longest_gap_level",
+    "tags": ["gap", "intervallo", "distanza", "giorni", "days", "tra", "between", "finals", "lag", "longest", "lungo", "ritorno"],
+    "question": "longest gap between 2 matches at ATP Finals",
+    "sql": "WITH pm AS (\n  SELECT winner_id AS pid, winner_name AS name, tourney_date, id FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'F' AND winner_id IS NOT NULL AND tourney_date IS NOT NULL\n  UNION ALL\n  SELECT loser_id AS pid, loser_name AS name, tourney_date, id FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'F' AND loser_id IS NOT NULL AND tourney_date IS NOT NULL\n),\ng AS (\n  SELECT pid, name, tourney_date, LAG(tourney_date) OVER (PARTITION BY pid ORDER BY tourney_date, id) AS prev_date FROM pm\n)\nSELECT name AS label, (tourney_date::date - prev_date::date)::int AS value, prev_date::date::text || ' to ' || tourney_date::date::text AS extra\nFROM g WHERE prev_date IS NOT NULL\nORDER BY value DESC LIMIT 10"
+  },
+  {
+    "id": "consecutive_losses_as_top10",
+    "tags": ["consecutive", "consecutive", "consecutiv", "streak", "striscia", "fila", "sconfitte", "losses", "lost", "come", "da", "as", "top", "10", "rank"],
+    "question": "Most consecutive losses as a Top 10 player",
+    "sql": "WITH pm AS (\n  SELECT winner_id AS pid, winner_name AS name, tourney_date, COALESCE(match_num, 0) AS mn, id, 0 AS is_loss FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND winner_id IS NOT NULL AND winner_rank IS NOT NULL AND winner_rank <= 10\n  UNION ALL\n  SELECT loser_id AS pid, loser_name AS name, tourney_date, COALESCE(match_num, 0) AS mn, id, 1 AS is_loss FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND loser_id IS NOT NULL AND loser_rank IS NOT NULL AND loser_rank <= 10\n),\nseq AS (\n  SELECT pid, name, is_loss, ROW_NUMBER() OVER (PARTITION BY pid ORDER BY tourney_date, mn, id) - ROW_NUMBER() OVER (PARTITION BY pid, is_loss ORDER BY tourney_date, mn, id) AS grp FROM pm\n)\nSELECT name AS label, COUNT(*)::int AS value\nFROM seq WHERE is_loss = 1\nGROUP BY pid, name, grp ORDER BY value DESC LIMIT 10"
+  },
+  {
+    "id": "consecutive_wins_vs_top10",
+    "tags": ["consecutive", "consecutiv", "streak", "striscia", "fila", "vittorie", "wins", "contro", "vs", "against", "top", "10", "rank"],
+    "question": "Most consecutive wins against Top 10 opponents",
+    "sql": "WITH pm AS (\n  SELECT winner_id AS pid, winner_name AS name, tourney_date, COALESCE(match_num, 0) AS mn, id, 1 AS is_win FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND winner_id IS NOT NULL AND loser_rank IS NOT NULL AND loser_rank <= 10\n  UNION ALL\n  SELECT loser_id AS pid, loser_name AS name, tourney_date, COALESCE(match_num, 0) AS mn, id, 0 AS is_win FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND loser_id IS NOT NULL AND winner_rank IS NOT NULL AND winner_rank <= 10\n),\nseq AS (\n  SELECT pid, name, is_win, ROW_NUMBER() OVER (PARTITION BY pid ORDER BY tourney_date, mn, id) - ROW_NUMBER() OVER (PARTITION BY pid, is_win ORDER BY tourney_date, mn, id) AS grp FROM pm\n)\nSELECT name AS label, COUNT(*)::int AS value\nFROM seq WHERE is_win = 1\nGROUP BY pid, name, grp ORDER BY value DESC LIMIT 10"
+  },
+  {
+    "id": "min_games_lost_to_win_tournament",
+    "tags": ["min", "fewest", "minor", "meno", "cumulative", "cumulativo", "games", "game", "lost", "persi", "win", "vincere", "finals", "slam", "roland", "garros", "wimbledon"],
+    "question": "min cumulative games lost to win ATP Finals",
+    "sql": "WITH champs AS (\n  SELECT event_id, year, winner_id AS pid, winner_name AS name FROM \"{SCHEMA}\".\"v_match_games\" WHERE status = true AND team_event = false AND tourney_level = 'F' AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play'\n)\nSELECT c.name AS label, SUM(CASE WHEN g.winner_id = c.pid THEN g.l_games ELSE g.w_games END)::int AS value, c.year::text AS extra\nFROM champs c JOIN \"{SCHEMA}\".\"v_match_games\" g ON g.event_id = c.event_id AND g.status = true AND g.team_event = false AND (g.winner_id = c.pid OR g.loser_id = c.pid)\nGROUP BY c.pid, c.name, c.year, c.event_id ORDER BY value ASC LIMIT 10"
+  },
+  {
+    "id": "max_games_single_match_tournament",
+    "tags": ["max", "most", "maggior", "games", "game", "played", "giocati", "single", "singola", "match", "partita", "wimbledon", "roland", "us open"],
+    "question": "Most games played in a single Wimbledon match",
+    "sql": "SELECT winner_name || ' vs ' || loser_name AS label, total_games AS value, year::text || ' ' || score AS extra\nFROM \"{SCHEMA}\".\"v_match_games\" WHERE status = true AND team_event = false AND tourney_name ILIKE '%Wimbledon%'\nORDER BY total_games DESC LIMIT 5"
+  },
+  {
+    "id": "player_slam_finals_wl",
+    "tags": ["bilancio", "record", "w-l", "finali", "finals", "slam", "grand", "vinte", "perse", "won", "lost"],
+    "question": "Win-loss record in Grand Slam finals for a specific player",
+    "sql": "SELECT 'Martina Navratilova' AS label, SUM(CASE WHEN winner_name ILIKE '%Martina Navratilova%' THEN 1 ELSE 0 END)::text || '-' || SUM(CASE WHEN loser_name ILIKE '%Martina Navratilova%' THEN 1 ELSE 0 END)::text AS value, COUNT(*)::text AS extra\nFROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'G' AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' AND (winner_name ILIKE '%Martina Navratilova%' OR loser_name ILIKE '%Martina Navratilova%')"
+  },
+  {
+    "id": "player_vs_top10_win_pct",
+    "tags": ["percentuale", "percentage", "win", "rate", "contro", "vs", "against", "top", "10", "5", "rank", "opponents"],
+    "question": "Win percentage against Top 10 opponents for a specific player",
+    "sql": "WITH f AS (\n  SELECT winner_name, loser_name, winner_rank, loser_rank FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND ((winner_name ILIKE '%Serena Williams%' AND loser_rank IS NOT NULL AND loser_rank <= 10) OR (loser_name ILIKE '%Serena Williams%' AND winner_rank IS NOT NULL AND winner_rank <= 10))\n)\nSELECT 'Serena Williams' AS label, ROUND(100.0 * SUM(CASE WHEN winner_name ILIKE '%Serena Williams%' THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 1)::text || '%' AS value, SUM(CASE WHEN winner_name ILIKE '%Serena Williams%' THEN 1 ELSE 0 END)::text || '-' || SUM(CASE WHEN loser_name ILIKE '%Serena Williams%' THEN 1 ELSE 0 END)::text AS extra FROM f"
+  },
+  {
+    "id": "player_5set_wins",
+    "tags": ["quinto", "5th", "five", "5", "set", "sets", "vinte", "wins", "won", "decider"],
+    "question": "How many 5-set matches did a player win in career",
+    "sql": "SELECT winner_name AS label, COUNT(*)::int AS value\nFROM \"{SCHEMA}\".\"v_match_games\" WHERE status = true AND team_event = false AND winner_name ILIKE '%Jannik Sinner%' AND sets_played = 5 AND score !~* '(RET|W/O|DEF)'\nGROUP BY winner_id, winner_name ORDER BY value DESC LIMIT 5"
+  },
+  {
+    "id": "most_slam_finals_lost",
+    "tags": ["perso", "perse", "lost", "finali", "finals", "slam", "grand", "runner-up", "most", "piu"],
+    "question": "Most Grand Slam finals lost in the Open Era",
+    "sql": "SELECT loser_name AS label, COUNT(*)::int AS value\nFROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'G' AND round = 'F' AND loser_id IS NOT NULL\nGROUP BY loser_id, loser_name ORDER BY value DESC LIMIT 10"
+  },
+  {
+    "id": "most_titles_perfect_season",
+    "tags": ["titoli", "titles", "senza", "without", "perdere", "losing", "finale", "final", "anno", "year", "season", "stagione", "undefeated", "imbattuto"],
+    "question": "Most titles in a single year without losing a final",
+    "sql": "WITH fy AS (\n  SELECT year, pid, name, SUM(is_win)::int AS titles, SUM(1 - is_win)::int AS losses FROM (\n    SELECT year, winner_id AS pid, winner_name AS name, 1 AS is_win FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' AND winner_id IS NOT NULL\n    UNION ALL\n    SELECT year, loser_id AS pid, loser_name AS name, 0 AS is_win FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND round = 'F' AND loser_id IS NOT NULL\n  ) t GROUP BY year, pid, name\n)\nSELECT name AS label, titles AS value, year::text AS extra FROM fy WHERE losses = 0 ORDER BY titles DESC LIMIT 10"
+  },
+  {
+    "id": "double_bagels_count",
+    "tags": ["doppi", "doppio", "double", "bagel", "bagels", "6-0", "open", "era", "quanti", "how", "many"],
+    "question": "How many double bagels (6-0 6-0) were won in the Open Era",
+    "sql": "SELECT 'Double bagels (6-0 6-0)' AS label, COUNT(*)::int AS value\nFROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND score LIKE '%6-0 6-0%'"
+  },
+  {
+    "id": "tallest_slam_champion",
+    "tags": ["alto", "alta", "tallest", "height", "altezza", "cm", "vinto", "won", "slam", "grand", "champion", "winner"],
+    "question": "Tallest player to win a Grand Slam in the Open Era",
+    "sql": "SELECT DISTINCT winner_name AS label, winner_ht AS value, tourney_name || ' ' || year::text AS extra\nFROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'G' AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' AND winner_ht IS NOT NULL\nORDER BY winner_ht DESC LIMIT 10"
+  },
+  {
+    "id": "oldest_to_beat_no1",
+    "tags": ["vecchio", "vecchia", "oldest", "age", "eta", "battuto", "beat", "numero", "number", "no", "1", "rank"],
+    "question": "Oldest player to beat a World No. 1",
+    "sql": "SELECT winner_name AS label, ROUND(winner_age::numeric, 2)::text AS value, tourney_name || ' ' || year::text AS extra\nFROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND loser_rank = 1 AND winner_age IS NOT NULL\nORDER BY winner_age DESC LIMIT 10"
+  },
+  {
+    "id": "player_wins_after_age",
+    "tags": ["dopo", "after", "age", "eta", "anni", "years", "older", "vittorie", "wins", "partite", "matches"],
+    "question": "How many matches did a player win after turning 17",
+    "sql": "SELECT winner_name AS label, COUNT(*)::int AS value\nFROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND winner_name ILIKE '%Steffi Graf%' AND winner_age >= 18\nGROUP BY winner_id, winner_name LIMIT 5"
+  },
+  {
+    "id": "deciding_set_tiebreak_win_rate",
+    "tags": ["deciding", "decisivo", "tiebreak", "tie-break", "tb", "percentuale", "percentage", "win", "rate", "final", "set", "ultimo", "career", "carriera"],
+    "question": "Highest career win rate in deciding-set tiebreaks (min 16 played)",
+    "sql": "WITH dec AS (\n  SELECT winner_id, winner_name, loser_id, loser_name, best_of,\n         regexp_split_to_array(trim(regexp_replace(score, '\\s*(RET|W/O|DEF|ABD|In progress).*$', '', 'i')), '\\s+') AS toks\n  FROM \"{SCHEMA}\".\"Match\"\n  WHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT'))\n    AND best_of IN (3, 5) AND score IS NOT NULL AND score !~* '(RET|W/O|DEF|ABD|In progress)'\n),\ndt AS (\n  SELECT winner_id, winner_name, loser_id, loser_name FROM dec\n  WHERE array_length(toks, 1) = best_of AND toks[array_length(toks, 1)] ~ '^(7-6|6-7)'\n),\npm AS (\n  SELECT winner_id AS pid, winner_name AS name, 1 AS is_win FROM dt\n  UNION ALL\n  SELECT loser_id AS pid, loser_name AS name, 0 AS is_win FROM dt\n)\nSELECT MAX(name) AS label, ROUND(100.0 * SUM(is_win) / COUNT(*), 2)::text || '%' AS value, SUM(is_win)::text || '-' || SUM(1 - is_win)::text AS extra\nFROM pm GROUP BY pid HAVING COUNT(*) >= 16\nORDER BY (100.0 * SUM(is_win) / COUNT(*)) DESC, SUM(is_win) DESC LIMIT 10"
+  },
+  {
+    "id": "min_games_lost_rr_wins_finals",
+    "tags": ["round-robin", "round", "robin", "rr", "group", "girone", "gironi", "finals", "games", "game", "dropped", "lost", "persi", "fewest", "min", "minor"],
+    "question": "Fewest games lost in 3 round-robin wins at the Finals",
+    "sql": "SELECT winner_name AS label, SUM(l_games)::int AS value, year::text AS extra\nFROM \"{SCHEMA}\".\"v_match_games\"\nWHERE status = true AND team_event = false AND tourney_level = 'F' AND round = 'RR'\nGROUP BY event_id, year, winner_id, winner_name\nHAVING COUNT(*) = 3\nORDER BY value ASC, year DESC LIMIT 10"
+  },
+  {
+    "id": "rr_3_0_straight_sets_finals",
+    "tags": ["3-0", "straight", "sets", "senza", "perdere", "set", "dropping", "round-robin", "round", "robin", "rr", "group", "girone", "finals", "times", "volte"],
+    "question": "Most times going 3-0 without dropping a set in Finals round robin",
+    "sql": "WITH perfect_rr AS (\n  SELECT event_id, year, winner_id AS pid, MAX(winner_name) AS name\n  FROM \"{SCHEMA}\".\"v_match_games\"\n  WHERE status = true AND team_event = false AND tourney_level = 'F' AND round = 'RR'\n    AND score !~* '(RET|W/O|DEF)'\n  GROUP BY event_id, year, winner_id\n  HAVING COUNT(*) = 3 AND MAX(sets_played) = 2\n)\nSELECT MAX(name) AS label, COUNT(*)::int AS value, STRING_AGG(year::text, ', ' ORDER BY year) AS extra\nFROM perfect_rr\nGROUP BY pid\nORDER BY value DESC, label ASC LIMIT 10"
+  },
+  {
+    "id": "total_points_won_pct_season",
+    "tags": ["points", "punti", "point", "won", "vinti", "percentuale", "percentage", "half", "50%", "total", "totali", "serve", "return", "season", "year", "anno"],
+    "question": "Total points won percentage in a season for Top 10 players",
+    "sql": "WITH pm AS (\n  SELECT winner_id AS pid, winner_name AS name, (COALESCE(\"w_1stWon\",0) + COALESCE(\"w_2ndWon\",0) + GREATEST(COALESCE(l_svpt,0) - COALESCE(\"l_1stWon\",0) - COALESCE(\"l_2ndWon\",0), 0)) AS pts_won, (COALESCE(w_svpt,0) + COALESCE(l_svpt,0)) AS pts_tot\n  FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND year = 2026 AND w_svpt IS NOT NULL AND l_svpt IS NOT NULL\n  UNION ALL\n  SELECT loser_id AS pid, loser_name AS name, (COALESCE(\"l_1stWon\",0) + COALESCE(\"l_2ndWon\",0) + GREATEST(COALESCE(w_svpt,0) - COALESCE(\"w_1stWon\",0) - COALESCE(\"w_2ndWon\",0), 0)) AS pts_won, (COALESCE(w_svpt,0) + COALESCE(l_svpt,0)) AS pts_tot\n  FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND year = 2026 AND w_svpt IS NOT NULL AND l_svpt IS NOT NULL\n)\nSELECT MAX(name) AS label, ROUND(100.0 * SUM(pts_won) / NULLIF(SUM(pts_tot), 0), 2)::text || '%' AS value, SUM(pts_won)::text || '/' || SUM(pts_tot)::text AS extra\nFROM pm GROUP BY pid HAVING SUM(pts_tot) >= 500\nORDER BY (100.0 * SUM(pts_won) / NULLIF(SUM(pts_tot), 0)) DESC LIMIT 10"
+  },
+  {
+    "id": "most_distinct_nations_beaten",
+    "tags": ["nations", "nazioni", "countries", "paesi", "different", "diverse", "distinct", "battuto", "beaten", "nazionalita", "nationality", "world", "mondo", "ioc"],
+    "question": "Most different nations beaten in career",
+    "sql": "SELECT MAX(winner_name) AS label, COUNT(DISTINCT loser_ioc)::int AS value\nFROM \"{SCHEMA}\".\"Match\"\nWHERE status = true AND team_event = false AND winner_id IS NOT NULL AND loser_ioc IS NOT NULL AND loser_ioc != ''\nGROUP BY winner_id\nORDER BY value DESC LIMIT 10"
+  },
+  {
+    "id": "seasons_with_at_least_n_wins",
+    "tags": ["seasons", "stagioni", "anni", "years", "least", "almeno", "20", "wins", "vittorie", "most", "piu", "career"],
+    "question": "Most seasons with at least 20 match wins",
+    "sql": "WITH py AS (\n  SELECT winner_id AS pid, MAX(winner_name) AS name, year, COUNT(*)::int AS wins\n  FROM \"{SCHEMA}\".\"Match\"\n  WHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND winner_id IS NOT NULL AND year IS NOT NULL\n  GROUP BY winner_id, year\n  HAVING COUNT(*) >= 20\n)\nSELECT MAX(name) AS label, COUNT(*)::int AS value\nFROM py\nGROUP BY pid\nORDER BY value DESC, label ASC LIMIT 10"
+  },
+  {
+    "id": "consecutive_finals_lost_streak",
+    "tags": ["consecutive", "consecutiv", "streak", "striscia", "fila", "finals", "finali", "lost", "perse", "defeats", "sconfitte", "between", "titles", "titoli"],
+    "question": "Longest streak of consecutive finals lost",
+    "sql": "WITH pf AS (\n  SELECT winner_id AS pid, winner_name AS name, tourney_date, COALESCE(match_num, 0) AS mn, id, 0 AS is_loss FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' AND winner_id IS NOT NULL\n  UNION ALL\n  SELECT loser_id AS pid, loser_name AS name, tourney_date, COALESCE(match_num, 0) AS mn, id, 1 AS is_loss FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND round = 'F' AND loser_id IS NOT NULL\n),\nseq AS (\n  SELECT pid, name, is_loss, ROW_NUMBER() OVER (PARTITION BY pid ORDER BY tourney_date, mn, id) - ROW_NUMBER() OVER (PARTITION BY pid, is_loss ORDER BY tourney_date, mn, id) AS grp FROM pf\n)\nSELECT MAX(name) AS label, COUNT(*)::int AS value\nFROM seq WHERE is_loss = 1\nGROUP BY pid, grp ORDER BY value DESC, label ASC LIMIT 10"
+  },
+  {
+    "id": "most_distinct_tournaments_won",
+    "tags": ["different", "diversi", "distinct", "unique", "unici", "tournaments", "tornei", "titles", "titoli", "won", "vinti", "variety", "varieta"],
+    "question": "Most different tournaments won in career (and ratio vs total titles)",
+    "sql": "SELECT MAX(winner_name) AS label, COUNT(DISTINCT tourney_id)::int AS value, COUNT(*)::text || ' titles (' || ROUND(100.0 * COUNT(DISTINCT tourney_id) / COUNT(*), 1)::text || '%)' AS extra\nFROM \"{SCHEMA}\".\"Match\"\nWHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' AND winner_id IS NOT NULL AND tourney_id IS NOT NULL\nGROUP BY winner_id\nORDER BY value DESC LIMIT 10"
+  },
+  {
+    "id": "top10_opponents_faced_single_slam",
+    "tags": ["faced", "affrontato", "top", "10", "opponents", "avversari", "single", "singolo", "slam", "grand", "4", "won", "title", "titolo"],
+    "question": "Players who faced 4 Top 10 opponents in a single Grand Slam",
+    "sql": "WITH pm AS (\n  SELECT event_id, year, tourney_name, winner_id AS pid, winner_name AS name, loser_rank AS opp_rank, CASE WHEN round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' THEN 1 ELSE 0 END AS won_title FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'G' AND loser_rank IS NOT NULL AND loser_rank <= 10\n  UNION ALL\n  SELECT event_id, year, tourney_name, loser_id AS pid, loser_name AS name, winner_rank AS opp_rank, 0 AS won_title FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'G' AND winner_rank IS NOT NULL AND winner_rank <= 10\n)\nSELECT MAX(name) AS label, COUNT(*)::int AS value, MAX(tourney_name) || ' ' || year::text || CASE WHEN MAX(won_title) = 1 THEN ' (Winner)' ELSE '' END AS extra\nFROM pm\nGROUP BY event_id, year, pid\nHAVING COUNT(*) >= 4\nORDER BY value DESC, MAX(won_title) DESC, year ASC LIMIT 15"
+  },
+  {
+    "id": "slam_titles_beating_multiple_top10",
+    "tags": ["slam", "slams", "titles", "titoli", "beating", "battendo", "multiple", "multipli", "top", "10", "3", "4", "opponents", "avversari", "big"],
+    "question": "Most Grand Slam titles won beating 3 or more Top 10 opponents",
+    "sql": "WITH champs AS (\n  SELECT event_id, year, winner_id AS pid, MAX(winner_name) AS name FROM \"{SCHEMA}\".\"Match\" WHERE status = true AND team_event = false AND tourney_level = 'G' AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' GROUP BY event_id, year, winner_id\n),\nper_slam AS (\n  SELECT c.pid, c.name, c.event_id, COUNT(m.id)::int AS top10_wins FROM champs c JOIN \"{SCHEMA}\".\"Match\" m ON m.event_id = c.event_id AND m.winner_id = c.pid AND m.status = true AND m.team_event = false AND m.loser_rank IS NOT NULL AND m.loser_rank <= 10 GROUP BY c.pid, c.name, c.event_id\n)\nSELECT MAX(name) AS label, COUNT(*)::int AS value, SUM(CASE WHEN top10_wins >= 4 THEN 1 ELSE 0 END)::text || ' w/ 4+, ' || SUM(CASE WHEN top10_wins = 3 THEN 1 ELSE 0 END)::text || ' w/ 3' AS extra\nFROM per_slam WHERE top10_wins >= 3\nGROUP BY pid ORDER BY value DESC, label ASC LIMIT 10"
+  },
+  {
+    "id": "outside_top10_beating_top10_single_tourney",
+    "tags": ["outside", "fuori", "top", "10", "defeated", "battuto", "beating", "single", "singolo", "tournament", "torneo", "3", "5", "upset", "rune", "paris"],
+    "question": "Most Top 10 wins in a single tournament by a player ranked outside the Top 10",
+    "sql": "SELECT MAX(winner_name) AS label, COUNT(*)::int AS value, MAX(tourney_name) || ' ' || year::text || ' (#' || MAX(winner_rank)::text || ')' AS extra\nFROM \"{SCHEMA}\".\"Match\"\nWHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT'))\n  AND winner_rank IS NOT NULL AND winner_rank > 10\n  AND loser_rank IS NOT NULL AND loser_rank <= 10\nGROUP BY event_id, year, winner_id\nHAVING COUNT(*) >= 3\nORDER BY value DESC, year ASC LIMIT 10"
+  },
+  {
+    "id": "oldest_to_beat_3_top10_same_tourney",
+    "tags": ["oldest", "vecchio", "vecchia", "age", "eta", "beat", "battuto", "3", "top", "10", "same", "stesso", "single", "singolo", "tournament", "torneo"],
+    "question": "Oldest player to beat at least 3 Top 10 opponents in the same tournament",
+    "sql": "SELECT MAX(winner_name) AS label, ROUND(MAX(winner_age)::numeric, 2)::text AS value, MAX(tourney_name) || ' ' || year::text || ' (' || COUNT(*)::text || ' wins)' AS extra\nFROM \"{SCHEMA}\".\"Match\"\nWHERE status = true AND team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT'))\n  AND winner_age IS NOT NULL AND loser_rank IS NOT NULL AND loser_rank <= 10\nGROUP BY event_id, year, winner_id\nHAVING COUNT(*) >= 3\nORDER BY MAX(winner_age) DESC LIMIT 10"
+  }
+]

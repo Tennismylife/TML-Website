@@ -10,11 +10,11 @@ interface TennisMascotProps {
 }
 
 const STATUS_TEXT: Record<MascotState, string> = {
-  idle: "Ready! Ask me any record",
-  typing: "Ooh, interesting question...",
-  working: "Digging through the vault...",
-  happy: "Found it! Here's the record",
-  error: "Hmm, couldn't grab that one",
+  idle: "Hi! I'm Timi, how can I help you?",
+  typing: "Ooh, great question! Go ahead…",
+  working: "Digging through the records vault…",
+  happy: "Found it! Here are the results",
+  error: "Oops, couldn't grab that one",
 };
 
 export default function TennisMascot({ state, tour }: TennisMascotProps) {
@@ -307,21 +307,48 @@ export default function TennisMascot({ state, tour }: TennisMascotProps) {
         </svg>
       </div>
 
-      {/* Live speech bubble */}
-      <div className="relative rounded-2xl border border-white/15 bg-black/45 px-4 py-2 text-xs sm:text-sm font-semibold text-gray-100 shadow-lg">
+      {/* Cool Comic Speech Bubble */}
+      <div
+        className="relative max-w-xs rounded-2xl rounded-bl-md px-4 py-2.5 shadow-xl backdrop-blur-md transition-all duration-200"
+        style={{
+          background: isWta
+            ? "linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(131,24,67,0.55) 100%)"
+            : "linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(7,89,133,0.55) 100%)",
+          border: `1.5px solid ${primaryLight}88`,
+          boxShadow: isWta
+            ? "0 8px 24px rgba(219,39,119,0.28), inset 0 1px 0 rgba(255,255,255,0.12)"
+            : "0 8px 24px rgba(2,132,199,0.28), inset 0 1px 0 rgba(255,255,255,0.12)",
+        }}
+      >
         <span
           aria-hidden="true"
-          className="absolute -left-2 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-l border-b border-white/15 bg-black/45"
+          className="absolute -left-2 bottom-4 h-3.5 w-3.5 rotate-45"
+          style={{
+            background: "rgba(15,23,42,0.94)",
+            borderLeft: `1.5px solid ${primaryLight}88`,
+            borderBottom: `1.5px solid ${primaryLight}88`,
+          }}
         />
-        <span className="inline-flex items-center gap-2">
+        <div className="mb-1 flex items-center gap-1.5">
+          <span
+            className="inline-block rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-white"
+            style={{ backgroundColor: primary }}
+          >
+            Timi
+          </span>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-300/90">
+            {tour} Assistant
+          </span>
           {state === "working" && (
             <span
-              className="inline-block h-2.5 w-2.5 rounded-full animate-ping"
+              className="ml-auto inline-block h-2 w-2 rounded-full animate-ping"
               style={{ backgroundColor: primaryLight }}
             />
           )}
-          <span>{STATUS_TEXT[state]}</span>
-        </span>
+        </div>
+        <p className="text-xs sm:text-sm font-bold leading-snug text-white">
+          {STATUS_TEXT[state]}
+        </p>
       </div>
     </div>
   );
