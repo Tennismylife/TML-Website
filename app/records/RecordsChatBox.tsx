@@ -72,10 +72,15 @@ export default function RecordsChatBox({ tour }: { tour: Tour }) {
     setMascotState("working");
 
     try {
+      const history = messages
+        .filter((m) => !m.error && m.text.trim().length > 0)
+        .slice(-6)
+        .map((m) => ({ role: m.role, text: m.text.slice(0, 300) }));
+
       const res = await fetch("/api/records/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, tour }),
+        body: JSON.stringify({ question: q, tour, history }),
       });
       const data = await res.json();
       if (!res.ok) {

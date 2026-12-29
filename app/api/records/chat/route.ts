@@ -1652,11 +1652,14 @@ Rules:
 - For "future No. 1" / "futuri numeri 1": select DISTINCT "playerId" FROM "${schema}"."Ranking" WHERE rank = 1!
 - For tie-break win rates (career/Slam/etc.): use "${schema}"."v_match_games" columns w_tb and l_tb (winner gets w_tb won / l_tb lost; loser gets l_tb won / w_tb lost).
 - For comebacks from 0-2 sets down (5-setters): filter "${schema}"."v_match_games" WHERE down_2_0_win = true!
-- In score, the MATCH WINNER is ALWAYS on the left: "lost first set 6-0 and won" => score LIKE '0-6 %' (NEVER '%6-0%'!).
+- In score, the MATCH WINNER is ALWAYS on the left: "lost first set 6-0 and won" => score LIKE '0-6 %' (NEVER '%6-0%'!). For "won from a set down" / "won after losing the first set": parse the first set token (strip tiebreak parens) and check split_part(tok1,'-',1)::int < split_part(tok1,'-',2)::int (do NOT use unsafe regexes; use regexp_replace(split_part(trim(score),' ',1), '\\([0-9]+\\)', '', 'g') and compare split_part(..., '-', 1)::int < split_part(..., '-', 2)::int!). For N CONSECUTIVE comeback wins in a tournament, ALWAYS use gaps-and-islands over the player's matches ordered by tourney_date, match_num, id and require HAVING COUNT(*) >= N!
 - For "losses to the eventual tournament champion" / "sconfitte contro il futuro vincitore": first select champs (event_id, winner_id AS champ_id) from round='F' (excluding WEA/To play), then JOIN ALL matches m ON m.event_id = c.event_id AND m.winner_id = c.champ_id AND m.status=true AND m.team_event=false (DO NOT filter m.round='F' or m.tourney_level='F'!).
 - For cumulative minutes to win a tournament: select champs (event_id, year, tourney_name, winner_id AS pid, winner_name AS name) from round='F' (excluding WEA/To play), then JOIN ALL matches m ON m.event_id = c.event_id AND m.status=true AND m.team_event=false AND (m.winner_id = c.pid OR m.loser_id = c.pid) AND m.minutes IS NOT NULL, and SUM(m.minutes)!
 - For ranking difference between two finalists: ABS(winner_rank - loser_rank) with round='F' AND winner_rank IS NOT NULL AND loser_rank IS NOT NULL!
 - Titles / Tournament champion / Slam winner: ALWAYS filter team_event = false AND (tourney_level IS NULL OR tourney_level NOT IN ('D', 'WGT')) AND round = 'F' AND score NOT LIKE '%WEA%' AND score != 'To play' AND use winner_id/winner_name/winner_ht/winner_age! Exclude ALL team events (Davis Cup, Fed/BJK Cup, Wightman Cup, United Cup, Laver Cup, ATP Cup, Hopman Cup). NEVER forget round = 'F' when asked who WON a tournament or Slam.
+- SINGLE-PLAYER vs COMBINED MATCH STATS (aces/double faults): when asked for "most aces in a match" / "maggior numero di ace in una partita" (or best-of-3 / best-of-5 / Grand Slam), default to SINGLE-PLAYER stats via UNION ALL (winner_name/w_ace and loser_name/l_ace) — ONLY sum w_ace + l_ace when the user explicitly asks for "combined" / "total" / "both players" / "combinati" / "insieme" / "tra i due"! Also exclude Ostrava 1997 (corrupt placeholder ace stats w_ace=36, l_ace=34) when querying ace/df records.
+- CUMULATIVE "BY AGE" / "AT AGE X" (weeks at No. 1, wins, titles): ALWAYS use an inclusive upper bound (rd.date::date <= (pl.birthdate::date + INTERVAL 'X years Y months Z days')::date, or winner_age <= X), NEVER exact equality '=' (which only matches 1 single week!).
+- DEBUT / FIRST APPEARANCE ("on his/her debut", "all'esordio", "first tournament"): FIRST find each player's earliest tournament (event_id) matching the requested tourney_level (via ROW_NUMBER() OVER (PARTITION BY pid ORDER BY tourney_date, COALESCE(match_num,0), id) = 1 over BOTH winner_id AND loser_id), THEN filter that exact event_id for the result (e.g. round IN ('QF','SF','F') for quarterfinals or better). NEVER return total career counts!
 - ALWAYS include explicit ORDER BY (e.g. DESC for most/tallest/highest, ASC for fewest/youngest/shortest) before LIMIT!
 - Age filtering: "prima dei 17 anni" / "before turning 17" => age < 17. "dopo i 17 anni" / "after age 17" => age >= 18 (or explain if age >= 17). "a 17 anni" => age >= 17 AND age < 18.
 - Prefer clean aliases: label, value, and optionally slug (from Player.slug) and extra.
@@ -1764,6 +1767,66 @@ async function runTextToSqlFallback(question: string, tour: Tour): Promise<ChatR
   return null;
 }
 
+type HistoryItem = { role: "user" | "assistant"; text: string };
+
+function isLikelyFollowUp(question: string): boolean {
+  const words = question.trim().split(/\s+/).length;
+  if (words <= 7) return true;
+  return /^\s*(e\b|and\b|ma\b|but\b|anche\b|also\b|what about|how about|invece\b|instead\b|solo\b|only\b)/i.test(question) ||
+    /\b(he|she|they|him|her|them|his|their|this|that|these|those|same|it|lui|lei|loro|quest[oaie]|quell[oaie]|stess[oaie]|di questi|di loro|invece|instead|anche|also|there|l[ìi])\b/i.test(question);
+}
+
+async function rewriteFollowUpWithGemini(
+  question: string,
+  history: HistoryItem[],
+  tour: Tour
+): Promise<string> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || history.length === 0 || !isLikelyFollowUp(question)) {
+    return question;
+  }
+
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const transcript = history
+    .map((h) => `${h.role === "user" ? "User" : "Assistant"}: ${h.text}`)
+    .join("\n");
+
+  const prompt = `Given this recent ${tour} tennis records chat history:
+${transcript}
+
+Rewrite the user's latest message into a single self-contained standalone question in the SAME language so it can be answered without reading the history.
+- If it IS a follow-up (e.g. "And on clay?", "E prima dei 25 anni?", "What about Djokovic?", "How many of those were Slams?"), carry over the relevant metric, tournament, age, surface, or player(s) from the history.
+- If it is a COMPLETELY new unrelated question, return it UNCHANGED.
+Return ONLY the rewritten question text, nothing else.
+
+Latest message: ${question}`;
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0, maxOutputTokens: 120 },
+      }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return question;
+    const data = await res.json();
+    const text = (data?.candidates?.[0]?.content?.parts ?? [])
+      .map((p: any) => (typeof p?.text === "string" ? p.text : ""))
+      .join("")
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    if (!text || text.length > 300) return question;
+    return text;
+  } catch {
+    return question;
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const ip =
@@ -1778,8 +1841,8 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json().catch(() => ({}));
-    const question = String(body?.question ?? "").trim();
-    if (!question || question.length > 300) {
+    const rawQuestion = String(body?.question ?? "").trim();
+    if (!rawQuestion || rawQuestion.length > 300) {
       return NextResponse.json(
         { error: "Please enter a question (max 300 characters)." },
         { status: 400 }
@@ -1788,6 +1851,14 @@ export async function POST(req: NextRequest) {
 
     const tour: Tour =
       body?.tour === "WTA" || body?.tour === "ATP" ? body.tour : await getTour();
+
+    const rawHistory = Array.isArray(body?.history) ? body.history : [];
+    const history: HistoryItem[] = rawHistory
+      .filter((h: any) => (h?.role === "user" || h?.role === "assistant") && typeof h?.text === "string" && h.text.trim().length > 0)
+      .slice(-6)
+      .map((h: any) => ({ role: h.role as "user" | "assistant", text: String(h.text).trim().slice(0, 300) }));
+
+    const question = await rewriteFollowUpWithGemini(rawQuestion, history, tour);
 
     const cacheKey = `${tour}:${question.toLowerCase()}`;
     const cached = cacheMap.get(cacheKey);
@@ -1818,7 +1889,7 @@ export async function POST(req: NextRequest) {
     }
 
     const hasComplexSqlCondition =
-      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat[ioae]?|higher[- ]ranked|futur[ioae]?|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat[ioae]?|never (?:entered|reached)|generazion[ei]?\w*|generations?|tie[- ]?break\w*|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont\w*|comeback\w*|medesimo torneo|stesso torneo|same tournament|et[àa] attuale|current age|left[- ]?hand\w*|mancin[io]|right[- ]?hand\w*|destrors[io]|before (?:turning|age)\s+\d+|after (?:turning|age)\s+\d+|prima dei\s+\d+|dopo i\s+\d+|top\s*\d+|ranking|classifica|world\s*no\.?\s*\d*|numero\s*\d+)\b/i.test(question);
+      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat[ioae]?|higher[- ]ranked|futur[ioae]?|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat[ioae]?|never (?:entered|reached)|generazion[ei]?\w*|generations?|tie[- ]?break\w*|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont\w*|comeback\w*|medesimo torneo|stesso torneo|same tournament|single tournament|singolo torneo|un solo torneo|first defeat|prima sconfitta|et[àa] attuale|current age|left[- ]?hand\w*|mancin[io]|right[- ]?hand\w*|destrors[io]|before (?:turning|age)\s+\d+|after (?:turning|age)\s+\d+|prima dei\s+\d+|dopo i\s+\d+|top\s*\d+|ranking|classifica|world\s*no\.?\s*\d*|numero\s*\d+|weeks?\s+at|settimane\s+al|no\.?\s*1|n[°º.]?\s*1|by\s+age\s+\d+|at\s+age\s+\d+|all['’]et[àa]\s+di\s+\d+|debut\w*|esordio|first appearance|prima apparizione)\b/i.test(question);
 
     const mentionsSpecificTourneyName =
       /\b(roland garros|french open|wimbledon|australian open|us open|indian wells|miami|rome|roma|madrid|monte[- ]?carlo|cincinnati|paris|parigi|shanghai|canada|toronto|montreal|stuttgart|halle|queen(?:'s)?|doha|dubai|beijing|pechino|wuhan|acapulco|barcelona|barcellona|hamburg|amburgo|basel|basilea|vienna|rotterdam|tokyo|sydney|melbourne|charleston|st\.?\s*petersburg)\b/i.test(question);

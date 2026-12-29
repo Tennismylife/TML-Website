@@ -160,5 +160,11 @@
     "tags": ["oldest", "vecchio", "vecchia", "anziano", "age", "eta", "top", "100", "50", "20", "10", "1", "ranking", "classifica", "rank"],
     "question": "Oldest player in the Top 100 rankings",
     "sql": "WITH latest AS (\n  SELECT r.\"playerId\" AS pid, MAX(rd.date) AS last_date\n  FROM \"{SCHEMA}\".\"Ranking\" r\n  JOIN \"{SCHEMA}\".\"RankingDate\" rd ON rd.id = r.\"rankingDateId\"\n  WHERE r.rank <= 100\n  GROUP BY r.\"playerId\"\n)\nSELECT pl.atpname AS label,\n       ((l.last_date::date - pl.birthdate::date) / 365)::text || 'y ' || ((l.last_date::date - pl.birthdate::date) % 365)::text || 'd' AS value,\n       l.last_date::date::text AS extra\nFROM latest l\nJOIN \"{SCHEMA}\".\"Player\" pl ON pl.id = l.pid\nWHERE pl.birthdate IS NOT NULL\nORDER BY (l.last_date::date - pl.birthdate::date) DESC LIMIT 10"
+  },
+  {
+    "id": "weeks_at_no1_by_age_decade",
+    "tags": ["weeks", "settimane", "no", "number", "1", "ranking", "classifica", "20s", "30s", "teens", "decade", "age", "eta", "anni"],
+    "question": "Most weeks at World No. 1 in his 30s (or 20s)",
+    "sql": "SELECT pl.atpname AS label, COUNT(*)::int AS value\nFROM \"{SCHEMA}\".\"Ranking\" r\nJOIN \"{SCHEMA}\".\"RankingDate\" rd ON rd.id = r.\"rankingDateId\"\nJOIN \"{SCHEMA}\".\"Player\" pl ON pl.id = r.\"playerId\"\nWHERE r.rank = 1\n  AND pl.birthdate IS NOT NULL\n  AND EXTRACT(EPOCH FROM (rd.date - pl.birthdate)) / (365.25 * 86400) >= 30\n  AND EXTRACT(EPOCH FROM (rd.date - pl.birthdate)) / (365.25 * 86400) < 40\nGROUP BY pl.id, pl.atpname\nORDER BY value DESC LIMIT 10"
   }
 ]
