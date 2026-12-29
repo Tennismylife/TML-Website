@@ -303,80 +303,6 @@ const filteredGroups: FilterGroup[] = [
   { title: 'Grass Court Records',   color: 'from-lime-700 to-green-600',     links: makeFilteredLinks('surface', 'Grass') },
 ];
 
-// ─── FAQ data ─────────────────────────────────────────────────────────────────
-
-// Plain-text version — used only for JSON-LD structured data
-const faqsForSchema: { q: string; a: string }[] = [
-  {
-    q: 'Who holds the all-time ATP wins record?',
-    a: "Jimmy Connors holds the record for most ATP match wins with 1,274 victories. You can explore the full ranking in the Wins Records section, filterable by surface, level and round.",
-  },
-  {
-    q: 'Who played the most ATP matches in career?',
-    a: "Jimmy Connors also leads the 'matches played' ranking with over 1,500 career matches. The Played Records section lists the complete ranking with filters for surface and tournament level.",
-  },
-  {
-    q: 'Who is the youngest ATP title winner ever?',
-    a: 'Our Youngest Title Winners section shows the complete all-time ranking of players who won a title at the youngest age, filterable by surface and tournament level.',
-  },
-  {
-    q: 'Who is the oldest player in an ATP main draw?',
-    a: 'The Ages Records section tracks both the oldest and youngest players to appear in ATP main draws, covering every level from Grand Slams to 250-level events.',
-  },
-  {
-    q: 'What is the longest winning streak in ATP history?',
-    a: "Guillermo Vilas holds one of the longest winning streaks in ATP history. The Streak Records section covers both overall win streaks and round-specific streaks.",
-  },
-  {
-    q: 'Can I filter records by surface or tournament level?',
-    a: 'Yes. Every record page includes filters for surface (Hard, Clay, Grass, Carpet), tournament level (Grand Slam, Masters 1000, ATP 500, ATP 250) and round. Filters can be combined freely.',
-  },
-  {
-    q: 'How are these tennis records calculated?',
-    a: "All records are computed in real-time from TennisMyLife's match database, which contains ATP match data from 1968 onwards. Records can be filtered by surface, tournament level and round.",
-  },
-  {
-    q: 'How far back does the data go?',
-    a: 'The TennisMyLife database covers the Open Era starting from 1968, including all ATP-sanctioned tournaments.',
-  },
-];
-
-// Rich version with internal links — used for page rendering
-const faqs: { q: string; a: React.ReactNode }[] = [
-  {
-    q: 'Who holds the all-time ATP wins record?',
-    a: <>Jimmy Connors holds the record for most ATP match wins with 1,274 victories. Explore the full ranking in the{' '}<Link href={recordHref(['wins'])} className="text-indigo-400 hover:text-indigo-200 underline">Wins Records</Link>{' '}section, filterable by surface, level and round.</>,
-  },
-  {
-    q: 'Who played the most ATP matches in career?',
-    a: <>Jimmy Connors also leads the &lsquo;matches played&rsquo; ranking with over 1,500 career matches. The{' '}<Link href={recordHref(['played'])} className="text-indigo-400 hover:text-indigo-200 underline">Played Records</Link>{' '}section lists the complete ranking with filters for surface and tournament level.</>,
-  },
-  {
-    q: 'Who is the youngest ATP title winner ever?',
-    a: <>The{' '}<Link href={recordHref(['ages', 'youngest-winners'])} className="text-indigo-400 hover:text-indigo-200 underline">Youngest Title Winners</Link>{' '}section shows the complete all-time ranking of players who won a title at the youngest age, filterable by surface and tournament level.</>,
-  },
-  {
-    q: 'Who is the oldest player in an ATP main draw?',
-    a: <>The{' '}<Link href={recordHref(['ages', 'oldest'])} className="text-indigo-400 hover:text-indigo-200 underline">Ages Records</Link>{' '}section tracks both the oldest and youngest players to appear in ATP main draws, covering every level from Grand Slams to 250-level events.</>,
-  },
-  {
-    q: 'What is the longest winning streak in ATP history?',
-    a: <>Guillermo Vilas holds one of the longest winning streaks in ATP history. The{' '}<Link href={recordHref(['streak', 'wins'])} className="text-indigo-400 hover:text-indigo-200 underline">Streak Records</Link>{' '}section covers both{' '}<Link href={recordHref(['streak', 'wins'])} className="text-indigo-400 hover:text-indigo-200 underline">win streaks</Link>{' '}and{' '}<Link href={recordHref(['streak', 'round'], { round: 'F' })} className="text-indigo-400 hover:text-indigo-200 underline">round-specific streaks</Link>.</>,
-  },
-  {
-    q: 'Can I filter records by surface or tournament level?',
-    a: <>Yes. Every record page includes filters for surface (Hard, Clay, Grass, Carpet), tournament level (Grand Slam, Masters 1000, ATP 500, ATP 250) and round &mdash; try them on the{' '}<Link href={recordHref(['wins'])} className="text-indigo-400 hover:text-indigo-200 underline">Wins</Link>{' '}or{' '}<Link href={recordHref(['titles'])} className="text-indigo-400 hover:text-indigo-200 underline">Titles</Link>{' '}page.</>,
-  },
-  {
-    q: 'How are these tennis records calculated?',
-    a: <>All records are computed in real-time from TennisMyLife&apos;s match database, which contains ATP match data from 1968 onwards. Start exploring from the{' '}<Link href={recordHref(['wins'])} className="text-indigo-400 hover:text-indigo-200 underline">Wins</Link>{' '}or{' '}<Link href={recordHref(['percentage'])} className="text-indigo-400 hover:text-indigo-200 underline">Win Percentage</Link>{' '}pages.</>,
-  },
-  {
-    q: 'How far back does the data go?',
-    a: 'The TennisMyLife database covers the Open Era starting from 1968, including all ATP-sanctioned tournaments.',
-  },
-];
-
 // ─── Schema.org JSON-LD ──────────────────────────────────────────────────────
 
 const breadcrumbSchema = {
@@ -445,20 +371,6 @@ export default async function RecordsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchemaWithDate) }}
       />
-      {!wta && <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: faqsForSchema.map(({ q, a }) => ({
-              '@type': 'Question',
-              name: q,
-              acceptedAnswer: { '@type': 'Answer', text: a },
-            })),
-          }),
-        }}
-      />}
       <RecordsItemListJsonLd
         name="Tennis Records navigation"
         description="A minimal overview of the main tennis record sections on TennisMyLife."
@@ -564,34 +476,6 @@ export default async function RecordsPage() {
             ))}
           </div>
         </section>
-
-        {/* ── FAQ ──────────────────────────────────────────────────────────── */}
-        {!wta && <section className="px-4 pb-16 max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-3">
-            Frequently Asked Questions
-          </h2>
-          <div className="flex flex-col gap-3">
-            {faqs.map(({ q, a }, i) => (
-              <details
-                key={i}
-                className="group rounded-xl border border-white/10 bg-gray-800/60 hover:bg-gray-800 transition-colors"
-              >
-                <summary className="cursor-pointer px-5 py-4 text-white font-semibold text-base list-none flex items-center justify-between gap-3 select-none">
-                  <span>{q}</span>
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 text-gray-400 group-open:rotate-180 transition-transform duration-200 text-xl leading-none"
-                  >
-                    ▾
-                  </span>
-                </summary>
-                <div className="px-5 pb-4 text-gray-300 text-sm leading-relaxed">
-                  {a}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>}
       </main>
     </>
   );

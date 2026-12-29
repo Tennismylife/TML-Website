@@ -1663,7 +1663,10 @@ Rules:
 - ALWAYS include explicit ORDER BY (e.g. DESC for most/tallest/highest, ASC for fewest/youngest/shortest) before LIMIT!
 - Age filtering: "prima dei 17 anni" / "before turning 17" => age < 17. "dopo i 17 anni" / "after age 17" => age >= 18 (or explain if age >= 17). "a 17 anni" => age >= 17 AND age < 18.
 - Prefer clean aliases: label, value, and optionally slug (from Player.slug) and extra.
-- Always include LIMIT <= 15.
+- CONSECUTIVE GAP ("longest gap/interval between two consecutive titles/finals/matches/wins"): NEVER use MAX(date) - MIN(date)! ALWAYS use LAG(tourney_date::date) OVER (PARTITION BY pid ORDER BY tourney_date) and order by (dt - prev_dt) DESC!
+- BREAK POINTS ("without being broken", "senza concedere break", "palle break salvate/concesse"): the columns on "Match" are camelCase and MUST be double-quoted: "w_bpFaced", "w_bpSaved", "l_bpFaced", "l_bpSaved"! A match winner held every service game (not broken) when "w_bpFaced" IS NOT NULL AND "w_bpSaved" IS NOT NULL AND "w_bpFaced" = "w_bpSaved".
+- Always include LIMIT 10 (between 5 and 15 — NEVER use LIMIT 1 for record/leaderboard questions so ties are never hidden!).
+- For career MATCH WINS vs No. 1 / Top X (NOT titles): do NOT exclude Davis Cup (tourney_level = 'D') unless the user explicitly asks to exclude Davis Cup / team events; filter only m.status = true AND m.score IS NOT NULL AND m.score NOT IN ('W/O', 'DEF') AND (m.score NOT LIKE '%WEA%').
 - Strictly read-only SELECT/WITH only.${retrieveGoldenExamples(question, schema, 3)}`;
 
   const userText = previousError
@@ -1706,7 +1709,7 @@ async function runTextToSqlFallback(question: string, tour: Tour): Promise<ChatR
     try {
       const rawRows: any[] = await db.$transaction(async (tx: any) => {
         await tx.$executeRawUnsafe(`SET TRANSACTION READ ONLY`);
-        await tx.$executeRawUnsafe(`SET LOCAL statement_timeout = '12000'`);
+        await tx.$executeRawUnsafe(`SET LOCAL statement_timeout = '25000'`);
         return tx.$queryRawUnsafe(sql);
       }, { timeout: 15000 });
 
@@ -1889,7 +1892,7 @@ export async function POST(req: NextRequest) {
     }
 
     const hasComplexSqlCondition =
-      /\b(tornei consecutivi|consecutive tournaments|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat[ioae]?|higher[- ]ranked|futur[ioae]?|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat[ioae]?|never (?:entered|reached)|generazion[ei]?\w*|generations?|tie[- ]?break\w*|set persi|sets lost|game persi|games lost|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont\w*|comeback\w*|medesimo torneo|stesso torneo|same tournament|single tournament|singolo torneo|un solo torneo|first defeat|prima sconfitta|et[àa] attuale|current age|left[- ]?hand\w*|mancin[io]|right[- ]?hand\w*|destrors[io]|before (?:turning|age)\s+\d+|after (?:turning|age)\s+\d+|prima dei\s+\d+|dopo i\s+\d+|top\s*\d+|ranking|classifica|world\s*no\.?\s*\d*|numero\s*\d+|weeks?\s+at|settimane\s+al|no\.?\s*1|n[°º.]?\s*1|by\s+age\s+\d+|at\s+age\s+\d+|all['’]et[àa]\s+di\s+\d+|debut\w*|esordio|first appearance|prima apparizione)\b/i.test(question);
+      /\b(tornei consecutivi|consecutive tournaments|titol[io] consecutiv\w*|consecutive titles?|intervallo\s+temporale|longest\s+(?:gap|interval)|gap\s+between|tra\s+due\s+\w+|between\s+two\s+\w+|semifinal[ei]?|semi-final|pi[ùu] giovani di|younger than|pi[ùu] vecchi di|older than|meglio classificat[ioae]?|higher[- ]ranked|futur[ioae]?|future|senza\b|without\b|sotto di due set|down (?:two|2) sets|0[-–]2|mai entrat[ioae]?|never (?:entered|reached)|generazion[ei]?\w*|generations?|tie[- ]?break\w*|break\s*point\w*|pall[ea]\s+break|concedere.{0,15}break|subir[e]?.*break|being\s+broken|dropped\s+serve|hold(?:ing)?\s+serve|set persi|sets lost|game persi|games lost|set consecutiv\w*|consecutive sets?|stessa superficie|same surface|perdendo\b.{0,20}\b(?:set|game)|losing\b.{0,20}\b(?:sets?|games?)|lungo il cammino|rimont\w*|comeback\w*|medesimo torneo|stesso torneo|same tournament|single tournament|singolo torneo|un solo torneo|first defeat|prima sconfitta|et[àa] attuale|current age|left[- ]?hand\w*|mancin[io]|right[- ]?hand\w*|destrors[io]|before (?:turning|age)\s+\d+|after (?:turning|age)\s+\d+|prima dei\s+\d+|dopo i\s+\d+|top\s*\d+|ranking|classifica|world\s*no\.?\s*\d*|numero\s*\d+|weeks?\s+at|settimane\s+al|no\.?\s*1|n[°º.]?\s*1|by\s+age\s+\d+|at\s+age\s+\d+|all['’]et[àa]\s+di\s+\d+|debut\w*|esordio|first appearance|prima apparizione)\b/i.test(question);
 
     const mentionsSpecificTourneyName =
       /\b(roland garros|french open|wimbledon|australian open|us open|indian wells|miami|rome|roma|madrid|monte[- ]?carlo|cincinnati|paris|parigi|shanghai|canada|toronto|montreal|stuttgart|halle|queen(?:'s)?|doha|dubai|beijing|pechino|wuhan|acapulco|barcelona|barcellona|hamburg|amburgo|basel|basilea|vienna|rotterdam|tokyo|sydney|melbourne|charleston|st\.?\s*petersburg)\b/i.test(question);
