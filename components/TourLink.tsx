@@ -15,12 +15,12 @@ export function useLinkTour() {
 }
 
 const TourLink = forwardRef<HTMLAnchorElement, ComponentProps<typeof Link>>(
-  function TourLink({ href, ...props }, ref) {
+  function TourLink({ href, prefetch = false, ...props }, ref) {
     const tour = useLinkTour();
     const destination = tour !== "WTA" ? href : typeof href === "string"
       ? tourPath(href, tour)
       : { ...href, pathname: href.pathname && !href.host && !href.protocol ? tourPath(href.pathname, tour) : href.pathname };
-    return <Link {...props} href={destination} ref={ref} />;
+    return <Link {...props} prefetch={prefetch} href={destination} ref={ref} />;
   },
 );
 

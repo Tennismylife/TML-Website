@@ -154,7 +154,6 @@ function shouldBypassCache(req) {
 
   return (
     req.method !== 'GET' ||
-    isWtaRequest(req) ||
     req.query?.nocache ||
     req.headers['x-refresh'] === '1' ||
     isRsc
@@ -180,7 +179,8 @@ function buildCacheKey(req, type) {
   }
 
   const qs = normalized.toString();
-  return `tennismylife:${type}:${req.path}${qs ? `?${qs}` : ''}`;
+  const tour = isWtaRequest(req) ? 'wta' : 'atp';
+  return `tennismylife:${type}:${tour}:${req.path}${qs ? `?${qs}` : ''}`;
 }
 
 function decompressIfGzip(buffer, headers) {
