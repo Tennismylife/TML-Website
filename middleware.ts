@@ -341,6 +341,11 @@ export async function middleware(req: NextRequest) {
     const wtaPage = isWtaPath(requestPath);
     const pageRequest = (req.method === 'GET' || req.method === 'HEAD') && isTourPage(requestPath);
     const basePath = pageRequest ? tourPath(requestPath, 'ATP') : requestPath;
+    const explicitAtpTour =
+      pageRequest &&
+      !wtaPage &&
+      query.get('tour')?.toUpperCase() === 'ATP' &&
+      /^\/(?:tournaments|h2h)(?:\/|$)/.test(basePath);
     const profileId = pageRequest && isPlayerProfilePath(basePath) ? basePath.split('/')[2] : undefined;
     const tourCookieOptions = { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 31536000 } as const;
     const serveWtaPage = () => {
@@ -369,7 +374,7 @@ export async function middleware(req: NextRequest) {
       }
       if (/^\/records(?:\/|$)/.test(basePath)) return serveWtaPage();
     }
-    if (pageRequest && wta && !wtaPage && !profileId && !isSharedPath(basePath)) {
+    if (pageRequest && wta && !wtaPage && !profileId && !explicitAtpTour && !isSharedPath(basePath)) {
       const targetPath = tourPath(requestPath, 'WTA');
       if (targetPath !== requestPath) {
         const destination = req.nextUrl.clone();
@@ -381,7 +386,11 @@ export async function middleware(req: NextRequest) {
     }
     const nextResponse = async () => {
       const currentTour = wta ? 'WTA' : 'ATP';
-      const profileTour = profileId ? await resolvePlayerProfileTour(req, profileId, currentTour) : currentTour;
+      const profileTour = explicitAtpTour
+        ? 'ATP'
+        : profileId
+          ? await resolvePlayerProfileTour(req, profileId, currentTour)
+          : currentTour;
       let res: NextResponse;
       if (profileTour !== currentTour) {
         req.cookies.set('tml-tour', profileTour);

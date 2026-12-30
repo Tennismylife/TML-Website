@@ -105,7 +105,7 @@ export default function ATPRanking1973() {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
       <div className="max-w-5xl mx-auto space-y-6">
-        <h1 className="text-3xl font-bold text-yellow-400 text-center">ATP Ranking 1973 Overview</h1>
+        <h2 className="text-3xl font-bold text-yellow-400 text-center">ATP Ranking 1973 Overview</h2>
 
         <p>
           The basic rule for a tournament to be eligible for the ATP ranking in 1973 was simple: <strong>a draw of at least 16 players</strong> and a <strong>minimum prize money of $20,000</strong>. This discovery opens new perspectives on evaluating tournaments from that era: the events awarding points were highly heterogeneous, including the Grand Prix, the WCT, the Riordan circuit (the “fake” one created by Connors), and the little-known European Spring Circuit on European clay.

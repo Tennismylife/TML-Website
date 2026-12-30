@@ -179,12 +179,19 @@ export default async function LatestMatchesServer({
                       {m.tourney_name ? (
                         tourneyId ? (
                           <Link
-                            href={tourPath(
-                              m.tourney_slug
-                                ? getTourneyHref({ slug: m.tourney_slug, year: m.year })
-                                : getTourneyHref({ id: tourneyId, year: m.year }),
-                              effectiveTour
-                            )}
+                            prefetch={false}
+                            href={(() => {
+                              const base = tourPath(
+                                m.tourney_slug
+                                  ? getTourneyHref({ slug: m.tourney_slug, year: m.year })
+                                  : getTourneyHref({ id: tourneyId, year: m.year }),
+                                effectiveTour
+                              );
+                              if (effectiveTour === 'ATP') {
+                                return `${base}${base.includes('?') ? '&' : '?'}tour=ATP`;
+                              }
+                              return base;
+                            })()}
                             className="text-indigo-300 hover:underline"
                           >
                             {m.tourney_name}
@@ -202,7 +209,14 @@ export default async function LatestMatchesServer({
                     <td className="border border-white/10 px-3 py-1.5 text-center">
                       {h2hHref ? (
                         <Link
-                          href={tourPath(h2hHref, effectiveTour)}
+                          prefetch={false}
+                          href={(() => {
+                            const base = tourPath(h2hHref, effectiveTour);
+                            if (effectiveTour === 'ATP') {
+                              return `${base}${base.includes('?') ? '&' : '?'}tour=ATP`;
+                            }
+                            return base;
+                          })()}
                           style={
                             effectiveTour === 'WTA'
                               ? {
@@ -231,6 +245,7 @@ export default async function LatestMatchesServer({
                         {m.winner_ioc && <Flag ioc={m.winner_ioc} className="w-4 h-3" />}
                         {m.winner_name ? (
                           <Link
+                            prefetch={false}
                             href={getPlayerHref(wSlug ?? String(m.winner_id || m.winner_name))}
                             className="text-indigo-300 hover:underline"
                           >
@@ -246,6 +261,7 @@ export default async function LatestMatchesServer({
                         {m.loser_ioc && <Flag ioc={m.loser_ioc} className="w-4 h-3" />}
                         {m.loser_name ? (
                           <Link
+                            prefetch={false}
                             href={getPlayerHref(lSlug ?? String(m.loser_id || m.loser_name))}
                             className="text-indigo-300 hover:underline"
                           >

@@ -618,7 +618,7 @@ export default async function SlugPage({ params, searchParams }: Props) {
       // Additional safeguard: don't redirect if the resolved URL is the same as current
       const currentFullUrl = `${currentPath}${currentQuery ? `?${currentQuery}` : ''}`;
       if (resolvedUrl !== currentFullUrl) {
-        if (tour === 'WTA' && !resolvedUrl.includes('?')) {
+        if (!resolvedUrl.includes('?')) {
           permanentRedirect(recordTourPath(resolvedUrl, tour));
         }
         redirect(recordTourPath(resolvedUrl, tour));

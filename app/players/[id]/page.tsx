@@ -154,7 +154,7 @@ export async function generateMetadata({ params, searchParams }: any) {
     `${name} win loss record`,
     'tennis player statistics',
   ];
-  const pageTitle = `${name} – Stats, Matches, Results, Records & Rankings | TennisMyLife`;
+  const pageTitle = `${name} – Stats, Results & Rankings | TennisMyLife`;
   const robots = hasTabQueryParam
     ? { index: false, follow: true }
     : await getPlayerLandingRobots(String(slugParam));

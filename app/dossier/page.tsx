@@ -4,7 +4,7 @@ import { tourMetadata } from "@/lib/tour-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   return tourMetadata({
-    title: "WTA Historical Research Dossier (1968–1989) | TennisMyLife",
+    title: "WTA History Dossier (1968–1989) | TennisMyLife",
     description:
       "Read the abstract and download the full 334-page English dossier: The History of Women's Tennis in the Open Era (1968–1989) — tournaments, inclusion criteria, career titles and official source reconciliations.",
     alternates: { canonical: "https://stats.tennismylife.org/wta/dossier" },
