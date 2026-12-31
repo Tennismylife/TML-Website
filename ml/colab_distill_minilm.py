@@ -116,20 +116,24 @@ def main():
     tokenizer.save_pretrained(out_dir)
     (out_dir / "heads_meta.json").write_text(json.dumps({"heads": HEAD_NAMES, "classes": classes, "base_model": args.base_model}, indent=2), encoding="utf-8")
 
-    # Export FP32 ONNX -> INT8 dynamic quantized ONNX
+    # Save PyTorch checkpoint first so training is never lost if export fails.
+    torch.save(model.state_dict(), out_dir / "model_state.pt")
+
+    # Export FP32 ONNX -> INT8 dynamic quantized ONNX (legacy exporter for broad compatibility)
     model.cpu().eval()
     dummy = tokenizer("most semifinals in Slams", return_tensors="pt", padding="max_length", max_length=48, truncation=True)
     fp32_path = out_dir / "model_fp32.onnx"
     int8_path = out_dir / "int8.onnx"
-    torch.onnx.export(
-        model,
-        (dummy["input_ids"], dummy["attention_mask"]),
-        str(fp32_path),
+    export_kwargs = dict(
         input_names=["input_ids", "attention_mask"],
         output_names=[f"logits_{h}" for h in HEAD_NAMES],
         dynamic_axes={"input_ids": {0: "batch"}, "attention_mask": {0: "batch"}},
         opset_version=17,
     )
+    try:
+        torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"]), str(fp32_path), dynamo=False, **export_kwargs)
+    except TypeError:
+        torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"]), str(fp32_path), **export_kwargs)
     from onnxruntime.quantization import quantize_dynamic, QuantType
     quantize_dynamic(str(fp32_path), str(int8_path), weight_type=QuantType.QInt8)
     fp32_path.unlink(missing_ok=True)
