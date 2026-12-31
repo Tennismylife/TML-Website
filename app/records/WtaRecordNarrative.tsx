@@ -189,8 +189,9 @@ function Edition({ event, format }: { event: NarrativeEdition; format?: Mark }) 
   const isWightmanCup =
     String(event.tournamentId ?? "") === "-1648918094" ||
     /wightman/i.test(event.tournament ?? "");
-  if (format?.tag === "Link" && !isWightmanCup && (event.slug || event.tournamentId)) {
-    return <Link href={getTourneyHref({ id: event.tournamentId, slug: event.slug, name: event.tournament, year: event.year })} className={format.className}>{label}</Link>;
+  const hasCanonicalSlug = Boolean(event.slug && !/^\d+$/.test(event.slug));
+  if (format?.tag === "Link" && !isWightmanCup && hasCanonicalSlug) {
+    return <Link href={getTourneyHref({ slug: event.slug, name: event.tournament, year: event.year })} className={format.className}>{label}</Link>;
   }
   return <InlineMark format={format}>{label}</InlineMark>;
 }
@@ -220,7 +221,12 @@ function rowEdition(row: Row, side?: "first" | "last"): NarrativeEdition | undef
   const tournamentId = side
     ? text(row, `${side}_tourney_id`, `${side}TourneyId`)
     : text(row, "tourney_id", "tourneyId");
-  return { tournament, tournamentId, slug: side ? undefined : text(row, "tourney_slug"), year: year || undefined };
+  return {
+    tournament,
+    tournamentId,
+    slug: side ? text(row, `${side}_tourney_slug`) : text(row, "tourney_slug"),
+    year: year || undefined,
+  };
 }
 
 
