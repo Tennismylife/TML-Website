@@ -1,0 +1,50 @@
+{"text":"most finals won","metric":"rounds_reached","round":"F","outcome":"won","level":"all","surface":"all","modifier":"none"}
+{"text":"most finals","metric":"rounds_reached","round":"F","outcome":"reached","level":"all","surface":"all","modifier":"none"}
+{"text":"most finals lost","metric":"rounds_reached","round":"F","outcome":"lost","level":"all","surface":"all","modifier":"none"}
+{"text":"who lost the most grand slam finals","metric":"rounds_reached","round":"F","outcome":"lost","level":"G","surface":"all","modifier":"none"}
+{"text":"most semifinals won","metric":"rounds_reached","round":"SF","outcome":"won","level":"all","surface":"all","modifier":"none"}
+{"text":"most semifinals lost","metric":"rounds_reached","round":"SF","outcome":"lost","level":"all","surface":"all","modifier":"none"}
+{"text":"most quarterfinals won","metric":"rounds_reached","round":"QF","outcome":"won","level":"all","surface":"all","modifier":"none"}
+{"text":"most semifinals in Slams","metric":"rounds_reached","round":"SF","outcome":"reached","level":"G","surface":"all","modifier":"none"}
+{"text":"most quartefinals in Slams","metric":"rounds_reached","round":"QF","outcome":"reached","level":"G","surface":"all","modifier":"none"}
+{"text":"most R16 at majors","metric":"rounds_reached","round":"R16","outcome":"reached","level":"G","surface":"all","modifier":"none"}
+{"text":"più semifianli negli slam","metric":"rounds_reached","round":"SF","outcome":"reached","level":"G","surface":"all","modifier":"none"}
+{"text":"chi ha perso più finali negli slam","metric":"rounds_reached","round":"F","outcome":"lost","level":"G","surface":"all","modifier":"none"}
+{"text":"finali vinte in carriera","metric":"rounds_reached","round":"F","outcome":"won","level":"all","surface":"all","modifier":"none"}
+{"text":"most masters 1000 SF","metric":"rounds_reached","round":"SF","outcome":"reached","level":"M","surface":"all","modifier":"none"}
+{"text":"most slam finals won","metric":"rounds_reached","round":"F","outcome":"won","level":"G","surface":"all","modifier":"none"}
+{"text":"most weeks at number 1","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"most weeks at #1","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"most weeks at world no 1","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"settimane al numero 1","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"chi e stato piu settimane numero uno","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"most weeks in top 10","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"ranking_top_n"}
+{"text":"settimane in top 10","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"ranking_top_n"}
+{"text":"settimane al n 1 nei 30 anni","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"age_decade"}
+{"text":"most weeks at #1 in his 30s","metric":"weeks_at_rank","round":"none","outcome":"none","level":"all","surface":"all","modifier":"age_decade"}
+{"text":"most grand slam titles","metric":"titles","round":"none","outcome":"won","level":"G","surface":"all","modifier":"none"}
+{"text":"most masters 1000 titles","metric":"titles","round":"none","outcome":"won","level":"M","surface":"all","modifier":"none"}
+{"text":"titoli vinti senza subire brek","metric":"titles","round":"none","outcome":"won","level":"all","surface":"all","modifier":"without_being_broken"}
+{"text":"titles won without dropping serve","metric":"titles","round":"none","outcome":"won","level":"all","surface":"all","modifier":"without_being_broken"}
+{"text":"piu titoli in una stagione","metric":"titles","round":"none","outcome":"won","level":"all","surface":"all","modifier":"single_season"}
+{"text":"most wins on clay","metric":"wins","round":"none","outcome":"won","level":"all","surface":"Clay","modifier":"none"}
+{"text":"most matches won on hard","metric":"wins","round":"none","outcome":"won","level":"all","surface":"Hard","modifier":"none"}
+{"text":"longest winning streak on clay","metric":"wins","round":"none","outcome":"won","level":"all","surface":"Clay","modifier":"consecutive"}
+{"text":"best win pct on grass","metric":"win_pct","round":"none","outcome":"none","level":"all","surface":"Grass","modifier":"none"}
+{"text":"migliore percentuale su erba","metric":"win_pct","round":"none","outcome":"none","level":"all","surface":"Grass","modifier":"none"}
+{"text":"highest win rate at slams","metric":"win_pct","round":"none","outcome":"none","level":"G","surface":"all","modifier":"none"}
+{"text":"vittorie consecutive nei tiebrak decisivi","metric":"tiebreaks","round":"none","outcome":"won","level":"all","surface":"all","modifier":"consecutive"}
+{"text":"most tiebreaks won career","metric":"tiebreaks","round":"none","outcome":"won","level":"all","surface":"all","modifier":"none"}
+{"text":"intervallo tra 2 titoli consecutivi","metric":"gap","round":"none","outcome":"none","level":"all","surface":"all","modifier":"consecutive"}
+{"text":"longest gap between consecutive titles","metric":"gap","round":"none","outcome":"none","level":"all","surface":"all","modifier":"consecutive"}
+{"text":"piu vecchio top 100 ranking","metric":"oldest","round":"none","outcome":"none","level":"all","surface":"all","modifier":"ranking_top_n"}
+{"text":"oldest world number 1","metric":"oldest","round":"none","outcome":"none","level":"all","surface":"all","modifier":"ranking_top_n"}
+{"text":"youngest slam winner","metric":"youngest","round":"none","outcome":"won","level":"G","surface":"all","modifier":"none"}
+{"text":"most aces career","metric":"aces","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"piu ace sull erba","metric":"aces","round":"none","outcome":"none","level":"all","surface":"Grass","modifier":"none"}
+{"text":"most double faults","metric":"df","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"most bagels won","metric":"bagels","round":"none","outcome":"won","level":"all","surface":"all","modifier":"none"}
+{"text":"Sinner vs Alcaraz h2h","metric":"h2h","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"weather in Paris today","metric":"unknown","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"how do I cook pasta","metric":"unknown","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
+{"text":"who coaches Sinner","metric":"unknown","round":"none","outcome":"none","level":"all","surface":"all","modifier":"none"}
