@@ -344,8 +344,7 @@ export async function middleware(req: NextRequest) {
     const explicitAtpTour =
       pageRequest &&
       !wtaPage &&
-      query.get('tour')?.toUpperCase() === 'ATP' &&
-      /^\/(?:tournaments|h2h)(?:\/|$)/.test(basePath);
+      (basePath === '/' || (query.get('tour')?.toUpperCase() === 'ATP' && /^\/(?:tournaments|h2h)(?:\/|$)/.test(basePath)));
     const profileId = pageRequest && isPlayerProfilePath(basePath) ? basePath.split('/')[2] : undefined;
     const tourCookieOptions = { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 31536000 } as const;
     const serveWtaPage = () => {
