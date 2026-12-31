@@ -3,6 +3,8 @@ import TournamentEditionClient from './EditionClient';
 import { buildTournamentJsonLdFromDb, fetchEditionInfo, getEditionValue } from './edition-helpers';
 import Breadcrumbs from './Breadcrumbs';
 import { prisma } from '@/lib/prisma';
+import { getTour } from '@/lib/tour';
+import { tourPath } from '@/lib/tour-path';
 import { redirect, permanentRedirect } from 'next/navigation';
 
 // Local helpers
@@ -40,13 +42,16 @@ export default async function Page(props: any) {
   // when using a numeric id, look up the canonical slug via Prisma and
   // permanently redirect to it before doing any other work.
   if (/^\d+$/.test(id)) {
+    let targetSlug: string | null = null;
     try {
       const t = await prisma.tournament.findUnique({ where: { id: parseInt(id, 10) }, select: { slug: true } });
-      if (t?.slug && t.slug !== id) {
-        permanentRedirect(`/tournaments/${t.slug}/${year}`);
-      }
+      if (t?.slug && t.slug !== id) targetSlug = t.slug;
     } catch {
-      // ignore failures; we'll continue with whatever id we have
+      // ignore lookup failures; we'll continue with whatever id we have
+    }
+    if (targetSlug) {
+      const tour = await getTour();
+      permanentRedirect(tourPath(`/tournaments/${targetSlug}/${year}`, tour));
     }
   }
 
