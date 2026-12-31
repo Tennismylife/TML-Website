@@ -280,9 +280,15 @@ export default function MatchTable({
                     ) : formatDateISO(m.tourney_date)}
                   </td>
                   <td className={tdBase}>
-                    <Link href={getTourneyHref({ slug: (m as any).tourney_slug ?? undefined, id: m.tourney_id, name: m.tourney_name, year: m.year })} className="text-white hover:underline">
-                      {m.tourney_name}
-                    </Link>
+                    {!m.team_event &&
+                    m.tourney_level !== 'D' &&
+                    !/\b(wightman|fed\s+cup|bjk|billie\s+jean\s+king|davis\s+cup)\b/i.test(String(m.tourney_name ?? '')) ? (
+                      <Link href={getTourneyHref({ slug: (m as any).tourney_slug ?? undefined, id: m.tourney_id, name: m.tourney_name, year: m.year })} className="text-white hover:underline">
+                        {m.tourney_name}
+                      </Link>
+                    ) : (
+                      <span className="text-white">{m.tourney_name}</span>
+                    )}
                   </td>
                   <td className={tdBase}>
                     {(() => {

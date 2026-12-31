@@ -186,11 +186,12 @@ function FormattedPlayer({ player, format }: { player: Player; format?: PlayerFo
 
 function Edition({ event, format }: { event: NarrativeEdition; format?: Mark }) {
   const label = [event.tournament, event.year].filter(Boolean).join(" ");
-  const isWightmanCup =
+  const isTeamCup =
     String(event.tournamentId ?? "") === "-1648918094" ||
-    /wightman/i.test(event.tournament ?? "");
+    /^-\d+$/.test(String(event.tournamentId ?? "")) ||
+    /\b(wightman|fed\s+cup|bjk|billie\s+jean\s+king|davis\s+cup)\b/i.test(event.tournament ?? "");
   const hasCanonicalSlug = Boolean(event.slug && !/^\d+$/.test(event.slug));
-  if (format?.tag === "Link" && !isWightmanCup && hasCanonicalSlug) {
+  if (format?.tag === "Link" && !isTeamCup && hasCanonicalSlug) {
     return <Link href={getTourneyHref({ slug: event.slug, name: event.tournament, year: event.year })} className={format.className}>{label}</Link>;
   }
   return <InlineMark format={format}>{label}</InlineMark>;
