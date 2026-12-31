@@ -34,6 +34,8 @@ export default async function LatestMatchesServer({
         winner_id: true,
         loser_id: true,
         tourney_id: true,
+        tourney_level: true,
+        team_event: true,
         year: true,
         score: true,
       },
@@ -177,7 +179,10 @@ export default async function LatestMatchesServer({
                     {/* Tournament */}
                     <td className="border border-white/10 px-3 py-1.5 text-center text-gray-200">
                       {m.tourney_name ? (
-                        tourneyId ? (
+                        tourneyId &&
+                        !m.team_event &&
+                        m.tourney_level !== 'D' &&
+                        !/\b(fed\s+cup|bjk|billie\s+jean\s+king|davis\s+cup)\b/i.test(String(m.tourney_name)) ? (
                           <Link
                             prefetch={false}
                             href={(() => {
