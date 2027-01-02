@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import type { Metadata } from 'next';
 import Flag from '@/components/Flag';
@@ -16,7 +17,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Most Weeks in ATP Top ${top} – All-Time Records`;
   const description = `Which players spent the most weeks ranked inside the ATP Top ${top}? Complete all-time historical list.`;
   const canonical = `${SITE}/recordsranking/weeksattop/${top}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`most weeks ATP Top ${top}`, `weeks in Top ${top}`, 'ATP ranking records', 'most weeks Top 10', 'ATP history', 'tennis records'],
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 interface TopXPlayer {
@@ -139,7 +140,7 @@ export default async function RecordsTopX({ searchParams }: { searchParams?: Pro
         'numberOfItems': Math.min(cappedResult.length, 10),
         'itemListElement': cappedResult.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Weeks', 'value': r.weeks },
           ]},
         })),

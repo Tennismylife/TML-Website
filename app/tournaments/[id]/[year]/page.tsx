@@ -5,7 +5,7 @@ import Breadcrumbs from './Breadcrumbs';
 import { prisma } from '@/lib/prisma';
 import { getTour } from '@/lib/tour';
 import { tourPath } from '@/lib/tour-path';
-import { redirect, permanentRedirect } from 'next/navigation';
+import { redirect, permanentRedirect, notFound } from 'next/navigation';
 
 // Local helpers
 function humanizeName(name: string) {
@@ -72,17 +72,7 @@ export default async function Page(props: any) {
   }
 
   if (editionMissing) {
-    // eslint-disable-next-line no-console
-    console.warn('Rendering tournament fallback (editionMissing)', { id, year });
-    return (
-      <main className="w-full px-6 py-8 text-center">
-        <h1 className="text-3xl font-extrabold mb-4">Tournament edition unavailable</h1>
-        <p className="mb-4">We couldn't find that tournament edition or the data is temporarily unavailable.</p>
-        <p className="mb-6">You can <TourAnchor href="/tournaments" className="text-blue-400 hover:underline">browse all tournaments</TourAnchor>.</p>
-        {/* SEO-only link: visually hidden for users, present in the DOM for crawlers */}
-        <TourAnchor href={`/tournaments/${id}/${year}/records`} className="sr-only">View Records of the Tournament</TourAnchor>
-      </main>
-    );
+    notFound();
   }
 
   let jsonLd = '';
@@ -254,16 +244,21 @@ export default async function Page(props: any) {
     { name: String(year), current: true },
   ];
 
-  // JSON-LD BreadcrumbList (SSR) — single script in the page
+  // JSON-LD BreadcrumbList (SSR) — single script in the page, tour-aware
+  const tour = await getTour();
   const SITE = 'https://stats.tennismylife.org';
+  const homeItem = tour === 'WTA' ? `${SITE}/wta` : `${SITE}/`;
+  const tourneysItem = `${SITE}${tourPath('/tournaments', tour)}`;
+  const tourneyItem = `${SITE}${tourPath(`/tournaments/${slug}`, tour)}`;
+  const editionItem = `${SITE}${tourPath(`/tournaments/${slug}/${year}`, tour)}`;
   const breadcrumbListJson = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Tournaments', item: `${SITE}/tournaments` },
-      { '@type': 'ListItem', position: 3, name: tournamentName, item: `${SITE}/tournaments/${slug}` },
-      { '@type': 'ListItem', position: 4, name: String(year), item: `${SITE}/tournaments/${slug}/${year}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeItem },
+      { '@type': 'ListItem', position: 2, name: 'Tournaments', item: tourneysItem },
+      { '@type': 'ListItem', position: 3, name: tournamentName, item: tourneyItem },
+      { '@type': 'ListItem', position: 4, name: String(year), item: editionItem },
     ],
   };
 
@@ -279,9 +274,6 @@ export default async function Page(props: any) {
       <Breadcrumbs items={items} />
       {/* JSON-LD BreadcrumbList (SSR) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbListJson) }} />
-
-      {/* SEO-only link: visually hidden for users, present in the DOM for crawlers */}
-      <TourAnchor href={`/tournaments/${slug}/${year}/records`} className="sr-only">View Records of the Tournament</TourAnchor>
 
       {/* Client interactive edition (receives initialMatches so it can skip fetching) */}
       <TournamentEditionClient params={resolvedParams} initialMatches={initialMatches ?? undefined} />

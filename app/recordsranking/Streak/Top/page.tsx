@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
@@ -16,7 +17,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Longest Consecutive Weeks in ATP Top ${top} – All-Time`;
   const description = `Which players stayed inside the ATP Top ${top} for the most consecutive weeks? Complete all-time streak records.`;
   const canonical = `${SITE}/recordsranking/streak/consecutiveweeksattop/${top}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`consecutive weeks ATP Top ${top}`, 'ATP streak Top 10', 'longest streak Top 10', 'consecutive weeks Top 10', 'ATP history', 'tennis records'],
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 function formatDate(d: Date) { return d.toISOString().slice(0,10); }
@@ -110,7 +111,7 @@ export default async function StreakTop({ searchParams }: { searchParams?: Promi
         'numberOfItems': Math.min(cappedResult.length, 10),
         'itemListElement': cappedResult.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.id && slugMap.get(String(r.id)) ? { 'url': `https://stats.tennismylife.org/players/${slugMap.get(String(r.id))}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.id && slugMap.get(String(r.id)) ? { 'url': `https://stats.tennismylife.org/players/${slugMap.get(String(r.id))}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Consecutive Weeks', 'value': r.weeks },
             ...(r.startDate ? [{ '@type': 'PropertyValue', 'name': 'Start', 'value': r.startDate }] : []),
             ...(r.endDate ? [{ '@type': 'PropertyValue', 'name': 'End', 'value': r.endDate }] : []),

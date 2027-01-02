@@ -38,10 +38,16 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next_build/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next_build/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "tests",
+    "test",
+    "tmp",
+    ".next/dev",
+    "_backup_theme_wta_20261227",
+    "backup_matthew_20261230_apply",
+    "backup_matthew_20261230_coerenza"
   ]
 }

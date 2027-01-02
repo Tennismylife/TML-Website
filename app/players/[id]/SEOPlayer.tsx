@@ -104,7 +104,6 @@ export default async function SEOPlayer({ playerId, slug, name, atpname, tab = '
   const personId = `${base}${tourPath(`/players/${encodeURIComponent(slug)}`, tour)}#person`;
 
   // build JSON-LD as requested
-  const nameForWiki = (atpname || name || '').replace(/\s+/g, '_');
   const ld: any = {
     '@context': 'https://schema.org',
     '@type': 'Athlete',
@@ -115,8 +114,9 @@ export default async function SEOPlayer({ playerId, slug, name, atpname, tab = '
     description: `Complete statistics for ${name}: ${tour} results, matches in ${new Date().getFullYear()}, career records, ranking, titles, head-to-head records and surface performance. Updated to ${new Date().getFullYear()}.`,
     additionalProperty: [],
     sameAs: [
-      `https://en.wikipedia.org/wiki/${encodeURIComponent(nameForWiki)}`,
-      ...(tour === "ATP" ? [`https://www.atptour.com/en/players/${encodeURIComponent(slug)}/${String(playerId).toLowerCase()}/overview`] : []),
+      ...(tour === "ATP" && /^[A-Za-z0-9]{4}$/.test(String(playerId))
+        ? [`https://www.atptour.com/en/players/${encodeURIComponent(slug)}/${String(playerId).toLowerCase()}/overview`]
+        : []),
     ],
     memberOf: { '@type': 'Organization', name: `${tour} Tour`, url: tour === "WTA" ? "https://www.wtatennis.com" : "https://www.atptour.com" },
   };
@@ -225,18 +225,11 @@ function buildDatasetLd({
       {
         '@type': 'DataDownload',
         encodingFormat: 'text/html',
-        contentUrl: `${base}/players/${encodeURIComponent(slug)}/matches`,
-        name: 'Match Results',
-      },
-      {
-        '@type': 'DataDownload',
-        encodingFormat: 'text/html',
-        contentUrl: `${base}/players/${encodeURIComponent(slug)}/ranking`,
-        name: 'Ranking History',
+        contentUrl: url,
+        name: `${name} ${tour} Career Statistics`,
       },
     ],
     isAccessibleForFree: true,
     isPartOf: { '@type': 'WebSite', name: 'TennisMyLife', url: base },
-    dateModified: new Date().toISOString(),
   };
 }

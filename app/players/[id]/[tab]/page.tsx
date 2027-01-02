@@ -11,7 +11,7 @@ import CurrentRankingBanner from '../Ranking/CurrentRankingBanner';
 import RankingNarrativeServer from '../Ranking/RankingNarrativeServer';
 import AllMatchesServer from '../Matches/AllMatchesServer';
 import { prisma } from '../../../../lib/prisma';
-import { redirect, permanentRedirect } from 'next/navigation';
+import { redirect, permanentRedirect, notFound } from 'next/navigation';
 import { getPlayerHref, createSlug } from '@/lib/utils';
 import type { Metadata } from 'next';
 import { isPlayerInTop100IndexAllowlist } from '../playerIndexing';
@@ -355,7 +355,7 @@ export default async function PlayerTabPage({ params, searchParams, _surfacePrev
     }
   }
 
-  if (!player) return <div>Player not found: {slugParam}</div>;
+  if (!player) notFound();
 
   // Redirect to canonical slug URL: handles numeric IDs, legacy codes (e.g. P0FU) and case mismatches.
   if (player.slug && String(slugParam) !== player.slug) {

@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
@@ -14,7 +15,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Longest Year-End Career Span in ATP Top ${top} – Records`;
   const description = `Which players appeared in the ATP Top ${top} at year-end over the longest period? All-time historical list with first and last year.`;
   const canonical = `${SITE}/recordsranking/timespanendoftheseason/attop/${top}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`year-end span ATP Top ${top}`, 'ATP year-end timespan', 'longest career year-end Top 10', 'tennis records', 'ATP history'],
@@ -23,7 +24,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 function diffYMD(a: Date, b: Date) { let y=b.getUTCFullYear()-a.getUTCFullYear(); let m=b.getUTCMonth()-a.getUTCMonth(); let d=b.getUTCDate()-a.getUTCDate(); if (d<0){const prev=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),0)); d+=prev.getUTCDate(); m-=1;} if(m<0){m+=12;y-=1;} return {y,m,d}; }
@@ -109,7 +110,7 @@ export default async function EoyTopTimespan(props: Props) {
         'numberOfItems': Math.min(rowsToShow.length, 10),
         'itemListElement': rowsToShow.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Timespan', 'value': r.timespanLabel },
             { '@type': 'PropertyValue', 'name': 'First Date', 'value': r.firstDate },
             { '@type': 'PropertyValue', 'name': 'Last Date', 'value': r.lastDate },

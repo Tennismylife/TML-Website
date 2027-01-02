@@ -160,7 +160,7 @@ export async function generateMetadata({ params, searchParams }: any) {
     : await getPlayerLandingRobots(String(slugParam));
 
   return {
-    title: pageTitle,
+    title: { absolute: pageTitle },
     description: playerDescription,
     authors: [{ name: 'TennisMyLife' }],
     keywords: metaKeywords,

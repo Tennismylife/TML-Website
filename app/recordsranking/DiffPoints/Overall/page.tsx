@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import { prisma } from '@/lib/prisma';
 import Flag from '@/components/Flag';
@@ -9,7 +10,8 @@ const OG_IMAGE = `${SITE}/og/site-preview.png`;
 const _title = 'Largest ATP Points Gap No. 1 vs No. 2 – All-Time Records';
 const _description = 'The biggest all-time point differences between the ATP No. 1 and No. 2 players. Complete historical list with dates.';
 const _canonical = `${SITE}/recordsranking/diffpoints/overall`;
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return tourMetadata({
   title: _title,
   description: _description,
   keywords: ['ATP points gap No 1 No 2', 'biggest ATP points difference', 'ATP ranking gap all-time', 'tennis records', 'ATP history'],
@@ -18,7 +20,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title: _title, description: _description, images: [OG_IMAGE] },
   robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
   authors: [{ name: 'TennisMyLife' }],
-};
+});
+}
 
 export default async function MaxDifferenceNo1No2({ searchParams }: { searchParams?: Promise<Record<string,string | string[]>> }) {
   const sp = await Promise.resolve(searchParams ?? {}) as Record<string, string | string[]>;
@@ -58,7 +61,7 @@ export default async function MaxDifferenceNo1No2({ searchParams }: { searchPara
         'numberOfItems': Math.min(toShow.length, 10),
         'itemListElement': toShow.slice(0, 10).map((r: any, idx: number) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.name && slugByName[r.name] ? { 'url': `https://stats.tennismylife.org/players/${slugByName[r.name]}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.name && slugByName[r.name] ? { 'url': `https://stats.tennismylife.org/players/${slugByName[r.name]}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Points No. 1', 'value': r.points_no1 },
             { '@type': 'PropertyValue', 'name': 'Points No. 2', 'value': r.points_no2 },
             { '@type': 'PropertyValue', 'name': 'Points Difference', 'value': r.points_diff },

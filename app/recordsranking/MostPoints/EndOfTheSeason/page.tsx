@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import type { Metadata } from 'next';
 import { prisma } from "@/lib/prisma";
@@ -9,7 +10,8 @@ const OG_IMAGE = `${SITE}/og/site-preview.png`;
 const _title = 'Highest Year-End ATP Points – All-Time Records';
 const _description = 'Which players accumulated the most ATP ranking points at year-end? Historical all-time list with points totals and years.';
 const _canonical = `${SITE}/recordsranking/mostpoints/endoftheseason`;
-export const metadata: Metadata = {
+export async function generateMetadata() {
+  return tourMetadata({
   title: _title,
   description: _description,
   keywords: ['most ATP points year-end', 'highest ATP ranking points', 'ATP year-end points record', 'ATP history', 'tennis records'],
@@ -18,7 +20,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title: _title, description: _description, images: [OG_IMAGE] },
   robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
   authors: [{ name: 'TennisMyLife' }],
-};
+});
+}
 
 interface YearEndMaxPointsItem {
   name: string;
@@ -91,7 +94,7 @@ async function No1YearEndMaxPointsRankingMain({ searchParams, showHeading = true
         'numberOfItems': Math.min(rows.length, 10),
         'itemListElement': rows.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Points', 'value': r.points },
             { '@type': 'PropertyValue', 'name': 'Year', 'value': r.year },
           ]},

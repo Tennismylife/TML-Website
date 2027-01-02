@@ -22,7 +22,15 @@ describe('Roundsonentries Titles links', () => {
 
     global.fetch = vi.fn(async () => ({ ok: true, json: async () => fake })) as any;
 
-    render(<Titles selectedSurfaces={new Set()} selectedLevels={new Set()} minEntries={0} fetchEnabled={true} fetchRequestId={'r1'} />);
+    render(
+      React.createElement(Titles, {
+        selectedSurfaces: new Set(),
+        selectedLevels: new Set(),
+        minEntries: 0,
+        fetchEnabled: true,
+        fetchRequestId: 'r1',
+      })
+    );
 
     await waitFor(() => expect(screen.getByText('Mats Wilander')).toBeTruthy());
 

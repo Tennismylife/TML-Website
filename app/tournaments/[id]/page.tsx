@@ -4,7 +4,7 @@ import React from 'react';
 import TournamentServer from './TournamentServer';
 import TournamentHeaderServer from './TournamentHeaderServer';
 import { prisma } from '../../../lib/prisma';
-import { redirect, permanentRedirect } from 'next/navigation';
+import { redirect, permanentRedirect, notFound } from 'next/navigation';
 import { resolveCanonicalTourneyId, resolveTourneyIds } from '@/lib/tournament';
 import { extractUniqueSurfaces, extractNames } from '@/lib/utils';
 import { getTour } from '@/lib/tour';
@@ -56,6 +56,12 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
   const singlesLabel = isWta ? "Women's Singles" : "Men's Singles";
   if (!param) return tourMetadata({ title: `${tour} Tournament | Stats, History, Match Results & Winners` });
   const tournament = await getTournament(param);
+  if (!tournament) {
+    return {
+      title: { absolute: 'Tournament Not Found - TennisMyLife' },
+      robots: { index: false, follow: false },
+    };
+  }
 
   // Prefer the canonical display name when `tournament.name` is an array (use the last item)
   let name: string;
@@ -75,11 +81,11 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
   // Use our dynamic OG generator API as primary social image (server-side falls back to a default)
   const ogImage = `${site}/api/og/tournament/${tournament?.slug || param}`;
 
-  const metaTitle = `${humanized} (${tour}) | ${singlesLabel} Stats, History, Results & Winners`;
+  const metaTitle = `${humanized} (${tour}) – ${singlesLabel} Stats, Champions & Results | TennisMyLife`;
   const metaDescription = `Comprehensive ${tour} ${singlesLabel.toLowerCase()} results, champions, draws and match statistics for ${humanized} — browse past winners, player records and historical data.`;
 
   return tourMetadata({
-    title: metaTitle,
+    title: { absolute: metaTitle },
     description: metaDescription,
     openGraph: {
       type: 'article',
@@ -113,7 +119,7 @@ export default async function TournamentPage({ params }: TournamentPageProps) {
   const singlesLabel = isWta ? "Women's Singles" : "Men's Singles";
 
   const tournament = await getTournament(param);
-  if (!tournament) return <div>Tournament not found</div>;
+  if (!tournament) notFound();
 
   // Redirect se l’ID numerico ha uno slug canonico
   if (/^\d+$/.test(param) && tournament.slug) {

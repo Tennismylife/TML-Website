@@ -1,10 +1,6 @@
 import { tourMetadata } from "@/lib/tour-metadata";
-import type { Metadata, Viewport } from 'next';
+import type { Metadata } from 'next';
 import React from 'react';
-
-export const viewport: Viewport = {
-  width: 1100,
-};
 
 const metadata: Metadata = {
   title: { absolute: 'Players - TennisMyLife' },

@@ -1,6 +1,6 @@
 import React from 'react';
 import PlayerTabPage from '../[tab]/page';
-import { redirect } from 'next/navigation';
+import { redirect, notFound } from 'next/navigation';
 
 export default async function SeasonIndexPage({ params, searchParams }: any) {
   const resolvedParams = await params;
@@ -18,7 +18,7 @@ export default async function SeasonIndexPage({ params, searchParams }: any) {
       try { console.error('[SeasonIndexPage] missing id', { params: resolvedParams, searchParams: resolvedSearch }); } catch (e2) {}
     }
 
-    return <div className="text-red-500 font-bold">Player not found</div>;
+    notFound();
   }
 
   // If a year query param is present, render the season page normally

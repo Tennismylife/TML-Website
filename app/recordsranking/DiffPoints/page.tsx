@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import Overall from "./Overall/page";
 import EndOfTheSeason from "./EndOfTheSeason/page";
 import type { Metadata } from 'next';
@@ -17,7 +18,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const keywords = isEoy
     ? ['ATP year-end points gap No 1 No 2', 'largest year-end margin', 'ATP year-end dominance', 'points difference year-end']
     : ['ATP points gap No 1 No 2', 'largest margin No 1 No 2 ATP', 'ATP dominance record', 'biggest lead ATP history', 'No 1 No 2 difference ATP'];
-  return {
+  return tourMetadata({
     title,
     description,
     keywords,
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     openGraph: { type: 'website', url: canonical, siteName: 'TennisMyLife', title, description, images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }] },
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
-  };
+  });
 }
 
 export default async function DiffPoints({ searchParams }: { searchParams?: Promise<Record<string, string | string[]>> }) {

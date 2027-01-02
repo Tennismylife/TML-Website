@@ -1,6 +1,12 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import ServerWrapper from '../../components/ServerWrapper'
 import LatestMatchesClient from '../../components/LatestMatchesClient'
+
+export const metadata: Metadata = {
+  title: 'Wrapper Demo',
+  robots: { index: false, follow: false },
+}
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;

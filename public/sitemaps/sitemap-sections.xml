@@ -2,357 +2,440 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://stats.tennismylife.org/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/tournaments</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://stats.tennismylife.org/records</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/recordsranking</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://stats.tennismylife.org/ranking</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://stats.tennismylife.org/players</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://stats.tennismylife.org/tennis-match-database</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://stats.tennismylife.org/h2h</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://stats.tennismylife.org/statistics</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://stats.tennismylife.org/seasons</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://stats.tennismylife.org/forecasts</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://stats.tennismylife.org/rankingtables</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/same/playeddaily</loc>
+    <loc>https://stats.tennismylife.org/h2h</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/seasons</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/tennis-match-database</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/forecasts</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/blog</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/blog/2026-02-04-alcaraz-wins-australian-open-youngest-career-grand-slam</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/blog/championship-points-saved-win-title</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://stats.tennismylife.org/seasons/2027</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/same/entriesdaily</loc>
+    <loc>https://stats.tennismylife.org/seasons/2026</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/same/titlesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2025</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/same/rounddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2024</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/seasons/winsdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2023</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/seasons/playeddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2022</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/seasons/entriesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2021</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/seasons/titlesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2020</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/seasons/rounddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2019</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/seasons/percentagedaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2018</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/atage/winsdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2017</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/atage/playeddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2016</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/atage/entriesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2015</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/atage/titlesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2014</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/atage/slamsdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2013</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/atage/rounddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2012</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/ageofnth/winsdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2011</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/ageofnth/playeddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2010</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/ageofnth/entriesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2009</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/ageofnth/titlesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2008</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/ageofnth/slamsdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2007</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/ageofnth/rounddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2006</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/neededto/titlesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2005</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/counterseasons/rounddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2004</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/counterseasons/titlesdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2003</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/streak/winsdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2002</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/streak/rounddaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2001</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/records/h2h/countdaily</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.00</priority>
+    <loc>https://stats.tennismylife.org/seasons/2000</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/ages/oldestcount</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1999</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/ages/oldesttop</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1998</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/ages</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1997</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/ages/youngestcount</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1996</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/ages/youngesttop</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1995</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/agesendoftheseason/oldestcount</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1994</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/agesendoftheseason/oldesttop</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1993</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/agesendoftheseason</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1992</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/agesendoftheseason/youngestcount</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1991</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/agesendoftheseason/youngesttop</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1990</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/count</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1989</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/diffpoints/endoftheseason</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1988</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/diffpoints/overall</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1987</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/diffpoints</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1986</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/endofseason/count</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1985</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/endofseason</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1984</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/endofseason/streakcount</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1983</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/endofseason/streaktop</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1982</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/endofseason/top</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1981</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/mostpoints/endoftheseason</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1980</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/mostpoints/overall</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1979</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/mostpoints</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1978</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1977</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/streak/count</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1976</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/streak</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1975</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/streak/top</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1974</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/timespan/count</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1973</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/timespan</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1972</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/timespan/top</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1971</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/timespanendoftheseason/count</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1970</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/timespanendoftheseason</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1969</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/timespanendoftheseason/top</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://stats.tennismylife.org/api/recordsranking/top</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.50</priority>
+    <loc>https://stats.tennismylife.org/seasons/1968</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
 </urlset>

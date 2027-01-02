@@ -4,33 +4,46 @@ import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
 
-function extractLocs(xmlPath: string): string[] {
+type SitemapEntry = { loc: string; lastmod?: string };
+
+function extractSitemapEntries(xmlPath: string): SitemapEntry[] {
   if (!fs.existsSync(xmlPath)) return [];
   const raw = fs.readFileSync(xmlPath, 'utf8');
-  const matches = raw.match(/<loc>\s*([^<\s]+)\s*<\/loc>/gi) || [];
-  return matches
-    .map((m) => m.replace(/<\/?loc>/gi, '').trim())
-    .filter(Boolean);
+  const blocks = raw.match(/<sitemap>[\s\S]*?<\/sitemap>/gi) || [];
+  const entries: SitemapEntry[] = [];
+  for (const b of blocks) {
+    const locMatch = b.match(/<loc>\s*([^<\s]+)\s*<\/loc>/i);
+    if (!locMatch) continue;
+    const loc = locMatch[1].trim();
+    if (!loc) continue;
+    const lmMatch = b.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/i);
+    entries.push({ loc, lastmod: lmMatch ? lmMatch[1].trim() : undefined });
+  }
+  return entries;
 }
 
 export async function GET() {
   try {
     const sitemapsDir = path.join(process.cwd(), 'public', 'sitemaps');
     const seen = new Set<string>();
-    const locs: string[] = [];
+    const entries: SitemapEntry[] = [];
 
     for (const file of ['sitemap_index.xml', 'sitemap-wta-index.xml']) {
-      for (const loc of extractLocs(path.join(sitemapsDir, file))) {
-        if (seen.has(loc)) continue;
-        seen.add(loc);
-        locs.push(loc);
+      for (const entry of extractSitemapEntries(path.join(sitemapsDir, file))) {
+        if (seen.has(entry.loc)) continue;
+        seen.add(entry.loc);
+        entries.push(entry);
       }
     }
 
     const body = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...locs.map((loc) => `  <sitemap>\n    <loc>${loc}</loc>\n  </sitemap>`),
+      ...entries.map((e) =>
+        e.lastmod
+          ? `  <sitemap>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n  </sitemap>`
+          : `  <sitemap>\n    <loc>${e.loc}</loc>\n  </sitemap>`
+      ),
       '</sitemapindex>',
     ].join('\n');
 

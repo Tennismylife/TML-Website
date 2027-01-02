@@ -31,9 +31,23 @@ export const metadata: Metadata = {
     default: 'Tennis Rankings, Matches & Records - TennisMyLife',
     template: '%s - TennisMyLife',
   },
-  description: 'Tennis data, rankings, stats and records.',
+  description: siteDescription,
   openGraph: {
     siteName: 'TennisMyLife',
+    type: 'website',
+    images: [
+      {
+        url: 'https://stats.tennismylife.org/og/site-preview.png',
+        width: 1200,
+        height: 630,
+        alt: 'TennisMyLife - Tennis Stats, Records & Matches Database',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@TennisMyLife68',
+    images: ['https://stats.tennismylife.org/og/site-preview.png'],
   },
 };
 
@@ -85,14 +99,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   '@type': 'ImageObject',
                   url: 'https://stats.tennismylife.org/logo.png'
                 }
-              },
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: {
-                  '@type': 'EntryPoint',
-                  urlTemplate: 'https://stats.tennismylife.org/players/{search_term_string}'
-                },
-                'query-input': 'required name=search_term_string'
               }
             }),
           }}
@@ -137,7 +143,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </main>
         </TourProvider>
 
-        <footer className="text-sm text-gray-400 py-6 text-center space-y-2">
+        <footer className="text-sm text-gray-400 py-6 text-center space-y-3 border-t border-gray-800/80">
+          <nav aria-label="Site tours and hubs" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-xs text-gray-400">
+            <a href="/" className="hover:text-yellow-300 underline-offset-2 hover:underline">ATP Tour</a>
+            <a href="/wta" className="hover:text-pink-300 underline-offset-2 hover:underline">WTA Tour</a>
+            <a href="/records" className="hover:text-yellow-300 underline-offset-2 hover:underline">ATP Records</a>
+            <a href="/wta/records" className="hover:text-pink-300 underline-offset-2 hover:underline">WTA Records</a>
+            <a href="/recordsranking" className="hover:text-yellow-300 underline-offset-2 hover:underline">ATP Ranking Records</a>
+            <a href="/wta/recordsranking" className="hover:text-pink-300 underline-offset-2 hover:underline">WTA Ranking Records</a>
+            <a href="/wta/dossier" className="hover:text-pink-300 underline-offset-2 hover:underline">WTA Dossier</a>
+            <a href="/tennis-match-database" className="hover:text-gray-200 underline-offset-2 hover:underline">Match Database</a>
+            <a href="/blog" className="hover:text-gray-200 underline-offset-2 hover:underline">Blog</a>
+          </nav>
           <div>
             Official X:{" "}
             <a
@@ -150,7 +167,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </a>
           </div>
           <div>
-            &copy; 2026 TennisMyLife - Tennis Data Records History
+            &copy; 2027 TennisMyLife - Tennis Data Records History
           </div>
         </footer>
       </body>

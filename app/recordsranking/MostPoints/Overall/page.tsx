@@ -114,7 +114,7 @@ export default async function No1MaxPointsRanking({ searchParams }: { searchPara
             "@type": "ListItem",
             "position": idx + 1,
             "item": {
-              "@type": "SportsStatistic",
+              "@type": "Person",
               "name": "Highest ATP Points",
               ...(r.slug ? { "url": `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}),
               "additionalProperty": [

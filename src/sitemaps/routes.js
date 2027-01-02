@@ -30,7 +30,7 @@ async function* getPlayersForSitemap() {
   const popularityMap = {};
   if (playerIds.length) {
     try {
-      const wins = await prisma.match.groupBy({ by: ['winner_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { winner_id: { in: playerIds } } });
+      const wins = await /** @type {any} */ (prisma.match).groupBy({ by: ['winner_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { winner_id: { in: playerIds } } });
       for (const w of wins) {
         if (!w.winner_id) continue;
         const id = String(w.winner_id);
@@ -38,7 +38,7 @@ async function* getPlayersForSitemap() {
         popularityMap[id].count += w._count?._all || 0;
         if (w._max?.tourney_date) popularityMap[id].lastmod = (new Date(w._max.tourney_date)).toISOString().split('T')[0];
       }
-      const losses = await prisma.match.groupBy({ by: ['loser_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { loser_id: { in: playerIds } } });
+      const losses = await /** @type {any} */ (prisma.match).groupBy({ by: ['loser_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { loser_id: { in: playerIds } } });
       for (const l of losses) {
         if (!l.loser_id) continue;
         const id = String(l.loser_id);
@@ -118,11 +118,11 @@ async function* getTournamentsForSitemap() {
   const tSlugSet = new Set(rows.filter(r => r.slug).map(r => String(r.slug).toLowerCase()));
 
   // popularity / lastmod per tournament
-  const tourneyIds = rows.map(r => r.id).filter(Boolean);
+  const tourneyIds = rows.map(r => String(r.id)).filter(Boolean);
   const tourneyMap = {};
   if (tourneyIds.length) {
     try {
-      const agg = await prisma.match.groupBy({ by: ['tourney_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { tourney_id: { in: tourneyIds } } });
+      const agg = await /** @type {any} */ (prisma.match).groupBy({ by: ['tourney_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { tourney_id: { in: tourneyIds } } });
       for (const a of agg) {
         if (!a.tourney_id) continue;
         const id = String(a.tourney_id);
@@ -155,70 +155,47 @@ async function* getTournamentsForSitemap() {
 }
 
 async function* getSectionUrlsForSitemap() {
-  // Yield static pages first (NOTE: tournaments and their editions are intentionally excluded here)
-  const sections = ['/', '/records', '/ranking', '/players', '/tennis-match-database', '/h2h', '/statistics', '/seasons', '/forecasts', '/rankingtables'];
-  for (const s of sections) yield { loc: s, changefreq: 'weekly', priority: '0.50' };
+  const fs = require('fs');
+  const path = require('path');
 
-  // static record pages
-  const staticRecordPages = [
-    '/records/same/playeddaily', '/records/same/entriesdaily', '/records/same/titlesdaily', '/records/same/rounddaily',
-    '/records/seasons/winsdaily','/records/seasons/playeddaily','/records/seasons/entriesdaily','/records/seasons/titlesdaily','/records/seasons/rounddaily','/records/seasons/percentagedaily',
-    '/records/atage/winsdaily','/records/atage/playeddaily','/records/atage/entriesdaily','/records/atage/titlesdaily','/records/atage/slamsdaily','/records/atage/rounddaily',
-    '/records/ageofnth/winsdaily','/records/ageofnth/playeddaily','/records/ageofnth/entriesdaily','/records/ageofnth/titlesdaily','/records/ageofnth/slamsdaily','/records/ageofnth/rounddaily',
-    '/records/neededto/titlesdaily','/records/counterseasons/rounddaily','/records/counterseasons/titlesdaily','/records/streak/winsdaily','/records/streak/rounddaily','/records/h2h/countdaily'
+  // Canonical 200 OK ATP hub sections (no /players 404, no /statistics 308 redirect, no /api/*)
+  const sections = [
+    '/',
+    '/tournaments',
+    '/records',
+    '/recordsranking',
+    '/ranking',
+    '/rankingtables',
+    '/h2h',
+    '/seasons',
+    '/tennis-match-database',
+    '/forecasts',
+    '/blog',
   ];
-  for (const r of staticRecordPages) yield { loc: r, changefreq: 'daily', priority: '1.00' };
+  for (const s of sections) yield { loc: s, changefreq: 'weekly', priority: s === '/' ? '1.00' : '0.80' };
 
-  // Tournament editions are intentionally excluded from the sections sitemap; they are provided by the tournaments sitemap generator.
-
-
-  // Dynamic records pages (generateStaticParams) - best-effort
+  // Blog articles (/blog/[slug])
   try {
-    const fs = require('fs');
-    const path = require('path');
-    const pageDir = path.join(process.cwd(), 'app', 'records', '[...slug]');
-    const possibleFiles = ['page.tsx','page.ts','page.js','page.jsx'];
-    let found = false;
-    for (const f of possibleFiles) if (fs.existsSync(path.join(pageDir, f))) { found = true; break; }
-    if (found) {
-      try {
-        const mod = await import(path.join(process.cwd(), 'app','records','[...slug]','page'));
-        if (mod && typeof mod.generateStaticParams === 'function') {
-          const params = await mod.generateStaticParams();
-          if (Array.isArray(params)) {
-            for (const p of params) {
-              const url = Array.isArray(p.slug) ? `/records/${p.slug.join('/')}` : `/records`;
-              yield { loc: url, changefreq: 'daily', priority: '1.00' };
-            }
-          }
-        }
-      } catch (e) { /* ignore */ }
-    }
-  } catch (e) { /* ignore */ }
-
-  // API: recordsranking (scan route files)
-  try {
-    const fs = require('fs');
-    const path = require('path');
-    const apiBase = path.join(process.cwd(), 'app', 'api', 'recordsranking');
-    function walk(dir, out = []) {
-      const items = fs.readdirSync(dir, { withFileTypes: true });
-      for (const item of items) {
-        const p = path.join(dir, item.name);
-        if (item.isDirectory()) walk(p, out);
-        else if (/^route\.(t|j)sx?$/.test(item.name)) out.push(p);
-      }
-      return out;
-    }
-    if (fs.existsSync(apiBase)) {
-      const routeFiles = walk(apiBase);
-      for (const f of routeFiles) {
-        const rel = path.relative(apiBase, path.dirname(f)).split(path.sep).filter(Boolean);
-        const apiPath = '/api/recordsranking' + (rel.length ? '/' + rel.join('/') : '');
-        yield { loc: apiPath, changefreq: 'weekly', priority: '0.50' };
+    const blogDir = path.join(process.cwd(), 'content', 'blog');
+    if (fs.existsSync(blogDir)) {
+      const slugs = Array.from(
+        new Set(
+          fs.readdirSync(blogDir)
+            .filter((f) => /\.(md|mdx)$/i.test(f))
+            .map((f) => f.replace(/\.(md|mdx)$/i, ''))
+        )
+      ).sort();
+      for (const slug of slugs) {
+        yield { loc: `/blog/${encodeURIComponent(slug)}`, changefreq: 'monthly', priority: '0.70' };
       }
     }
   } catch (e) { /* ignore */ }
+
+  // ATP Open Era season pages (/seasons/1968 .. current year)
+  const currentYear = Math.min(new Date().getUTCFullYear(), 2027);
+  for (let y = currentYear; y >= 1968; y--) {
+    yield { loc: `/seasons/${y}`, changefreq: y >= currentYear - 1 ? 'daily' : 'monthly', priority: y >= currentYear - 1 ? '0.80' : '0.60' };
+  }
 }
 
 async function* chunkAsync(iter, size) {
@@ -340,10 +317,66 @@ async function sendXmlStream(req, res, gen, opts = {}) {
 
 const router = express.Router();
 
-router.get('/sitemap_index.xml', async (req, res) => {
-  const sectionMap = await buildSectionPartitions();
-  const playerMap = await buildPlayerPartitions();
-  const tournamentMap = await buildTournamentPartitions();
+// Short TTL cache for rendered XML buffers so sequential crawls across A..Z partitions
+// do not trigger 26x full-database scans.
+const PARTITION_CACHE_TTL_MS = Number(process.env.SITEMAP_MEMORY_TTL_MS || 15 * 60 * 1000);
+const partitionXmlCache = {
+  sections: { expiresAt: 0, map: null },
+  players: { expiresAt: 0, map: null },
+  tournaments: { expiresAt: 0, map: null },
+};
+
+async function collectXmlMap(builderFn) {
+  const rawMap = await builderFn();
+  const rendered = new Map();
+  for (const [k, gen] of rawMap.entries()) {
+    const parts = [];
+    for await (const chunk of gen) parts.push(Buffer.from(chunk, 'utf8'));
+    rendered.set(k, Buffer.concat(parts));
+  }
+  return rendered;
+}
+
+async function getCachedXmlMap(kind, builderFn) {
+  const now = Date.now();
+  const slot = partitionXmlCache[kind];
+  if (slot.map && slot.expiresAt > now) return slot.map;
+  const rendered = await collectXmlMap(builderFn);
+  slot.map = rendered;
+  slot.expiresAt = now + PARTITION_CACHE_TTL_MS;
+  return rendered;
+}
+
+function sendXmlBuffer(req, res, full) {
+  const etag = '"' + crypto.createHash('sha1').update(full).digest('hex') + '"';
+  if (req.headers['if-none-match'] && req.headers['if-none-match'] === etag) return res.status(304).end();
+  const accept = String(req.headers['accept-encoding'] || req.headers['accept'] || '');
+  const useGzip = accept.includes('gzip');
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('ETag', etag);
+  if (typeof CACHE_MAX_AGE === 'number') res.setHeader('Cache-Control', `public, max-age=${CACHE_MAX_AGE}`);
+  if (useGzip) {
+    res.setHeader('Content-Encoding', 'gzip');
+    const gz = zlib.gzipSync(full, { level: 6 });
+    res.setHeader('Content-Length', gz.length.toString());
+    return res.end(gz);
+  }
+  res.setHeader('Content-Length', full.length.toString());
+  return res.end(full);
+}
+
+router.get('/sitemap_index.xml', async (req, res, next) => {
+  // Fall through to static public/sitemaps/sitemap_index.xml when present so the master index stays authoritative
+  const fs = require('fs');
+  const path = require('path');
+  const staticIndex = path.join(process.cwd(), 'public', 'sitemaps', 'sitemap_index.xml');
+  if (fs.existsSync(staticIndex)) return next();
+
+  const [sectionMap, playerMap, tournamentMap] = await Promise.all([
+    getCachedXmlMap('sections', buildSectionPartitions),
+    getCachedXmlMap('players', buildPlayerPartitions),
+    getCachedXmlMap('tournaments', buildTournamentPartitions),
+  ]);
   const files = [...sectionMap.keys(), ...playerMap.keys(), ...tournamentMap.keys()].sort();
   const gen = (async function* () {
     yield xmlHeaderSitemapIndex();
@@ -359,12 +392,23 @@ router.get('/sitemap_index.xml', async (req, res) => {
 router.get('/:fname', async (req, res, next) => {
   try {
     const fname = String(req.params.fname || '');
-    const sectionMap = await buildSectionPartitions();
-    const playerMap = await buildPlayerPartitions();
-    const tournamentMap = await buildTournamentPartitions();
-    const maps = new Map([...sectionMap.entries(), ...playerMap.entries(), ...tournamentMap.entries()]);
-    if (!maps.has(fname)) return next();
-    await sendXmlStream(req, res, maps.get(fname));
+    // Fast-path: do NOT run Prisma queries for static WTA/H2H/records/statistics sitemaps!
+    if (/^sitemap-sections(?:-\d+)?\.xml$/.test(fname)) {
+      const map = await getCachedXmlMap('sections', buildSectionPartitions);
+      if (!map.has(fname)) return next();
+      return sendXmlBuffer(req, res, map.get(fname));
+    }
+    if (/^sitemap-players-(?:[A-Z]|misc)(?:-\d+)?\.xml$/.test(fname)) {
+      const map = await getCachedXmlMap('players', buildPlayerPartitions);
+      if (!map.has(fname)) return next();
+      return sendXmlBuffer(req, res, map.get(fname));
+    }
+    if (/^sitemap-tournaments-(?:[A-Z]|misc)(?:-\d+)?\.xml$/.test(fname)) {
+      const map = await getCachedXmlMap('tournaments', buildTournamentPartitions);
+      if (!map.has(fname)) return next();
+      return sendXmlBuffer(req, res, map.get(fname));
+    }
+    return next();
   } catch (e) {
     next(e);
   }

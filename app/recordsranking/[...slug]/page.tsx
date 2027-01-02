@@ -3,10 +3,13 @@ import Link from '@/components/TourLink';
 import RecordsRankingClient from '../RecordsRankingClient';
 import type { Metadata } from 'next';
 import { INDEX_FOLLOW_URLS_SET } from '../indexability';
+import { getTour } from '@/lib/tour';
+import { tourUrl } from '@/lib/tour-path';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params, searchParams }: { params?: Promise<{ slug?: string | string[] }>, searchParams?: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const tour = await getTour();
   const resolvedParams = await Promise.resolve(params ?? {});
   const slugParam = (resolvedParams as any)?.slug;
   const slug = Array.isArray(slugParam) ? slugParam : (slugParam ? [slugParam] : []);
@@ -125,7 +128,9 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
   if (pathValNumMeta === null && numericDefaultsMeta[routeKeyMeta] !== undefined) {
     canonicalSegments.push(String(numericDefaultsMeta[routeKeyMeta]));
   }
-  const canonical = `${site}/recordsranking/${canonicalSegments.join('/')}`;
+  const canonical = tourUrl(`${site}/recordsranking/${canonicalSegments.join('/')}`, tour);
+  title = title.replace(/\bATP\b/g, tour);
+  const finalDescription = description.replace(/\bATP\b/g, tour);
   const OG_IMAGE = `${site}/og/site-preview.png`;
   const keywords: string[] = (() => {
     const base = ['ATP ranking records', 'tennis records', 'open era records'];
@@ -168,15 +173,15 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
 
   return {
     title: { absolute: title },
-    description,
-    keywords,
+    description: finalDescription,
+    keywords: keywords.map((k) => k.replace(/\bATP\b/g, tour)),
     alternates: { canonical },
     openGraph: {
       type: 'website' as const,
       url: canonical,
       siteName: 'TennisMyLife',
       title,
-      description,
+      description: finalDescription,
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }],
     },
     twitter: {
@@ -184,7 +189,7 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
       site: '@TennisMyLife68',
       creator: '@TennisMyLife68',
       title,
-      description,
+      description: finalDescription,
       images: [OG_IMAGE],
     },
     robots: (() => {
@@ -212,6 +217,7 @@ export default async function RecordsRankingSlugPage({
   params?: Promise<{ slug?: string | string[] }>;
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const tour = await getTour();
   const resolvedParams = await Promise.resolve(params ?? {});
   const rawSearchParams = await Promise.resolve(searchParams ?? {}) as Record<string, string | string[]>;
 
@@ -406,22 +412,24 @@ export default async function RecordsRankingSlugPage({
       case 'timespanendoftheseason':
         if (subSeg === 'attop') return `Timespan between first and last time ranked at Year-End Top ${top}`;
         return `Timespan between first and last time ranked at Year-End No. ${rank}`;
-      case 'mostpoints': return (subSeg === 'endoftheseason' || (resolvedSearchParams as any).subtab === 'EndOfTheSeason') ? 'Most ATP Points at the End of The Season' : 'Most ATP Points';
+      case 'mostpoints': return (subSeg === 'endoftheseason' || (resolvedSearchParams as any).subtab === 'EndOfTheSeason') ? `Most ${tour} Points at the End of The Season` : `Most ${tour} Points`;
       case 'diffpoints': return (subSeg === 'endoftheseason' || (resolvedSearchParams as any).subtab === 'EndOfTheSeason') ? 'Maximum Difference Between No. 1 and No. 2 at the End of The Season' : 'Maximum Difference Between No. 1 and No. 2';
       default: return 'Records Ranking';
     }
   })();
 
   const SITE_BASE = 'https://stats.tennismylife.org';
-  const pageUrl = `${SITE_BASE}/recordsranking/${slug.length ? slug.join('/') : 'weeksatno/1'}`;
+  const pageUrl = tourUrl(`${SITE_BASE}/recordsranking/${slug.length ? slug.join('/') : 'weeksatno/1'}`, tour);
+  const homeUrl = tour === 'WTA' ? `${SITE_BASE}/wta` : SITE_BASE;
+  const hubUrl = tourUrl(`${SITE_BASE}/recordsranking`, tour);
   const jsonLdSlug = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebPage',
         '@id': pageUrl,
-        name: `${heading} | ATP Ranking Records`,
-        description: `${heading} – ATP ranking all-time leaderboard.`,
+        name: `${heading} | ${tour} Ranking Records`,
+        description: `${heading} – ${tour} ranking all-time leaderboard.`,
         url: pageUrl,
         inLanguage: 'en-US',
         isPartOf: { '@type': 'WebSite', name: 'TennisMyLife', url: SITE_BASE },
@@ -429,15 +437,15 @@ export default async function RecordsRankingSlugPage({
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_BASE },
-          { '@type': 'ListItem', position: 2, name: 'ATP Ranking Records', item: `${SITE_BASE}/recordsranking` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: `${tour} Ranking Records`, item: hubUrl },
           { '@type': 'ListItem', position: 3, name: heading, item: pageUrl },
         ],
       },
     ],
   };
   return (
-    <main>
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSlug) }} />
       <h1 className="mb-8 text-3xl font-bold text-center text-gray-100">{heading}</h1>
       <RecordsRankingClient currentTabSeg={tabSeg} currentSubSeg={subSeg} />
@@ -546,6 +554,6 @@ export default async function RecordsRankingSlugPage({
           </div>
         );
       })()}
-    </main>
+    </div>
   );
 }

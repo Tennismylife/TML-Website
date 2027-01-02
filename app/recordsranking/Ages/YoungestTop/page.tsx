@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import Flag from '@/components/Flag';
@@ -16,7 +17,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Youngest Players Ever in ATP Top ${top} – All-Time Records`;
   const description = `Who are the youngest players to enter the ATP Top ${top}? All-time historical list ordered by age.`;
   const canonical = `${SITE}/recordsranking/ages/youngestattop/${top}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`youngest ATP Top ${top}`, 'youngest tennis player ranking', 'ATP records by age', 'ATP history', 'tennis records'],
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 interface YoungestTopItem {
@@ -182,7 +183,7 @@ export default async function YoungestAtTopX({ searchParams }: { searchParams?: 
         'numberOfItems': Math.min(data.length, 10),
         'itemListElement': data.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Age', 'value': r.ageLabel },
             { '@type': 'PropertyValue', 'name': 'Date', 'value': r.date },
           ]},

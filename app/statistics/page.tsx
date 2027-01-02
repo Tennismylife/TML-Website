@@ -1,6 +1,6 @@
 import { tourMetadata } from "@/lib/tour-metadata";
 import { Suspense } from "react";
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next'
 import StatisticsInner from "./StatisticsInner";
 import { getTour } from "@/lib/tour";
@@ -31,7 +31,7 @@ export async function generateMetadata() {
 
 export default async function StatisticsPage({ searchParams }: { searchParams?: Promise<Record<string, string>> }) {
   const stat = (await searchParams)?.stat;
-  if (!stat && await getTour() === 'ATP') redirect('/statistics/aces');
+  if (!stat && await getTour() === 'ATP') permanentRedirect('/statistics/aces');
 
   return (
     <Suspense fallback={<div className="text-white p-4">Loading...</div>}>

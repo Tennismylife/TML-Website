@@ -371,7 +371,6 @@ export async function middleware(req: NextRequest) {
         }
         return response;
       }
-      if (/^\/records(?:\/|$)/.test(basePath)) return serveWtaPage();
     }
     if (pageRequest && wta && !wtaPage && !profileId && !explicitAtpTour && !isSharedPath(basePath)) {
       const targetPath = tourPath(requestPath, 'WTA');
@@ -566,7 +565,8 @@ export async function middleware(req: NextRequest) {
         if (subtabParam && !(segments.length > 2)) {
           const normalized = normalizeSubtab(subtabParam);
           const dest = new URL(req.url);
-          dest.pathname = `/records/${encodeURIComponent(recordSegment)}${normalized ? '/' + encodeURIComponent(normalized) : ''}`;
+          const baseRecordDest = `/records/${encodeURIComponent(recordSegment)}${normalized ? '/' + encodeURIComponent(normalized) : ''}`;
+          dest.pathname = tourPath(baseRecordDest, wtaPage ? 'WTA' : 'ATP');
           // Preserve other query params except `subtab`
           const newSearch = new URLSearchParams(req.nextUrl.searchParams as any);
           newSearch.delete('subtab');
@@ -594,7 +594,8 @@ export async function middleware(req: NextRequest) {
         };
         const normalized = normalizeSubtab(subtabParam);
         const dest = new URL(req.url);
-        dest.pathname = `/records/${encodeURIComponent(recordParam)}${normalized ? '/' + encodeURIComponent(normalized) : ''}`;
+        const baseRecordDest = `/records/${encodeURIComponent(recordParam)}${normalized ? '/' + encodeURIComponent(normalized) : ''}`;
+        dest.pathname = tourPath(baseRecordDest, wtaPage ? 'WTA' : 'ATP');
         // Preserve other query params except `record` and `subtab`
         const newParams = new URLSearchParams(req.nextUrl.searchParams as any);
         newParams.delete('record');

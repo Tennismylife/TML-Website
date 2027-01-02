@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import React from 'react';
 import { prisma } from '@/lib/prisma';
 import { resolveCanonicalTourneyId } from '@/lib/tournament';
+import { getTour } from '@/lib/tour';
+import { tourUrl } from '@/lib/tour-path';
 import { IOC_TO_ISO } from '@/lib/utils';
 import countries from 'i18n-iso-countries';
 import enLocale from 'i18n-iso-countries/langs/en.json';
@@ -313,7 +315,8 @@ export async function fetchEditionInfo({ id, year }: { id: string; year: string 
 export async function generateMetadata({ params }: { params: Promise<{ id: string; year: string }> }): Promise<Metadata> {
   try {
     const { id, year } = await params;
-    if (!id || !year) return { title: 'Tournament Edition' };
+    const tour = await getTour();
+    if (!id || !year) return { title: 'Tournament Edition', robots: { index: false, follow: false } };
 
     // Non-numeric "year" segments (e.g. /tournaments/foo/header) are not real
     // tournament editions — keep them out of search indexes.
@@ -325,17 +328,41 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
     // Use the shared edition info lookup so metadata and page use the same existence criteria
     const info = await fetchEditionInfo({ id, year });
+    if (!info) {
+      return {
+        title: { absolute: 'Tournament Edition Not Found - TennisMyLife' },
+        robots: { index: false, follow: false },
+      };
+    }
 
     const slug = info?.tourneyRow?.slug ?? id;
     const name = info?.tourneyRow ? firstString(info.tourneyRow.name) : id;
     const display = `${humanizeName(firstString(name))} ${year}`;
-    const ogUrl = `${site}/tournaments/${slug}/${year}`;
+    const ogUrl = tourUrl(`${site}/tournaments/${slug}/${year}`, tour);
+    const ogImage = `${site}/api/og/tournament/${slug}`;
+    const fullTitle = `${display} (${tour}) – Draw, Match Results & Winners | TennisMyLife`;
+    const editionDesc = `Explore ${display} ${tour} tournament draw, match results, champion, scores and statistics on TennisMyLife.`;
 
     return {
-      title: { absolute: `${display} | Tournament Stats, History, Draws, Match Results & Winners - TennisMyLife` },
-      description: DESCRIPTION,
+      title: { absolute: fullTitle },
+      description: editionDesc,
       alternates: { canonical: ogUrl },
-      openGraph: { url: ogUrl, title: `${display} | Tournament - TennisMyLife`, description: DESCRIPTION },
+      openGraph: {
+        type: 'website',
+        siteName: 'TennisMyLife',
+        url: ogUrl,
+        title: fullTitle,
+        description: editionDesc,
+        images: [{ url: ogImage, width: 1200, height: 630, alt: fullTitle }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        site: '@TennisMyLife68',
+        title: fullTitle,
+        description: editionDesc,
+        images: [ogImage],
+      },
+      ...(!info.hasMatches ? { robots: { index: false, follow: true } } : {}),
     };
   } catch (err) {
     const isHttpFallback = !!(err && typeof err === 'object' && 'digest' in err && String((err as any).digest).startsWith('NEXT_HTTP_ERROR_FALLBACK'));

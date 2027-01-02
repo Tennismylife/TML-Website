@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import { prisma } from "@/lib/prisma";
 import ServerPagination from '@/components/ServerPagination';
 import Flag from '@/components/Flag';
@@ -36,7 +37,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Consecutive Year-End No. ${rank} Finishes – ATP Streak Records`;
   const description = `Longest streaks of consecutive year-end finishes at ATP No. ${rank}. Historical all-time list with start and end years.`;
   const canonical = `${SITE}/recordsranking/endoftheseason/consecutivesatno/${rank}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`consecutive year-end No. ${rank}`, 'ATP year-end streak', 'tennis records', 'end of season streak', 'ATP history'],
@@ -45,7 +46,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 export default async function EoyRankStreaks({ searchParams }: { searchParams?: Promise<Record<string, string | string[]>> }) {
@@ -146,7 +147,7 @@ export default async function EoyRankStreaks({ searchParams }: { searchParams?: 
         'numberOfItems': Math.min(data.length, 10),
         'itemListElement': data.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Consecutive Seasons', 'value': r.longestStreak },
           ]},
         })),

@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import type { Metadata } from 'next';
 import Overall from "./Overall/page";
@@ -18,7 +19,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const keywords = isEoy
     ? ['most ATP points year-end', 'highest year-end ATP points', 'ATP year-end points record', 'ATP ranking points history']
     : ['most ATP ranking points', 'highest ATP points all-time', 'ATP points record all-time', 'most points ATP history', 'Djokovic ATP points', 'Alcaraz ATP points'];
-  return {
+  return tourMetadata({
     title,
     description,
     keywords,
@@ -26,7 +27,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     openGraph: { type: 'website', url: canonical, siteName: 'TennisMyLife', title, description, images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }] },
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
-  };
+  });
 }
 
 export default async function MostPointsPage({ searchParams }: { searchParams?: Promise<Record<string, string | string[]>> }) {

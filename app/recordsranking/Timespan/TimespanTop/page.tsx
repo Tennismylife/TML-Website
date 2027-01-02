@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import type { Metadata } from 'next';
 import Flag from '@/components/Flag';
@@ -17,7 +18,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Longest Career Span in ATP Top ${top} – All-Time Records`;
   const description = `Which players had the longest career span inside the ATP Top ${top}? Historical list showing first and last date.`;
   const canonical = `${SITE}/recordsranking/timespan/attop/${top}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`career span ATP Top ${top}`, 'ATP ranking timespan', 'longest time in Top 10', 'tennis ranking records', 'ATP history'],
@@ -26,7 +27,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 function diffYMD(a: Date, b: Date) {
@@ -201,7 +202,7 @@ export default async function TopXTimespan({ searchParams }: { searchParams?: Pr
         'numberOfItems': Math.min(data.length, 10),
         'itemListElement': data.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Timespan', 'value': r.timespanLabel },
             { '@type': 'PropertyValue', 'name': 'First Date', 'value': r.firstDate },
             { '@type': 'PropertyValue', 'name': 'Last Date', 'value': r.lastDate },

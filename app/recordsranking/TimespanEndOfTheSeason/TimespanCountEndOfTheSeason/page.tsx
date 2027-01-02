@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
@@ -14,7 +15,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Longest Year-End Career Span at ATP No. ${rank} – Records`;
   const description = `Which players appeared at ATP No. ${rank} at year-end over the longest period? All-time historical list with first and last year.`;
   const canonical = `${SITE}/recordsranking/timespanendoftheseason/atno/${rank}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`year-end span ATP No. ${rank}`, 'ATP year-end timespan', 'longest career year-end No 1', 'tennis records', 'ATP history'],
@@ -23,7 +24,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 function diffYMD(birth: Date, ref: Date) {
@@ -114,7 +115,7 @@ export default async function EoyRankTimespan({ searchParams }: { searchParams?:
         'numberOfItems': Math.min(rows.length, 10),
         'itemListElement': rows.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Span (years)', 'value': r.spanYears },
             { '@type': 'PropertyValue', 'name': 'First Year', 'value': r.firstYear },
             { '@type': 'PropertyValue', 'name': 'Last Year', 'value': r.lastYear },

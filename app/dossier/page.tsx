@@ -4,7 +4,7 @@ import { tourMetadata } from "@/lib/tour-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   return tourMetadata({
-    title: "WTA History Dossier (1968–1989) | TennisMyLife",
+    title: { absolute: "WTA History Dossier (1968–1989) | TennisMyLife" },
     description:
       "Read the abstract and download the full 334-page English dossier: The History of Women's Tennis in the Open Era (1968–1989) — tournaments, inclusion criteria, career titles and official source reconciliations.",
     alternates: { canonical: "https://stats.tennismylife.org/wta/dossier" },
@@ -62,7 +62,7 @@ const CHAPTER_HIGHLIGHTS = [
 
 export default function WtaDossierPage() {
   return (
-    <main className="min-h-screen w-full px-4 sm:px-6 py-8 text-gray-100">
+    <div className="min-h-screen w-full px-4 sm:px-6 py-8 text-gray-100">
       <div className="max-w-5xl mx-auto space-y-8">
         {/* Hero */}
         <section
@@ -276,6 +276,6 @@ export default function WtaDossierPage() {
           </a>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

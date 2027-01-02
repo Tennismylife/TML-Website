@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import { prisma } from "@/lib/prisma";
 import Flag from '@/components/Flag';
@@ -16,7 +17,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Seasons at Year-End No. ${rank} – ATP Ranking Records`;
   const description = `Which players finished the most seasons ranked at ATP No. ${rank} at year-end? Complete all-time list with individual years.`;
   const canonical = `${SITE}/recordsranking/endoftheseason/${rank}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`year-end No. ${rank}`, 'ATP year-end ranking', 'tennis ranking records', 'end of season ATP', 'ATP history'],
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 interface Player {
@@ -135,7 +136,7 @@ export default async function RecordsCount({ searchParams }: { searchParams?: Pr
         'numberOfItems': Math.min(data.length, 10),
         'itemListElement': data.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Year-End Count', 'value': r.endYearCount },
           ]},
         })),

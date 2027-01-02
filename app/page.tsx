@@ -36,31 +36,45 @@ import { getAllPosts } from '@/lib/blog';
 
 const METADATA_BASE = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? (process.env.NODE_ENV === 'production' ? 'https://stats.tennismylife.org' : 'http://localhost:3000');
 
-const metadata = {
-  title: 'Tennis My Life - Tennis Stats, Records & Matches Database',
-  description: "Explore tournament calendars, match results, player head-to-head records, rankings and advanced tennis metrics on Tennis My Life.",
-  openGraph: {
-    title: 'Tennis My Life - Tennis Stats, Records & Matches Database',
-    description: "Explore tournament calendars, match results, player head-to-head records, rankings and advanced tennis metrics on Tennis My Life.",
-    siteName: 'TennisMyLife',
-    url: 'https://stats.tennismylife.org/',
-    type: 'website',
-    images: [
-      {
-        url: new URL('/og/site-preview.png', METADATA_BASE).toString(),
-        width: 1200,
-        height: 630,
-        alt: 'Tennis My Life - tennis statistics and records',
-        type: 'image/png'
-      }
-    ],
-  },
-  twitter: { card: 'summary_large_image', site: '@TennisMyLife68', title: 'Tennis My Life - Tennis Stats, Records & Matches Database', description: 'Explore tournament calendars, match results, player head-to-head records, rankings and advanced tennis metrics on Tennis My Life.', images: [new URL('/og/site-preview.png', METADATA_BASE).toString()] },
-  alternates: { canonical: 'https://stats.tennismylife.org/' }
-} as const;
-
 export async function generateMetadata() {
-  return tourMetadata(metadata);
+  const tour = await getTour();
+  const isWta = tour === 'WTA';
+  const pageTitle = isWta
+    ? 'WTA Tennis Stats, Records & Matches – TennisMyLife'
+    : 'TennisMyLife – ATP & WTA Tennis Stats, Records & Matches';
+  const pageDesc = isWta
+    ? 'Explore WTA tournament calendars, match results, women\'s tennis records, rankings and head-to-head stats on TennisMyLife.'
+    : 'Explore ATP & WTA tournament calendars, match results, player head-to-head records, rankings and advanced tennis metrics on TennisMyLife.';
+  const pageUrl = isWta ? 'https://stats.tennismylife.org/wta' : 'https://stats.tennismylife.org/';
+  const ogImg = new URL('/og/site-preview.png', METADATA_BASE).toString();
+  return {
+    title: { absolute: pageTitle },
+    description: pageDesc,
+    openGraph: {
+      title: pageTitle,
+      description: pageDesc,
+      siteName: 'TennisMyLife',
+      url: pageUrl,
+      type: 'website',
+      images: [
+        {
+          url: ogImg,
+          width: 1200,
+          height: 630,
+          alt: pageTitle,
+          type: 'image/png',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: '@TennisMyLife68',
+      title: pageTitle,
+      description: pageDesc,
+      images: [ogImg],
+    },
+    alternates: { canonical: pageUrl },
+  };
 }
 
 export default async function HomePage() {
@@ -149,7 +163,7 @@ export default async function HomePage() {
   const heroLQIP = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%230f1720'/></svg>`;
 
   return (
-    <main className="w-full px-4 sm:px-6">
+    <div className="w-full px-4 sm:px-6">
       <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
 
       {/* Hero + Intro */}
@@ -177,9 +191,12 @@ export default async function HomePage() {
 
           {/* Intro */}
           <div className="intro flex flex-col items-center justify-center text-center md:flex-[0_0_40%] p-4 md:p-8 mt-0 md:mt-0">
-            <h1 className="text-gray-300 mb-0 text-base md:text-lg font-normal">
-              Welcome to TennisMyLife - a comprehensive tennis statistics site. Explore match records, ranking records, tournament calendars, match results, player head-to-head, season summaries, rankings, ranking tables, and advanced metrics to follow players' careers and compare performances
+            <h1 className="text-white mb-2 text-2xl md:text-3xl font-extrabold tracking-tight">
+              {tour === "WTA" ? "WTA Tennis Stats, Records & Match Database" : "TennisMyLife — Tennis Stats, Records & Match Database"}
             </h1>
+            <p className="text-gray-300 mb-0 text-base md:text-lg font-normal">
+              Explore match records, ranking records, tournament calendars, match results, player head-to-head, season summaries, rankings, ranking tables, and advanced metrics across players&apos; careers.
+            </p>
             <div className="mt-5 flex items-center justify-center gap-3" aria-label="Since 2015">
               <span aria-hidden="true" className="h-px w-7 bg-gradient-to-r from-transparent to-lime-400/60" />
               <span className="inline-flex items-baseline gap-2 rounded-full border border-lime-400/30 bg-lime-400/10 px-4 py-2 shadow-[0_0_24px_rgba(163,230,53,0.10)]">
@@ -200,9 +217,9 @@ export default async function HomePage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'WebPage',
-            'url': 'https://stats.tennismylife.org',
-            'name': 'Tennis My Life',
-            'description': 'Comprehensive tennis statistics, match results, player profiles and historical rankings.'
+            'url': tour === 'WTA' ? 'https://stats.tennismylife.org/wta' : 'https://stats.tennismylife.org/',
+            'name': tour === 'WTA' ? 'TennisMyLife WTA' : 'TennisMyLife',
+            'description': 'Comprehensive ATP & WTA tennis statistics, match results, player profiles and historical rankings.'
           }),
         }}
       />
@@ -217,18 +234,13 @@ export default async function HomePage() {
           <span>Switch tour</span>
           <span className="text-pink-400 text-sm leading-none">→</span>
         </div>
-        <form
-          action="/api/tour"
-          method="post"
+        <nav
           aria-label="Select tennis tour"
           className="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-gray-900/90 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-sm"
         >
-          <input type="hidden" name="returnTo" value={tour === "WTA" ? "/wta" : "/"} />
-          <button
-            type="submit"
-            name="tour"
-            value="ATP"
-            aria-pressed={tour === "ATP"}
+          <a
+            href="/"
+            aria-current={tour === "ATP" ? "page" : undefined}
             style={
               tour === "ATP"
                 ? {
@@ -254,12 +266,10 @@ export default async function HomePage() {
             >
               Men&apos;s Tour
             </span>
-          </button>
-          <button
-            type="submit"
-            name="tour"
-            value="WTA"
-            aria-pressed={tour === "WTA"}
+          </a>
+          <a
+            href="/wta"
+            aria-current={tour === "WTA" ? "page" : undefined}
             style={
               tour === "WTA"
                 ? {
@@ -285,8 +295,8 @@ export default async function HomePage() {
             >
               Women&apos;s Tour
             </span>
-          </button>
-        </form>
+          </a>
+        </nav>
       </div>
 
       {/* Client Components */}
@@ -341,24 +351,24 @@ export default async function HomePage() {
 
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
-        {navItems.filter((item) => tour === "ATP" || !["/ranking", "/rankingtables", "/recordsranking", "/tennis-match-database"].includes(item.href)).map((item: NavItem) => (
+        {navItems.filter((item) => tour === "ATP" || !["/rankingtables", "/tennis-match-database"].includes(item.href)).map((item: NavItem) => (
           <Card
             key={item.href}
             href={item.href}
             title={item.title}
-            subtitle={item.subtitle}
-            description={item.description}
+            subtitle={tour === "WTA" ? item.subtitle.replace(/\bATP\b/g, "WTA") : item.subtitle}
+            description={tour === "WTA" ? item.description.replace(/\bATP\b/g, "WTA") : item.description}
             footnote={item.footnote}
-            subnote={item.subnote}
+            subnote={tour === "WTA" ? undefined : item.subnote}
             colorClass={item.colorClass}
             accentColor={item.accentColor}
-            badge={item.badge || (item.title === "Rankings" ? { text: "Vilas #1", style: 'street', textColor: "#ff77b2" } : undefined)}
+            badge={item.badge || (item.title === "Rankings" && tour === "ATP" ? { text: "Vilas #1", style: 'street', textColor: "#ff77b2" } : undefined)}
           >
             {item.icon}
           </Card>
         ))}
       </div>
 
-    </main>
+    </div>
   );
 }

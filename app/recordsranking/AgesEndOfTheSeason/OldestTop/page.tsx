@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import { prisma } from "@/lib/prisma";
 import Flag from '@/components/Flag';
 import Link from '@/components/TourLink';
@@ -16,7 +17,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Oldest Year-End ATP Top ${top} – Age Records`;
   const description = `Who are the oldest players to finish a season inside the ATP Top ${top}? All-time historical list ordered by age.`;
   const canonical = `${SITE}/recordsranking/agesendoftheseason/oldestattop/${top}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`oldest year-end Top ${top}`, 'ATP year-end age records', 'oldest year-end ATP', 'tennis records by age', 'ATP history'],
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 interface OldestEoyTopItem {
@@ -155,7 +156,7 @@ export default async function OldestEoyTop({ searchParams }: { searchParams?: Pr
         'numberOfItems': Math.min(data.length, 10),
         'itemListElement': data.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Age', 'value': r.ageLabel },
             { '@type': 'PropertyValue', 'name': 'Year', 'value': r.year },
           ]},

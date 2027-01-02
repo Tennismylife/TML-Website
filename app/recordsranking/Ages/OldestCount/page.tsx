@@ -1,3 +1,4 @@
+import { tourMetadata } from "@/lib/tour-metadata";
 import React from 'react';
 import { prisma } from "@/lib/prisma";
 import ServerPagination from '@/components/ServerPagination';
@@ -43,7 +44,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
   const title = `Oldest Players Ever at ATP No. ${rank} – All-Time Records`;
   const description = `Who are the oldest players to reach ATP No. ${rank} in the rankings? Complete all-time list ordered by age.`;
   const canonical = `${SITE}/recordsranking/ages/oldestsatno/${rank}`;
-  return {
+  return tourMetadata({
     title,
     description,
     keywords: [`oldest ATP No. ${rank}`, 'oldest tennis player ranking', 'ATP records by age', 'ATP history', 'tennis records'],
@@ -52,7 +53,7 @@ export async function generateMetadata({ searchParams }: { searchParams?: Promis
     twitter: { card: 'summary_large_image', site: '@TennisMyLife68', creator: '@TennisMyLife68', title, description, images: [OG_IMAGE] },
     robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
     authors: [{ name: 'TennisMyLife' }],
-  };
+  });
 }
 
 export default async function OldestAtRank({ searchParams }: { searchParams?: Promise<Record<string, string | string[]>> }) {
@@ -151,7 +152,7 @@ export default async function OldestAtRank({ searchParams }: { searchParams?: Pr
         'numberOfItems': Math.min(data.length, 10),
         'itemListElement': data.slice(0, 10).map((r, idx) => ({
           '@type': 'ListItem', 'position': idx + 1,
-          'item': { '@type': 'SportsStatistic', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
+          'item': { '@type': 'Person', 'name': r.name, ...(r.slug ? { 'url': `https://stats.tennismylife.org/players/${r.slug}/ranking` } : {}), 'additionalProperty': [
             { '@type': 'PropertyValue', 'name': 'Age', 'value': r.ageLabel },
             { '@type': 'PropertyValue', 'name': 'Date', 'value': r.date },
           ]},

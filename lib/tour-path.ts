@@ -25,7 +25,7 @@ export function isPlayerProfilePath(pathname: string) {
 }
 
 export function isSharedPath(pathname: string) {
-  return isPlayerProfilePath(pathname) || /^\/tennis-match-database(?:\/|$)/.test(pathname);
+  return isPlayerProfilePath(pathname) || /^\/(?:tennis-match-database|blog|forecasts|wrapper-demo)(?:\/|$)/.test(pathname);
 }
 
 export function tourPath(href: string, tour: Tour) {

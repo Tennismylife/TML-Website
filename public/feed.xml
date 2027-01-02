@@ -4,31 +4,80 @@
   <title>Tennis My Life — Blog</title>
   <link>https://stats.tennismylife.org/blog</link>
   <description>Articles and commentary on tennis statistics.</description>
-  <lastBuildDate>Mon, 26 Oct 2026 13:48:44 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 23:35:42 GMT</lastBuildDate>
   <item>
     <title>Carlos Alcaraz Wins Australian Open 2026: Youngest Career Grand Slam at 22</title>
     <link>https://stats.tennismylife.org/blog/2026-02-04-alcaraz-wins-australian-open-youngest-career-grand-slam</link>
     <guid isPermaLink="true">https://stats.tennismylife.org/blog/2026-02-04-alcaraz-wins-australian-open-youngest-career-grand-slam</guid>
     <pubDate>Wed, 04 Feb 2026 00:00:00 GMT</pubDate>
     <description>Carlos Alcaraz defeats Novak Djokovic to win the 2026 Australian Open, becoming the youngest man to complete a Career Grand Slam at 22.</description>
-    <content:encoded><![CDATA[<p>import Callout from '@/components/mdx/Callout' import Chart from '@/components/mdx/Chart'</p>
-<p>&lt;div className="text-center"&gt; &lt;picture&gt; &lt;source srcSet="/blog/img/alcaraz-ao-2026-400.webp" media="(max-width:640px)" type="image/webp" /&gt; &lt;source srcSet="/blog/img/alcaraz-ao-2026-800.webp" type="image/webp" /&gt; &lt;img src="/blog/img/alcaraz-ao-2026-400.jpg" alt="Illustration of Carlos Alcaraz celebrating his Australian Open 2026 victory" className="mx-auto max-w-xs rounded-md mb-6" loading="lazy" /&gt; &lt;/picture&gt; &lt;/div&gt;</p>
-<p>&lt;p&gt; At &lt;strong&gt;22 years and 272 days&lt;/strong&gt;, &lt;a href="/players/carlos-alcaraz"&gt;Carlos Alcaraz&lt;/a&gt; captured the &lt;a href="/tournaments/australian-open/2026"&gt;Australian Open 2026&lt;/a&gt;, defeating &lt;a href="/players/novak-djokovic"&gt;Novak Djokovic&lt;/a&gt;. After dropping the first set, Alcaraz elevated his game, dominated key rallies, and controlled the pivotal moments of the match. For reference, the full &lt;strong&gt;Alcaraz Australian Open 2026 result&lt;/strong&gt; and the specific &lt;a href="/h2h/novak-djokovic-vs-carlos-alcaraz"&gt;&lt;strong&gt;Alcaraz vs Djokovic 2026 final score&lt;/strong&gt;&lt;/a&gt; were 2–6, 6–2, 6–3, 7–5. &lt;/p&gt;</p>
-<p>&lt;Callout type="info"&gt; Carlos Alcaraz is now the &lt;strong&gt;youngest Grand Slam winner men’s tennis&lt;/strong&gt; has seen to complete a &lt;strong&gt;Career Grand Slam&lt;/strong&gt;, cementing his place among tennis legends. &lt;/Callout&gt;</p>
-<p>---</p>
-<p>&lt;div class="text-center"&gt; &lt;h2 class="inline-block my-6 text-2xl font-bold pb-2"&gt;Youngest to Complete a Career Grand Slam&lt;/h2&gt; &lt;/div&gt; &lt;p&gt; At 22y 272d, Alcaraz has won all four majors faster than any player in history, surpassing previous records held by Nadal, Djokovic, and Federer. &lt;/p&gt;</p>
-<p>&lt;div class="text-center"&gt; &lt;h2 class="inline-block my-6 text-2xl font-bold pb-2"&gt;7 Grand Slam Titles at 22y 272d&lt;/h2&gt; &lt;/div&gt; &lt;p&gt; Alcaraz holds &lt;strong&gt;7 Grand Slam titles&lt;/strong&gt;, surpassing legends like Nadal and Borg at the same age. &lt;/p&gt;</p>
-<p>| Player |Grand Slam Titles | |------------ | ------------| | 🇪🇸 Carlos Alcaraz |  7 | | 🇪🇸 Rafael Nadal | 6 | | 🇸🇪 Bjorn Borg | 6 |</p>
-<p>➡️ &lt;a href="https://stats.tennismylife.org/records/atage/titles?age=22.745&amp;level=G" target="_blank"&gt;Check the stat&lt;/a&gt;</p>
-<p>&lt;div class="text-center"&gt; &lt;h2 class="inline-block my-6 text-2xl font-bold pb-2"&gt;Fewest Slams Needed to Win 7 Titles&lt;/h2&gt; &lt;/div&gt; &lt;p&gt; Only &lt;strong&gt;20 Slam tournaments&lt;/strong&gt; were needed for Alcaraz to reach 7 titles, matching Bjorn Borg's record. &lt;/p&gt; ➡️ &lt;a href="https://stats.tennismylife.org/records/neededto/titles?level=G&amp;n=7" target="_blank"&gt;Check the stats&lt;/a&gt;</p>
-<p>&lt;div class="text-center"&gt; &lt;h2 class="inline-block my-6 text-2xl font-bold pb-2"&gt;Dominant Start in Slam Finals&lt;/h2&gt; &lt;/div&gt; &lt;p&gt; Alcaraz has won &lt;strong&gt;7 of his first 8 Slam finals&lt;/strong&gt;, a feat previously achieved only by Federer and Cochet. &lt;/p&gt;</p>
-<p>&lt;div class="text-center"&gt; &lt;h2 class="inline-block my-6 text-2xl font-bold pb-2"&gt;Slam Title on Entries&lt;/h2&gt; &lt;/div&gt; &lt;p&gt; Winning &lt;strong&gt;7 titles in 20 Slam appearances&lt;/strong&gt; gives him a &lt;strong&gt;35% success rate&lt;/strong&gt;, just behind Borg (39.3%). &lt;/p&gt; ➡️ &lt;a href="https://stats.tennismylife.org/records/roundsonentries/titles?level=G" target="_blank"&gt;Check the stat&lt;/a&gt;</p>
-<p>&lt;h2 class="text-center my-6 text-2xl font-bold pb-2"&gt; Slam Match Wins Before at 22y 272d &lt;/h2&gt; &lt;p&gt; Alcaraz has already recorded &lt;strong&gt;91 Grand Slam match wins&lt;/strong&gt;, more than any other player at his age. &lt;/p&gt;</p>
-<p>| Player | Match Wins | |--------|------------| | 🇪🇸 Carlos Alcaraz | 91 | | 🇪🇸 Rafael Nadal | 87 | | 🇩🇪 Boris Becker | 86 |</p>
-<p>➡️ &lt;a href="https://stats.tennismylife.org/records/atage/slams?age=22.745" target="_blank"&gt;Check the stat&lt;/a&gt;</p>
-<p>&lt;div class="text-center"&gt; &lt;h2 class="inline-block my-6 text-2xl font-bold pb-2"&gt;The Alcaraz–Sinner Duopoly&lt;/h2&gt; &lt;/div&gt; &lt;p&gt; With the 2026 Australian Open, &lt;strong&gt;Alcaraz&lt;/strong&gt; and &lt;strong&gt;Jannik Sinner&lt;/strong&gt; have now won &lt;strong&gt;9 consecutive Slam titles&lt;/strong&gt;, establishing a new era of men’s tennis dominance. &lt;/p&gt;</p>
-<p>&lt;Callout type="success"&gt; Carlos Alcaraz is not only a prodigy of the present but a player poised to rewrite tennis history, achieving milestones at an unprecedented age. &lt;/Callout&gt;</p>
-<p>&lt;p&gt; *Discover more insights and analysis in the &lt;a href="/blog"&gt;Blog index&lt;/a&gt;.* &lt;/p&gt;</p>]]></content:encoded>
+    <content:encoded><![CDATA[<div class="text-center">
+<picture>
+<source srcset="/blog/img/alcaraz-ao-2026-400.webp" media="(max-width:640px)" type="image/webp" />
+<source srcset="/blog/img/alcaraz-ao-2026-800.webp" type="image/webp" />
+<img src="/blog/img/alcaraz-ao-2026-400.jpg" alt="Illustration of Carlos Alcaraz celebrating his Australian Open 2026 victory" class="mx-auto max-w-xs rounded-md mb-6" loading="lazy" />
+</picture>
+</div>
+<p>
+<p>At <strong>22 years and 272 days</strong>, <a href="/players/carlos-alcaraz">Carlos Alcaraz</a> captured the <a href="/tournaments/australian-open/2026">Australian Open 2026</a>, defeating <a href="/players/novak-djokovic">Novak Djokovic</a>. After dropping the first set, Alcaraz elevated his game, dominated key rallies, and controlled the pivotal moments of the match. For reference, the full <strong>Alcaraz Australian Open 2026 result</strong> and the specific <a href="/h2h/novak-djokovic-vs-carlos-alcaraz"><strong>Alcaraz vs Djokovic 2026 final score</strong></a> were 2–6, 6–2, 6–3, 7–5.</p>
+</p>
+<blockquote>
+<p>Carlos Alcaraz is now the <strong>youngest Grand Slam winner men’s tennis</strong> has seen to complete a <strong>Career Grand Slam</strong>, cementing his place among tennis legends.</p>
+</blockquote>
+<div class="text-center">
+<h2 class="inline-block my-6 text-2xl font-bold pb-2">Youngest to Complete a Career Grand Slam</h2>
+</div>
+<p>
+<p>At 22y 272d, Alcaraz has won all four majors faster than any player in history, surpassing previous records held by Nadal, Djokovic, and Federer.</p>
+</p>
+<div class="text-center">
+<h2 class="inline-block my-6 text-2xl font-bold pb-2">7 Grand Slam Titles at 22y 272d</h2>
+</div>
+<p>
+<p>Alcaraz holds <strong>7 Grand Slam titles</strong>, surpassing legends like Nadal and Borg at the same age.</p>
+</p>
+<table><thead><tr><th>Player</th><th>Grand Slam Titles</th></tr></thead><tbody><tr><td>🇪🇸 Carlos Alcaraz</td><td>7</td></tr><tr><td>🇪🇸 Rafael Nadal</td><td>6</td></tr><tr><td>🇸🇪 Bjorn Borg</td><td>6</td></tr></tbody></table>
+<p>➡️ <a href="https://stats.tennismylife.org/records/atage/titles?age=22.745&level=G" target="_blank">Check the stat</a></p>
+<div class="text-center">
+<h2 class="inline-block my-6 text-2xl font-bold pb-2">Fewest Slams Needed to Win 7 Titles</h2>
+</div>
+<p>
+<p>Only <strong>20 Slam tournaments</strong> were needed for Alcaraz to reach 7 titles, matching Bjorn Borg's record.</p>
+</p>
+<p>➡️ <a href="https://stats.tennismylife.org/records/neededto/titles?level=G&n=7" target="_blank">Check the stats</a></p>
+<div class="text-center">
+<h2 class="inline-block my-6 text-2xl font-bold pb-2">Dominant Start in Slam Finals</h2>
+</div>
+<p>
+<p>Alcaraz has won <strong>7 of his first 8 Slam finals</strong>, a feat previously achieved only by Federer and Cochet.</p>
+</p>
+<div class="text-center">
+<h2 class="inline-block my-6 text-2xl font-bold pb-2">Slam Title on Entries</h2>
+</div>
+<p>
+<p>Winning <strong>7 titles in 20 Slam appearances</strong> gives him a <strong>35% success rate</strong>, just behind Borg (39.3%).</p>
+</p>
+<p>➡️ <a href="https://stats.tennismylife.org/records/roundsonentries/titles?level=G" target="_blank">Check the stat</a></p>
+<h2 class="text-center my-6 text-2xl font-bold pb-2">
+<p>Slam Match Wins Before at 22y 272d</p>
+</h2>
+<p>
+<p>Alcaraz has already recorded <strong>91 Grand Slam match wins</strong>, more than any other player at his age.</p>
+</p>
+<table><thead><tr><th>Player</th><th>Match Wins</th></tr></thead><tbody><tr><td>🇪🇸 Carlos Alcaraz</td><td>91</td></tr><tr><td>🇪🇸 Rafael Nadal</td><td>87</td></tr><tr><td>🇩🇪 Boris Becker</td><td>86</td></tr></tbody></table>
+<p>➡️ <a href="https://stats.tennismylife.org/records/atage/slams?age=22.745" target="_blank">Check the stat</a></p>
+<div class="text-center">
+<h2 class="inline-block my-6 text-2xl font-bold pb-2">The Alcaraz–Sinner Duopoly</h2>
+</div>
+<p>
+<p>With the 2026 Australian Open, <strong>Alcaraz</strong> and <strong>Jannik Sinner</strong> have now won <strong>9 consecutive Slam titles</strong>, establishing a new era of men’s tennis dominance.</p>
+</p>
+<blockquote>
+<p>Carlos Alcaraz is not only a prodigy of the present but a player poised to rewrite tennis history, achieving milestones at an unprecedented age.</p>
+</blockquote>
+<p>
+<p><em>Discover more insights and analysis in the <a href="/blog">Blog index</a>.</em></p>
+</p>]]></content:encoded>
   </item>
   <item>
     <title>Championship points saved to win an ATP Title</title>
@@ -37,10 +86,474 @@
     <pubDate>Mon, 16 Feb 2026 00:00:00 GMT</pubDate>
     <description>Complete list of ATP players who saved championship points to win a title. Historical tennis statistics and analysis.</description>
     <content:encoded><![CDATA[<h2>Chronological list</h2>
-<p>&lt;style&gt;{` .overflow-x-auto span.inline-block::after { content: ""; display: inline-block; width: .35rem; } .overflow-x-auto span.inline-block + a { margin-left: .15rem; } .overflow-x-auto td:first-child a { font-weight: 700; } `}&lt;/style&gt;</p>
-<p>&lt;p className="text-sm text-gray-300 mb-4"&gt;Chronological list of finals where the champion saved match points.&lt;/p&gt;</p>
-<p>&lt;div className="overflow-x-auto"&gt; &lt;table className="min-w-full border-collapse w-full"&gt; &lt;thead&gt; &lt;tr&gt; &lt;th className="first:pl-0 px-2 py-1 text-gray-200 text-sm text-left"&gt;Winner&lt;/th&gt; &lt;th className="px-2 py-1 text-gray-200 text-sm text-left"&gt;Opponent&lt;/th&gt; &lt;th className="px-2 py-1 text-gray-200 text-sm text-center"&gt;MP saved&lt;/th&gt; &lt;th className="px-2 py-1 text-gray-200 text-sm text-left"&gt;Tournament&lt;/th&gt; &lt;/tr&gt; &lt;/thead&gt; &lt;tbody&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alberto-berasategui/matches"&gt;Alberto Berasategui&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alex-corretja/matches"&gt;Alex Corretja&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/palermo/1994"&gt;Palermo 1994&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/yevgeny-kafelnikov/matches"&gt;Yevgeny Kafelnikov&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/boris-becker/matches"&gt;Boris Becker&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/milan/1995"&gt;Milan 1995&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/martin-sinner/matches"&gt;Martin Sinner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andrei-olhovskiy/matches"&gt;Andrei Olhovskiy&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/copenhagen/1995"&gt;Copenhagen 1995&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127481;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/thomas-muster/matches"&gt;Thomas Muster&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/carlos-costa/matches"&gt;Carlos Costa&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/umag/1995"&gt;Umag 1995&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127469;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/marc-rosset/matches"&gt;Marc Rosset&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/michael-stich/matches"&gt;Michael Stich&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;7&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/halle/1995"&gt;Halle 1995&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andre-agassi/matches"&gt;Andre Agassi&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127475;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/richard-krajicek/matches"&gt;Richard Krajicek&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/new-haven/1995"&gt;New Haven 1995&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127481;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/thomas-muster/matches"&gt;Thomas Muster&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/boris-becker/matches"&gt;Boris Becker&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/monte-carlo/1995"&gt;Monte Carlo 1995&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/yevgeny-kafelnikov/matches"&gt;Yevgeny Kafelnikov&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127487;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/petr-korda/matches"&gt;Petr Korda&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/halle/1997"&gt;Halle 1997&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127480;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/mikael-tillstrom/matches"&gt;Mikael Tillström&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127476;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andrei-radulescu/matches"&gt;Andrei Radulescu&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/madras/1997"&gt;Madras 1997&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alex-corretja/matches"&gt;Alex Corretja&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/tommy-haas/matches"&gt;Tommy Haas&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/lyon/1998"&gt;Lyon 1998&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/greg-rusedski/matches"&gt;Greg Rusedski&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/nicolas-kiefer/matches"&gt;Nicolas Kiefer&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/vienna/1999"&gt;Vienna 1999&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127480;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/magnus-norman/matches"&gt;Magnus Norman&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/marcelo-rios/matches"&gt;Marcelo Rios&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;4&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/shanghai/1999"&gt;Shanghai 1999&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/patrick-rafter/matches"&gt;Patrick Rafter&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127476;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andrei-pavel/matches"&gt;Andrei Pavel&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/s-hertogenbosch/1999"&gt;s'Hertogenbosch 1999&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/fernando-vicente/matches"&gt;Fernando Vicente&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127474;&amp;#127462;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/hicham-arazi/matches"&gt;Hicham Arazi&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/merano/1999"&gt;Merano 1999&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/marcelo-rios/matches"&gt;Marcelo Rios&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/mariano-zabaleta/matches"&gt;Mariano Zabaleta&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/hamburg/1999"&gt;Hamburg 1999&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127480;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/magnus-norman/matches"&gt;Magnus Norman&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127480;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/thomas-enqvist/matches"&gt;Thomas Enqvist&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/long-island/2000"&gt;Long Island 2000&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/juan-balcells/matches"&gt;Juan Balcells&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/markus-hantschk/matches"&gt;Markus Hantschk&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/bucharest/2000"&gt;Bucharest 2000&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127463;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/gustavo-kuerten/matches"&gt;Gustavo Kuerten&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/guillermo-coria/matches"&gt;Guillermo Coria&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/costa-do-sauipe/2002"&gt;Costa do Sauipe 2002&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/lleyton-hewitt/matches"&gt;Lleyton Hewitt&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andre-agassi/matches"&gt;Andre Agassi&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/san-jose/2002"&gt;San Jose 2002&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/nicolas-massu/matches"&gt;Nicolas Massu&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/agustin-calleri/matches"&gt;Agustin Calleri&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/buenos-aires/2002"&gt;Buenos Aires 2002&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/nicolas-massu/matches"&gt;Nicolas Massu&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/paul-henri-mathieu/matches"&gt;Paul-Henri Mathieu&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/palermo/2003"&gt;Palermo 2003&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andy-roddick/matches"&gt;Andy Roddick&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/mardy-fish/matches"&gt;Mardy Fish&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/cincinnati/2003"&gt;Cincinnati 2003&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127487;&amp;#127462;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/wayne-ferreira/matches"&gt;Wayne Ferreira&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/lleyton-hewitt/matches"&gt;Lleyton Hewitt&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/los-angeles/2003"&gt;Los Angeles 2003&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127472;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/hyung-taik-lee/matches"&gt;Hyung-Taik Lee&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/juan-carlos-ferrero/matches"&gt;Juan Carlos Ferrero&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/sydney/2003"&gt;Sydney 2003&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/nikolay-davydenko/matches"&gt;Nikolay Davydenko&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/greg-rusedski/matches"&gt;Greg Rusedski&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/moscow/2004"&gt;Moscow 2004&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/gaston-gaudio/matches"&gt;Gaston Gaudio&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/guillermo-coria/matches"&gt;Guillermo Coria&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/roland-garros/2004"&gt;Roland Garros 2004&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127487;&amp;#127462;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/wesley-moodie/matches"&gt;Wesley Moodie&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127469;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/mario-ancic/matches"&gt;Mario Ancic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/tokyo/2005"&gt;Tokyo 2005&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/david-ferrer/matches"&gt;David Ferrer&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/jose-acasuso/matches"&gt;Jose Acasuso&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/stuttgart/2006"&gt;Stuttgart 2006&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/rafael-nadal/matches"&gt;Rafael Nadal&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127469;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/roger-federer/matches"&gt;Roger Federer&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/rome/2006"&gt;Rome 2006&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andy-roddick/matches"&gt;Andy Roddick&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/nicolas-mahut/matches"&gt;Nicolas Mahut&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/queens-club/2007"&gt;Queens Club 2007&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127469;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/ivo-karlovic/matches"&gt;Ivo Karlovic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/fernando-verdasco/matches"&gt;Fernando Verdasco&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/nottingham/2008"&gt;Nottingham 2008&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127462;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/sergiy-stakhovsky/matches"&gt;Sergiy Stakhovsky&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/horacio-zeballos/matches"&gt;Horacio Zeballos&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/st-petersburg/2009"&gt;St. Petersburg 2009&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/albert-montanes/matches"&gt;Albert Montanes&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/james-blake/matches"&gt;James Blake&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/estoril/2009"&gt;Estoril 2009&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/sam-querrey/matches"&gt;Sam Querrey&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andy-murray/matches"&gt;Andy Murray&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/los-angeles/2010"&gt;Los Angeles 2010&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/sam-querrey/matches"&gt;Sam Querrey&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/john-isner/matches"&gt;John Isner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/belgrade/2010"&gt;Belgrade 2010&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/john-isner/matches"&gt;John Isner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/arnaud-clement/matches"&gt;Arnaud Clement&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/auckland/2010"&gt;Auckland 2010&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/nikolay-davydenko/matches"&gt;Nikolay Davydenko&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/rafael-nadal/matches"&gt;Rafael Nadal&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/doha/2010"&gt;Doha 2010&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/mardy-fish/matches"&gt;Mardy Fish&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/john-isner/matches"&gt;John Isner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/atlanta/2011"&gt;Atlanta 2011&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/novak-djokovic/matches"&gt;Novak Djokovic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andy-murray/matches"&gt;Andy Murray&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;5&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/shanghai/2012"&gt;Shanghai 2012&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/john-isner/matches"&gt;John Isner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127487;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/tomas-berdych/matches"&gt;Tomas Berdych&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/winston-salem/2012"&gt;Winston-Salem 2012&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127477;&amp;#127481;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/joao-sousa/matches"&gt;Joao Sousa&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/julien-benneteau/matches"&gt;Julien Benneteau&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/kuala-lumpur/2013"&gt;Kuala Lumpur 2013&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/john-isner/matches"&gt;John Isner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127487;&amp;#127462;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/kevin-anderson/matches"&gt;Kevin Anderson&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/atlanta/2013"&gt;Atlanta 2013&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127470;&amp;#127481;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/fabio-fognini/matches"&gt;Fabio Fognini&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/federico-delbonis/matches"&gt;Federico Delbonis&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/hamburg/2013"&gt;Hamburg 2013&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andy-murray/matches"&gt;Andy Murray&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/david-ferrer/matches"&gt;David Ferrer&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/miami/2013"&gt;Miami 2013&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/jo-wilfried-tsonga/matches"&gt;Jo-Wilfried Tsonga&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127487;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/tomas-berdych/matches"&gt;Tomas Berdych&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/marseille/2013"&gt;Marseille 2013&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127463;&amp;#127468;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/grigor-dimitrov/matches"&gt;Grigor Dimitrov&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/feliciano-lopez/matches"&gt;Feliciano Lopez&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/queens-club/2014"&gt;Queens Club 2014&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127487;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/lukas-rosol/matches"&gt;Lukas Rosol&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127477;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/jerzy-janowicz/matches"&gt;Jerzy Janowicz&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/winston-salem/2014"&gt;Winston-Salem 2014&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andy-murray/matches"&gt;Andy Murray&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/tommy-robredo/matches"&gt;Tommy Robredo&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;5&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/valencia/2014"&gt;Valencia 2014&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andy-murray/matches"&gt;Andy Murray&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/tommy-robredo/matches"&gt;Tommy Robredo&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;5&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/shenzhen/2014"&gt;Shenzhen 2014&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/feliciano-lopez/matches"&gt;Feliciano Lopez&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127469;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/marin-cilic/matches"&gt;Marin Cilic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/queens-club/2017"&gt;Queens Club 2017&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127469;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/borna-coric/matches"&gt;Borna Coric&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/philipp-kohlschreiber/matches"&gt;Philipp Kohlschreiber&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;5&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/marrakech/2017"&gt;Marrakech 2017&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127476;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/victor-estrella-burgos/matches"&gt;Victor Estrella Burgos&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127470;&amp;#127481;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/paolo-lorenzi/matches"&gt;Paolo Lorenzi&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/quito/2017"&gt;Quito 2017&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/bernard-tomic/matches"&gt;Bernard Tomic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127470;&amp;#127481;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/fabio-fognini/matches"&gt;Fabio Fognini&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;4&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/chengdu/2018"&gt;Chengdu 2018&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127469;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/marin-cilic/matches"&gt;Marin Cilic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/novak-djokovic/matches"&gt;Novak Djokovic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/queens-club/2018"&gt;Queens Club 2018&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/juan-martin-del-potro/matches"&gt;Juan Martin del Potro&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127469;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/roger-federer/matches"&gt;Roger Federer&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/indian-wells/2018"&gt;Indian Wells 2018&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127474;&amp;#127465;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/radu-albot/matches"&gt;Radu Albot&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127463;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/daniel-evans/matches"&gt;Daniel Evans&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/delray-beach/2019"&gt;Delray Beach 2019&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alexander-zverev/matches"&gt;Alexander Zverev&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/nicolas-jarry/matches"&gt;Nicolas Jarry&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/geneva/2019"&gt;Geneva 2019&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/novak-djokovic/matches"&gt;Novak Djokovic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127469;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/roger-federer/matches"&gt;Roger Federer&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/wimbledon/2019"&gt;Wimbledon 2019&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/rafael-nadal/matches"&gt;Rafael Nadal&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127468;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/stefanos-tsitsipas/matches"&gt;Stefanos Tsitsipas&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/barcelona/2021"&gt;Barcelona 2021&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/novak-djokovic/matches"&gt;Novak Djokovic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/sebastian-korda/matches"&gt;Sebastian Korda&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/adelaide/2023"&gt;Adelaide 2023&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127464;&amp;#127475;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/wu-yibing/matches"&gt;Wu Yibing&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/john-isner/matches"&gt;John Isner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/dallas/2023"&gt;Dallas 2023&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127472;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/holger-rune/matches"&gt;Holger Rune&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127475;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/botic-van-de-zandschulp/matches"&gt;Botic van de Zandschulp&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;4&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/munich/2023"&gt;Munich 2023&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/frances-tiafoe/matches"&gt;Frances Tiafoe&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127465;&amp;#127466;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/jan-lennard-struff/matches"&gt;Jan-Lennard Struff&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/stuttgart/2023"&gt;Stuttgart 2023&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/novak-djokovic/matches"&gt;Novak Djokovic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/carlos-alcaraz/matches"&gt;Carlos Alcaraz&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/cincinnati/2023"&gt;Cincinnati 2023&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127477;&amp;#127473;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/hubert-hurkacz/matches"&gt;Hubert Hurkacz&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/andrey-rublev/matches"&gt;Andrey Rublev&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/shanghai/2023"&gt;Shanghai 2023&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/giovanni-mpetshi-perricard/matches"&gt;Giovanni Mpetshi Perricard&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/tomas-martin-etcheverry/matches"&gt;Tomas Martin Etcheverry&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/lyon-2/2024"&gt;Lyon 2024&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/marcos-giron/matches"&gt;Marcos Giron&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alex-michelsen/matches"&gt;Alex Michelsen&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/newport/2024"&gt;Newport 2024&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/arthur-fils/matches"&gt;Arthur Fils&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127467;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/ugo-humbert/matches"&gt;Ugo Humbert&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;1&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/tokyo/2024"&gt;Tokyo 2024&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127479;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/miomir-kecmanovic/matches"&gt;Miomir Kecmanovic&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alejandro-davidovich-fokina/matches"&gt;Alejandro Davidovich Fokina&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;2&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/delray-beach/2025"&gt;Delray Beach 2025&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127482;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alex-de-minaur/matches"&gt;Alex de Minaur&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/alejandro-davidovich-fokina/matches"&gt;Alejandro Davidovich Fokina&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/washington/2025"&gt;Washington 2025&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127466;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/carlos-alcaraz/matches"&gt;Carlos Alcaraz&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127470;&amp;#127481;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/jannik-sinner/matches"&gt;Jannik Sinner&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/roland-garros/2025"&gt;Roland Garros 2025&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/ben-shelton/matches"&gt;Ben Shelton&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/taylor-fritz/matches"&gt;Taylor Fritz&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/dallas/2026"&gt;Dallas 2026&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td className="first:pl-0 px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127482;&amp;#127480;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/tommy-paul/matches"&gt;Tommy Paul&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;span className="inline-block mr-1"&gt;&amp;#127462;&amp;#127479;&lt;/span&gt; &lt;a href="https://stats.tennismylife.org/players/roman-andres-burruchaga/matches"&gt;Roman Andres Burruchaga&lt;/a&gt;&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-center font-mono"&gt;3&lt;/td&gt; &lt;td className="px-2 py-1 text-sm text-left"&gt;&lt;a href="https://stats.tennismylife.org/tournaments/houston/2026"&gt;Houston 2026&lt;/a&gt;&lt;/td&gt; &lt;/tr&gt; &lt;/tbody&gt; &lt;/table&gt; &lt;/div&gt;</p>
-<p>&lt;details className="bg-gray-800 border border-white/10 rounded-md p-4 mt-6"&gt; &lt;summary className="cursor-pointer text-left font-semibold text-white text-lg flex items-center justify-between"&gt; &lt;span&gt;What is a Championship Point?&lt;/span&gt; &lt;span className="text-xs text-gray-400 ml-4"&gt;FAQ&lt;/span&gt; &lt;/summary&gt; &lt;div className="mt-3 text-gray-300 text-sm leading-relaxed"&gt; &lt;p&gt;&lt;strong&gt;Definition:&lt;/strong&gt; A &lt;em&gt;championship point&lt;/em&gt; is a match point that, if won by the leading player, immediately decides the title — in other words, the opponent is one point away from losing the championship.&lt;/p&gt; &lt;p className="mt-2"&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Saving one or more championship points in a final and then winning the match is rare and highly significant; it often changes the historical narrative of the event and is tracked separately in match records.&lt;/p&gt; &lt;ul className="list-disc ml-5 mt-3"&gt; &lt;li&gt;Context-specific: it is a match point that occurs in a final (decides the championship).&lt;/li&gt; &lt;li&gt;Statistical interest: analysts count how many championship points were saved or converted in finals.&lt;/li&gt; &lt;/ul&gt; &lt;p className="mt-3 text-xs text-gray-400"&gt;Example: if Player A leads 5–4, 40–30 in the deciding set of a final, Player A has a championship point.&lt;/p&gt; &lt;/div&gt; &lt;/details&gt;</p>]]></content:encoded>
+<p class="text-sm text-gray-300 mb-4">Chronological list of finals where the champion saved match points.</p>
+<div class="overflow-x-auto">
+<table class="min-w-full border-collapse w-full">
+<thead>
+<tr>
+<th class="first:pl-0 px-2 py-1 text-gray-200 text-sm text-left">Winner</th>
+<th class="px-2 py-1 text-gray-200 text-sm text-left">Opponent</th>
+<th class="px-2 py-1 text-gray-200 text-sm text-center">MP saved</th>
+<th class="px-2 py-1 text-gray-200 text-sm text-left">Tournament</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Alberto Berasategui</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Alex Corretja</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/palermo/1994">Palermo 1994</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Yevgeny Kafelnikov</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Boris Becker</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/milan/1995">Milan 1995</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Martin Sinner</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Andrei Olhovskiy</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/copenhagen/1995">Copenhagen 1995</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127481;</span> <a href="https://stats.tennismylife.org/players/">Thomas Muster</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Carlos Costa</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/umag/1995">Umag 1995</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127469;</span> <a href="https://stats.tennismylife.org/players/">Marc Rosset</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Michael Stich</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">7</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/halle/1995">Halle 1995</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Andre Agassi</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127475;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Richard Krajicek</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/new-haven/1995">New Haven 1995</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127481;</span> <a href="https://stats.tennismylife.org/players/">Thomas Muster</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Boris Becker</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/monte-carlo/1995">Monte Carlo 1995</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Yevgeny Kafelnikov</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127487;</span> <a href="https://stats.tennismylife.org/players/">Petr Korda</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/halle/1997">Halle 1997</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127480;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Mikael Tillström</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127476;</span> <a href="https://stats.tennismylife.org/players/">Andrei Radulescu</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/madras/1997">Madras 1997</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Alex Corretja</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Tommy Haas</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/lyon/1998">Lyon 1998</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Greg Rusedski</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Nicolas Kiefer</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/vienna/1999">Vienna 1999</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127480;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Magnus Norman</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Marcelo Rios</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">4</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/shanghai/1999">Shanghai 1999</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Patrick Rafter</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127476;</span> <a href="https://stats.tennismylife.org/players/">Andrei Pavel</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/s-hertogenbosch/1999">s'Hertogenbosch 1999</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Fernando Vicente</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127474;&#127462;</span> <a href="https://stats.tennismylife.org/players/">Hicham Arazi</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/merano/1999">Merano 1999</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Marcelo Rios</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Mariano Zabaleta</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/hamburg/1999">Hamburg 1999</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127480;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Magnus Norman</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127480;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Thomas Enqvist</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/long-island/2000">Long Island 2000</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Juan Balcells</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Markus Hantschk</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/bucharest/2000">Bucharest 2000</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127463;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Gustavo Kuerten</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Guillermo Coria</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/costa-do-sauipe/2002">Costa do Sauipe 2002</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Lleyton Hewitt</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Andre Agassi</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/san-jose/2002">San Jose 2002</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Nicolas Massu</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Agustin Calleri</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/buenos-aires/2002">Buenos Aires 2002</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Nicolas Massu</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Paul-Henri Mathieu</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/palermo/2003">Palermo 2003</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Andy Roddick</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Mardy Fish</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/cincinnati/2003">Cincinnati 2003</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127487;&#127462;</span> <a href="https://stats.tennismylife.org/players/">Wayne Ferreira</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Lleyton Hewitt</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/los-angeles/2003">Los Angeles 2003</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127472;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Hyung-Taik Lee</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Juan Carlos Ferrero</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/sydney/2003">Sydney 2003</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Nikolay Davydenko</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Greg Rusedski</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/moscow/2004">Moscow 2004</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Gaston Gaudio</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Guillermo Coria</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/roland-garros/2004">Roland Garros 2004</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127487;&#127462;</span> <a href="https://stats.tennismylife.org/players/">Wesley Moodie</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127469;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Mario Ancic</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/tokyo/2005">Tokyo 2005</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">David Ferrer</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Jose Acasuso</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/stuttgart/2006">Stuttgart 2006</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Rafael Nadal</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127469;</span> <a href="https://stats.tennismylife.org/players/">Roger Federer</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/rome/2006">Rome 2006</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Andy Roddick</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Nicolas Mahut</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/queens-club/2007">Queens Club 2007</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127469;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Ivo Karlovic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Fernando Verdasco</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/nottingham/2008">Nottingham 2008</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127462;</span> <a href="https://stats.tennismylife.org/players/">Sergiy Stakhovsky</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Horacio Zeballos</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/st-petersburg/2009">St. Petersburg 2009</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Albert Montanes</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">James Blake</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/estoril/2009">Estoril 2009</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Sam Querrey</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Andy Murray</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/los-angeles/2010">Los Angeles 2010</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Sam Querrey</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">John Isner</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/belgrade/2010">Belgrade 2010</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">John Isner</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Arnaud Clement</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/auckland/2010">Auckland 2010</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Nikolay Davydenko</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Rafael Nadal</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/doha/2010">Doha 2010</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Mardy Fish</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">John Isner</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/atlanta/2011">Atlanta 2011</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Novak Djokovic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Andy Murray</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">5</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/shanghai/2012">Shanghai 2012</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">John Isner</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127487;</span> <a href="https://stats.tennismylife.org/players/">Tomas Berdych</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/winston-salem/2012">Winston-Salem 2012</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127477;&#127481;</span> <a href="https://stats.tennismylife.org/players/">Joao Sousa</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Julien Benneteau</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/kuala-lumpur/2013">Kuala Lumpur 2013</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">John Isner</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127487;&#127462;</span> <a href="https://stats.tennismylife.org/players/">Kevin Anderson</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/atlanta/2013">Atlanta 2013</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127470;&#127481;</span> <a href="https://stats.tennismylife.org/players/">Fabio Fognini</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Federico Delbonis</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/hamburg/2013">Hamburg 2013</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Andy Murray</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">David Ferrer</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/miami/2013">Miami 2013</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Jo-Wilfried Tsonga</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127487;</span> <a href="https://stats.tennismylife.org/players/">Tomas Berdych</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/marseille/2013">Marseille 2013</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127463;&#127468;</span> <a href="https://stats.tennismylife.org/players/">Grigor Dimitrov</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Feliciano Lopez</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/queens-club/2014">Queens Club 2014</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127487;</span> <a href="https://stats.tennismylife.org/players/">Lukas Rosol</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127477;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Jerzy Janowicz</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/winston-salem/2014">Winston-Salem 2014</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Andy Murray</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Tommy Robredo</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">5</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/valencia/2014">Valencia 2014</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Andy Murray</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Tommy Robredo</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">5</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/shenzhen/2014">Shenzhen 2014</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Feliciano Lopez</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127469;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Marin Cilic</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/queens-club/2017">Queens Club 2017</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127469;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Borna Coric</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Philipp Kohlschreiber</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">5</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/marrakech/2017">Marrakech 2017</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127476;</span> <a href="https://stats.tennismylife.org/players/">Victor Estrella Burgos</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127470;&#127481;</span> <a href="https://stats.tennismylife.org/players/">Paolo Lorenzi</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/quito/2017">Quito 2017</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Bernard Tomic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127470;&#127481;</span> <a href="https://stats.tennismylife.org/players/">Fabio Fognini</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">4</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/chengdu/2018">Chengdu 2018</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127469;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Marin Cilic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Novak Djokovic</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/queens-club/2018">Queens Club 2018</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Juan Martin del Potro</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127469;</span> <a href="https://stats.tennismylife.org/players/">Roger Federer</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/indian-wells/2018">Indian Wells 2018</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127474;&#127465;</span> <a href="https://stats.tennismylife.org/players/">Radu Albot</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127463;</span> <a href="https://stats.tennismylife.org/players/">Daniel Evans</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/delray-beach/2019">Delray Beach 2019</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Alexander Zverev</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Nicolas Jarry</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/geneva/2019">Geneva 2019</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Novak Djokovic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127469;</span> <a href="https://stats.tennismylife.org/players/">Roger Federer</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/wimbledon/2019">Wimbledon 2019</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Rafael Nadal</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127468;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Stefanos Tsitsipas</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/barcelona/2021">Barcelona 2021</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Novak Djokovic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Sebastian Korda</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/adelaide/2023">Adelaide 2023</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127464;&#127475;</span> <a href="https://stats.tennismylife.org/players/">Wu Yibing</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">John Isner</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/dallas/2023">Dallas 2023</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127472;</span> <a href="https://stats.tennismylife.org/players/">Holger Rune</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127475;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Botic van de Zandschulp</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">4</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/munich/2023">Munich 2023</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Frances Tiafoe</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127465;&#127466;</span> <a href="https://stats.tennismylife.org/players/">Jan-Lennard Struff</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/stuttgart/2023">Stuttgart 2023</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Novak Djokovic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Carlos Alcaraz</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/cincinnati/2023">Cincinnati 2023</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127477;&#127473;</span> <a href="https://stats.tennismylife.org/players/">Hubert Hurkacz</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Andrey Rublev</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/shanghai/2023">Shanghai 2023</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Giovanni Mpetshi Perricard</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Tomas Martin Etcheverry</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/lyon-2/2024">Lyon 2024</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Marcos Giron</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Alex Michelsen</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/newport/2024">Newport 2024</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Arthur Fils</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127467;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Ugo Humbert</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">1</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/tokyo/2024">Tokyo 2024</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127479;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Miomir Kecmanovic</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Alejandro Davidovich Fokina</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">2</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/delray-beach/2025">Delray Beach 2025</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127482;</span> <a href="https://stats.tennismylife.org/players/">Alex de Minaur</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Alejandro Davidovich Fokina</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/washington/2025">Washington 2025</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127466;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Carlos Alcaraz</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127470;&#127481;</span> <a href="https://stats.tennismylife.org/players/">Jannik Sinner</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/roland-garros/2025">Roland Garros 2025</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Ben Shelton</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Taylor Fritz</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/dallas/2026">Dallas 2026</a></td>
+</tr>
+<tr>
+<td class="first:pl-0 px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127482;&#127480;</span> <a href="https://stats.tennismylife.org/players/">Tommy Paul</a></td>
+<td class="px-2 py-1 text-sm text-left"><span class="inline-block mr-1">&#127462;&#127479;</span> <a href="https://stats.tennismylife.org/players/">Roman Andres Burruchaga</a></td>
+<td class="px-2 py-1 text-sm text-center font-mono">3</td>
+<td class="px-2 py-1 text-sm text-left"><a href="https://stats.tennismylife.org/tournaments/houston/2026">Houston 2026</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="bg-gray-800 border border-white/10 rounded-md p-4 mt-6">
+<summary class="cursor-pointer text-left font-semibold text-white text-lg flex items-center justify-between">
+<span>What is a Championship Point?</span>
+<span class="text-xs text-gray-400 ml-4">FAQ</span>
+</summary>
+<div class="mt-3 text-gray-300 text-sm leading-relaxed">
+<p><strong>Definition:</strong> A <em>championship point</em> is a match point that, if won by the leading player, immediately decides the title — in other words, the opponent is one point away from losing the championship.</p>
+<p class="mt-2"><strong>Why it matters:</strong> Saving one or more championship points in a final and then winning the match is rare and highly significant; it often changes the historical narrative of the event and is tracked separately in match records.</p>
+<ul class="list-disc ml-5 mt-3">
+<li>Context-specific: it is a match point that occurs in a final (decides the championship).</li>
+<li>Statistical interest: analysts count how many championship points were saved or converted in finals.</li>
+</ul>
+<p class="mt-3 text-xs text-gray-400">Example: if Player A leads 5–4, 40–30 in the deciding set of a final, Player A has a championship point.</p>
+</div>
+</details>]]></content:encoded>
   </item>
 </channel>
 </rss>

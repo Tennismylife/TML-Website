@@ -18,14 +18,14 @@ export async function* getPlayersForSitemap(): AsyncIterable<{ slug: string; cha
   const popularityMap: Record<string, { count: number; lastmod?: string }> = {};
   if (playerIds.length) {
     try {
-      const wins = await prisma.match.groupBy({ by: ['winner_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { winner_id: { in: playerIds } } as any });
+      const wins = await (prisma.match as any).groupBy({ by: ['winner_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { winner_id: { in: playerIds } } });
       for (const w of wins) {
         if (!w.winner_id) continue;
         popularityMap[String(w.winner_id)] = popularityMap[String(w.winner_id)] || { count: 0 };
         popularityMap[String(w.winner_id)].count += w._count?._all || 0;
         if (w._max?.tourney_date) popularityMap[String(w.winner_id)].lastmod = (new Date(w._max.tourney_date)).toISOString().split('T')[0];
       }
-      const losses = await prisma.match.groupBy({ by: ['loser_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { loser_id: { in: playerIds } } as any });
+      const losses = await (prisma.match as any).groupBy({ by: ['loser_id'], _count: { _all: true }, _max: { tourney_date: true }, where: { loser_id: { in: playerIds } } });
       for (const l of losses) {
         if (!l.loser_id) continue;
         popularityMap[String(l.loser_id)] = popularityMap[String(l.loser_id)] || { count: 0 };
@@ -93,98 +93,43 @@ export async function* getPlayersForSitemap(): AsyncIterable<{ slug: string; cha
 } 
 
 export async function* getSectionUrlsForSitemap(): AsyncIterable<{ loc: string; changefreq?: string; priority?: string; lastmod?: string }> {
-  // Note: tournaments and tournament editions are intentionally excluded here.
-  // They are handled by the dedicated tournaments sitemap generator.
-  const sections = ['/', '/records', '/ranking', '/players', '/tennis-match-database', '/h2h', '/statistics', '/seasons', '/forecasts', '/rankingtables'];
-  for (const s of sections) yield { loc: s, changefreq: 'weekly', priority: '0.50' };
-
-  // --- Static records pages (as in legacy generator)
-  const staticRecordPages = [
-    '/records/same/playeddaily',
-    '/records/same/entriesdaily',
-    '/records/same/titlesdaily',
-    '/records/same/rounddaily',
-    '/records/seasons/winsdaily',
-    '/records/seasons/playeddaily',
-    '/records/seasons/entriesdaily',
-    '/records/seasons/titlesdaily',
-    '/records/seasons/rounddaily',
-    '/records/seasons/percentagedaily',
-    '/records/atage/winsdaily',
-    '/records/atage/playeddaily',
-    '/records/atage/entriesdaily',
-    '/records/atage/titlesdaily',
-    '/records/atage/slamsdaily',
-    '/records/atage/rounddaily',
-    '/records/ageofnth/winsdaily',
-    '/records/ageofnth/playeddaily',
-    '/records/ageofnth/entriesdaily',
-    '/records/ageofnth/titlesdaily',
-    '/records/ageofnth/slamsdaily',
-    '/records/ageofnth/rounddaily',
-    '/records/neededto/titlesdaily',
-    '/records/counterseasons/rounddaily',
-    '/records/counterseasons/titlesdaily',
-    '/records/streak/winsdaily',
-    '/records/streak/rounddaily',
-    '/records/h2h/countdaily',
+  const sections = [
+    '/',
+    '/tournaments',
+    '/records',
+    '/recordsranking',
+    '/ranking',
+    '/rankingtables',
+    '/h2h',
+    '/seasons',
+    '/tennis-match-database',
+    '/forecasts',
+    '/blog',
   ];
-  for (const r of staticRecordPages) yield { loc: r, changefreq: 'daily', priority: '1.00' };
+  for (const s of sections) yield { loc: s, changefreq: 'weekly', priority: s === '/' ? '1.00' : '0.80' };
 
-  // Dynamic records pages (generateStaticParams)
   try {
     const fs = await import('fs');
     const path = await import('path');
-    const possibleFiles = ['page.tsx', 'page.ts', 'page.js', 'page.jsx'];
-    const pageDir = path.join(process.cwd(), 'app', 'records', '[...slug]');
-    let found = false;
-    for (const f of possibleFiles) {
-      if (fs.existsSync(path.join(pageDir, f))) { found = true; break; }
-    }
-    if (found) {
-      try {
-        const modulePath = path.join(process.cwd(), 'app', 'records', '[...slug]', 'page');
-        const mod = await import(modulePath as any);
-        if (mod && typeof mod.generateStaticParams === 'function') {
-          const params = await mod.generateStaticParams();
-          if (Array.isArray(params)) {
-            for (const p of params) {
-              const url = Array.isArray(p.slug) ? `/records/${p.slug.join('/')}` : `/records`;
-              yield { loc: url, changefreq: 'daily', priority: '1.00', lastmod: undefined };
-            }
-          }
-        }
-      } catch (e) {
-        // ignore dynamic import errors
+    const blogDir = path.join(process.cwd(), 'content', 'blog');
+    if (fs.existsSync(blogDir)) {
+      const slugs = Array.from(
+        new Set(
+          fs.readdirSync(blogDir)
+            .filter((f) => /\.(md|mdx)$/i.test(f))
+            .map((f) => f.replace(/\.(md|mdx)$/i, ''))
+        )
+      ).sort();
+      for (const slug of slugs) {
+        yield { loc: `/blog/${encodeURIComponent(slug)}`, changefreq: 'monthly', priority: '0.70' };
       }
     }
-  } catch (e) {
+  } catch {
     // ignore
   }
 
-  // API: recordsranking (include API endpoints under app/api/recordsranking)
-  try {
-    const fs = await import('fs');
-    const path = await import('path');
-    const apiBase = path.join(process.cwd(), 'app', 'api', 'recordsranking');
-    function walk(dir: string, out: string[] = []) {
-      const items = fs.readdirSync(dir, { withFileTypes: true });
-      for (const item of items) {
-        const p = path.join(dir, item.name);
-        if (item.isDirectory()) walk(p, out);
-        else if (/^route\.(t|j)sx?$/.test(item.name)) out.push(p);
-      }
-      return out;
-    }
-    if (fs.existsSync(apiBase)) {
-      const routeFiles = walk(apiBase);
-      for (const f of routeFiles) {
-        const rel = path.relative(apiBase, path.dirname(f)).split(path.sep).filter(Boolean);
-        const apiPath = '/api/recordsranking' + (rel.length ? '/' + rel.join('/') : '');
-        yield { loc: apiPath, changefreq: 'weekly', priority: '0.50' };
-      }
-    }
-  } catch (e) {
-    // ignore
+  const currentYear = Math.min(new Date().getUTCFullYear(), 2027);
+  for (let y = currentYear; y >= 1968; y--) {
+    yield { loc: `/seasons/${y}`, changefreq: y >= currentYear - 1 ? 'daily' : 'monthly', priority: y >= currentYear - 1 ? '0.80' : '0.60' };
   }
 }

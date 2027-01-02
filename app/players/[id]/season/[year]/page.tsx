@@ -6,6 +6,7 @@ import PlayerTabPage from '../../[tab]/page';
 
 import { headers } from 'next/headers';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getPlayerSeasonRobots } from '@/app/players/[id]/playerIndexing';
 
@@ -117,7 +118,7 @@ export default async function SeasonYearPage({ params, searchParams }: any) {
       } catch (e2) {}
     }
 
-    if (!id) return <div className="text-red-500 font-bold">Player not found</div>;
+    if (!id) notFound();
   }
 
   // Render an H1 heading and forward to the existing PlayerTabPage server component.

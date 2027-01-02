@@ -79,7 +79,7 @@ export default function Page() {
   }
 
   return (
-    <main>
+    <div>
       <div className="flex flex-col items-center gap-4 px-4 pt-6 sm:px-6">
         <div className="flex flex-col items-center justify-center gap-2 text-center sm:flex-row sm:gap-4">
           <h1 className="text-3xl font-bold !text-white sm:text-5xl">
@@ -259,6 +259,6 @@ export default function Page() {
       <div style={{ display: 'none' }}>
         <TennisMatchDatabaseClient />
       </div>
-    </main>
+    </div>
   );
 }

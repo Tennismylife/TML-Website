@@ -65,7 +65,7 @@ export default function Header({ tour }: { tour: "ATP" | "WTA" }) {
           <Link href="/ranking" className={linkClass("/ranking")}>Rankings</Link>
           {tour === "ATP" && <Link href="/rankingtables" className={linkClass("/rankingtables")}>Ranking Tables</Link>}
           <Link href={recordsPath} className={linkClass(recordsPath)}>Match Records</Link>
-          {tour === "ATP" && <Link href="/recordsranking" className={linkClass("/recordsranking")}>Ranking Records</Link>}
+          <Link href="/recordsranking" className={linkClass("/recordsranking")}>Ranking Records</Link>
           {/* Link alla nuova pagina Tennis Match Database */}
           <Link href="/tennis-match-database" className={linkClass("/tennis-match-database")}>Match Database</Link>
           <Link href="/blog" className={linkClass("/blog")}>Blog</Link>
