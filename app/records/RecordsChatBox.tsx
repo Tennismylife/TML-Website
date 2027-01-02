@@ -248,11 +248,6 @@ export default function RecordsChatBox({ tour }: { tour: Tour }) {
                         >
                           {m.recordLabel || "Open full record →"}
                         </Link>
-                        {m.mode && (
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
-                            {m.mode === "gemini" ? "Gemini AI" : "DB Router"}
-                          </span>
-                        )}
                       </div>
                     )}
                   </div>
